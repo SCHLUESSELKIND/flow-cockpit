@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useT } from '../../../core/i18n';
 import { getAllProjects, getGateHistory } from '../services/projectsDb';
-import { getISOMonth, GATE_ORDER } from '../services/pgsRules';
+import { getISOMonth } from '../services/pgsRules';
+import { GATE_ORDER } from '../types';
 import Card from '../../../design/Card';
 
 export default function PgsMonthView() {
