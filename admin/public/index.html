@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADHScockpit — Admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --void: #0A0C11; --deep: #0E1019; --surface: #12151E; --surface2: #1A1E2B;
+      --border: #252A38; --signal: #D4A24A; --signal-dim: #D4A24A22;
+      --green: #6BBF7B; --red: #E05C5C; --blue: #6B9FD4; --purple: #9878C4; --teal: #4AADA8;
+      --t1: #E8ECF4; --t2: #8A92A8; --t3: #555C72;
+      --font: 'DM Sans', sans-serif; --mono: 'JetBrains Mono', monospace;
+      --radius: 10px;
+    }
+    html, body { height: 100%; }
+    body { font-family: var(--font); background: var(--void); color: var(--t1); -webkit-font-smoothing: antialiased; display: flex; }
+
+    /* ─── Login Screen ─── */
+    #login-screen { display: flex; align-items: center; justify-content: center; height: 100vh; width: 100%; }
+    .login-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 360px; text-align: center; }
+    .login-box h2 { font-family: var(--mono); font-size: 13px; color: var(--signal); letter-spacing: 0.1em; margin-bottom: 20px; }
+    .login-box input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--t1); font-size: 14px; font-family: var(--mono); margin-bottom: 12px; outline: none; }
+    .login-box input:focus { border-color: var(--signal); }
+    .login-box button { width: 100%; padding: 12px; border-radius: 8px; border: none; background: var(--signal); color: var(--void); font-weight: 700; font-size: 14px; cursor: pointer; }
+    .login-box button:hover { background: #e0af55; }
+    .login-error { color: var(--red); font-size: 12px; margin-top: 8px; }
+
+    /* ─── Layout ─── */
+    #app { display: none; width: 100%; height: 100vh; }
+    .sidebar { width: 220px; background: var(--deep); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+    .sidebar-header { padding: 20px 16px; border-bottom: 1px solid var(--border); }
+    .sidebar-header h1 { font-family: var(--mono); font-size: 11px; color: var(--signal); letter-spacing: 0.12em; }
+    .sidebar-header p { font-size: 10px; color: var(--t3); margin-top: 2px; }
+    .sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--t2); border: none; background: none; width: 100%; text-align: left; font-family: var(--font); transition: all 0.1s; }
+    .nav-item:hover { background: var(--surface); color: var(--t1); }
+    .nav-item.active { background: var(--signal-dim); color: var(--signal); font-weight: 600; }
+    .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+    .nav-divider { height: 1px; background: var(--border); margin: 8px 4px; }
+    .sidebar-footer { padding: 12px 16px; border-top: 1px solid var(--border); }
+    .sidebar-footer .status { font-size: 10px; color: var(--t3); display: flex; align-items: center; gap: 6px; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .status-dot.ok { background: var(--green); }
+    .status-dot.error { background: var(--red); }
+
+    /* ─── Main ─── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 52px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0; }
+    .topbar-title { font-size: 15px; font-weight: 700; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
+    .content { flex: 1; overflow-y: auto; padding: 24px; }
+
+    /* ─── Cards ─── */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .stat-label { font-size: 10px; font-family: var(--mono); color: var(--t3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .stat-value { font-size: 28px; font-weight: 700; font-family: var(--mono); }
+    .stat-sub { font-size: 11px; color: var(--t3); margin-top: 4px; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-size: 13px; font-weight: 700; }
+    .panel-body { padding: 16px; }
+
+    /* ─── Tables ─── */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 10px; font-family: var(--mono); color: var(--t3); letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--t2); }
+    tr:hover td { background: var(--surface2); color: var(--t1); }
+    tr:last-child td { border-bottom: none; }
+
+    /* ─── Badges ─── */
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; font-family: var(--mono); }
+    .badge-pro { background: var(--green)18; color: var(--green); }
+    .badge-free { background: var(--t3)18; color: var(--t3); }
+    .badge-trial { background: var(--signal-dim); color: var(--signal); }
+    .badge-ok { background: var(--green)18; color: var(--green); }
+    .badge-error { background: var(--red)18; color: var(--red); }
+
+    /* ─── Buttons ─── */
+    .btn { padding: 8px 14px; border-radius: 6px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font); transition: all 0.1s; }
+    .btn-sm { padding: 5px 10px; font-size: 11px; }
+    .btn-primary { background: var(--signal); color: var(--void); }
+    .btn-primary:hover { background: #e0af55; }
+    .btn-ghost { background: transparent; color: var(--t2); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--t2); color: var(--t1); }
+    .btn-danger { background: var(--red)18; color: var(--red); }
+    .btn-danger:hover { background: var(--red)28; }
+    .btn-success { background: var(--green)18; color: var(--green); }
+
+    /* ─── Forms ─── */
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 11px; font-family: var(--mono); color: var(--t3); letter-spacing: 0.06em; margin-bottom: 4px; }
+    .form-input { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--t1); font-size: 13px; font-family: var(--font); outline: none; }
+    .form-input:focus { border-color: var(--signal); }
+    select.form-input { appearance: none; cursor: pointer; }
+    textarea.form-input { min-height: 80px; resize: vertical; font-family: var(--mono); font-size: 12px; }
+
+    /* ─── Tabs ─── */
+    .tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+    .tab { padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; background: transparent; border: none; color: var(--t3); font-family: var(--font); }
+    .tab:hover { color: var(--t2); }
+    .tab.active { background: var(--signal-dim); color: var(--signal); }
+
+    /* ─── Search ─── */
+    .search-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+    .search-bar input { flex: 1; }
+
+    /* ─── Modal ─── */
+    .modal-overlay { position: fixed; inset: 0; background: #000a; z-index: 1000; display: flex; align-items: center; justify-content: center; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; width: 440px; max-height: 80vh; overflow-y: auto; }
+    .modal h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+    /* ─── Toast ─── */
+    .toast { position: fixed; bottom: 20px; right: 20px; padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 2000; animation: slideUp 0.3s ease; }
+    .toast-success { background: var(--green); color: #000; }
+    .toast-error { background: var(--red); color: #fff; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ─── Config Editor ─── */
+    .config-section { margin-bottom: 20px; }
+    .config-section h4 { font-size: 12px; font-family: var(--mono); color: var(--signal); margin-bottom: 10px; letter-spacing: 0.06em; }
+    .config-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .config-row label { flex: 0 0 180px; font-size: 12px; color: var(--t2); }
+    .config-row input, .config-row select { flex: 1; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--t1); font-size: 12px; outline: none; }
+    .toggle { width: 36px; height: 20px; border-radius: 10px; background: var(--border); cursor: pointer; position: relative; transition: background 0.2s; border: none; flex: 0 0 36px; }
+    .toggle.on { background: var(--green); }
+    .toggle::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: transform 0.2s; }
+    .toggle.on::after { transform: translateX(16px); }
+
+    /* ─── Chart placeholder ─── */
+    .chart-bar { display: flex; align-items: flex-end; gap: 3px; height: 80px; margin-top: 8px; }
+    .chart-col { flex: 1; background: var(--signal); border-radius: 3px 3px 0 0; min-height: 2px; transition: height 0.3s; position: relative; }
+    .chart-col:hover { background: #e0af55; }
+    .chart-col .tooltip { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 9px; font-family: var(--mono); color: var(--t1); background: var(--surface2); padding: 2px 6px; border-radius: 4px; white-space: nowrap; display: none; }
+    .chart-col:hover .tooltip { display: block; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .sidebar { width: 56px; }
+      .sidebar-header p, .nav-item span:not(.icon) { display: none; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <h2>ADHScockpit ADMIN</h2>
+    <input type="password" id="token-input" placeholder="Admin Token" onkeydown="if(event.key==='Enter')doLogin()" autofocus />
+    <button onclick="doLogin()">Anmelden</button>
+    <div class="login-error hidden" id="login-error">Ungültiger Token</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h1>FC ADMIN</h1>
+      <p>Super Admin Panel</p>
+    </div>
+    <div class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard"><span class="icon">📊</span><span>Dashboard</span></button>
+      <button class="nav-item" data-page="users"><span class="icon">👥</span><span>Users</span></button>
+      <button class="nav-item" data-page="subscriptions"><span class="icon">💳</span><span>Subscriptions</span></button>
+      <button class="nav-item" data-page="revenue"><span class="icon">💰</span><span>Revenue</span></button>
+      <div class="nav-divider"></div>
+      <button class="nav-item" data-page="config"><span class="icon">⚙️</span><span>Config</span></button>
+      <button class="nav-item" data-page="coach"><span class="icon">🤖</span><span>Coach Prompts</span></button>
+      <button class="nav-item" data-page="features"><span class="icon">🔧</span><span>Features</span></button>
+      <button class="nav-item" data-page="email"><span class="icon">📧</span><span>Email</span></button>
+      <div class="nav-divider"></div>
+      <button class="nav-item" data-page="health"><span class="icon">🏥</span><span>System Health</span></button>
+      <button class="nav-item" data-page="audit"><span class="icon">📋</span><span>Audit Log</span></button>
+    </div>
+    <div class="sidebar-footer">
+      <div class="status">
+        <span class="status-dot" id="health-dot"></span>
+        <span id="health-text">Prüfe...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" onclick="refreshCurrentPage()">↻ Aktualisieren</button>
+        <button class="btn btn-ghost btn-sm" onclick="doLogout()">Abmelden</button>
+      </div>
+    </div>
+    <div class="content" id="content">
+      <!-- Pages rendered here -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── State ───
+let TOKEN = '';
+let currentPage = 'dashboard';
+let cache = {};
+
+// ─── Auth ───
+function doLogin() {
+  TOKEN = document.getElementById('token-input').value;
+  fetch('/api/admin/health', { headers: { Authorization: `Bearer ${TOKEN}` } })
+    .then(r => {
+      if (r.ok) {
+        localStorage.setItem('fc_admin_token', TOKEN);
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app').style.display = 'flex';
+        navigateTo('dashboard');
+        checkHealth();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    })
+    .catch(() => {
+      document.getElementById('login-error').classList.remove('hidden');
+    });
+}
+
+function doLogout() {
+  localStorage.removeItem('fc_admin_token');
+  location.reload();
+}
+
+// Auto-login
+const savedToken = localStorage.getItem('fc_admin_token');
+if (savedToken) {
+  TOKEN = savedToken;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  navigateTo('dashboard');
+  checkHealth();
+}
+
+// ─── API Helper ───
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    ...opts,
+    headers: { 'Authorization': `Bearer ${TOKEN}`, 'Content-Type': 'application/json', ...opts.headers },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: 'Request failed' }));
+    throw new Error(err.error || 'Request failed');
+  }
+  return res.json();
+}
+
+// ─── Navigation ───
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+});
+
+function navigateTo(page) {
+  currentPage = page;
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  const titles = {
+    dashboard: 'Dashboard', users: 'User Management', subscriptions: 'Subscriptions',
+    revenue: 'Revenue & Stripe', config: 'System Config', coach: 'Coach Prompts',
+    features: 'Feature Flags', email: 'Email Management', health: 'System Health', audit: 'Audit Log',
+  };
+  document.getElementById('page-title').textContent = titles[page] || page;
+  renderPage(page);
+}
+
+function refreshCurrentPage() { cache = {}; renderPage(currentPage); }
+
+// ─── Toast ───
+function toast(msg, type = 'success') {
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ─── Health Check ───
+async function checkHealth() {
+  try {
+    const data = await api('/api/admin/health');
+    const dot = document.getElementById('health-dot');
+    const text = document.getElementById('health-text');
+    dot.className = `status-dot ${data.status === 'healthy' ? 'ok' : 'error'}`;
+    text.textContent = data.status === 'healthy' ? 'System OK' : 'Degraded';
+  } catch {
+    document.getElementById('health-dot').className = 'status-dot error';
+    document.getElementById('health-text').textContent = 'Offline';
+  }
+}
+setInterval(checkHealth, 60000);
+
+// ─── Render Pages ───
+async function renderPage(page) {
+  const c = document.getElementById('content');
+  c.innerHTML = '<div style="text-align:center;padding:40px;color:var(--t3);">Lade...</div>';
+  try {
+    switch (page) {
+      case 'dashboard': await renderDashboard(c); break;
+      case 'users': await renderUsers(c); break;
+      case 'subscriptions': await renderSubscriptions(c); break;
+      case 'revenue': await renderRevenue(c); break;
+      case 'config': await renderConfig(c); break;
+      case 'coach': await renderCoach(c); break;
+      case 'features': await renderFeatures(c); break;
+      case 'email': await renderEmail(c); break;
+      case 'health': await renderHealth(c); break;
+      case 'audit': await renderAudit(c); break;
+    }
+  } catch (err) {
+    const errDiv = document.createElement('div');
+    errDiv.style.cssText = 'color:var(--red);padding:20px;';
+    errDiv.textContent = 'Fehler: ' + (err.message || 'Unknown error');
+    c.innerHTML = '';
+    c.appendChild(errDiv);
+  }
+}
+
+// ─── Dashboard ───
+async function renderDashboard(c) {
+  const stats = await api('/api/admin/stats');
+  cache.stats = stats;
+
+  const days = Object.entries(stats.signupsByDay).sort((a, b) => a[0].localeCompare(b[0]));
+  const maxSignups = Math.max(...days.map(d => d[1]), 1);
+
+  c.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value">${stats.totalUsers}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pro Users</div>
+        <div class="stat-value" style="color:var(--green)">${stats.proUsers}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Trial Users</div>
+        <div class="stat-value" style="color:var(--signal)">${stats.trialUsers}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Free Users</div>
+        <div class="stat-value" style="color:var(--t2)">${stats.freeUsers}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">MRR</div>
+        <div class="stat-value" style="color:var(--signal)">${stats.mrr.toFixed(2)}€</div>
+        <div class="stat-sub">${stats.proUsers} zahlende User</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Conversion Rate</div>
+        <div class="stat-value" style="color:var(--teal)">${stats.totalUsers ? ((stats.proUsers / stats.totalUsers) * 100).toFixed(1) : 0}%</div>
+        <div class="stat-sub">Free → Pro</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Signups (letzte 30 Tage)</div>
+      </div>
+      <div class="panel-body">
+        <div class="chart-bar">
+          ${days.map(([d, v]) => `
+            <div class="chart-col" style="height:${(v / maxSignups) * 100}%">
+              <div class="tooltip">${d.slice(5)}: ${v}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Letzte Signups</div>
+        <button class="btn btn-ghost btn-sm" onclick="navigateTo('users')">Alle anzeigen →</button>
+      </div>
+      <div class="panel-body" style="padding:0;">
+        <table>
+          <thead><tr><th>Email</th><th>Signup</th><th>Letzter Login</th></tr></thead>
+          <tbody>
+            ${stats.recentUsers.map(u => `
+              <tr style="cursor:pointer" onclick="showUserModal('${u.id}')">
+                <td style="color:var(--t1)">${u.email}</td>
+                <td>${formatDate(u.created_at)}</td>
+                <td>${u.last_sign_in_at ? formatDate(u.last_sign_in_at) : '—'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── Users ───
+async function renderUsers(c) {
+  c.innerHTML = `
+    <div class="search-bar">
+      <input class="form-input" id="user-search" placeholder="User suchen (Email)..." oninput="searchUsers()" />
+      <button class="btn btn-primary" onclick="searchUsers()">Suchen</button>
+    </div>
+    <div class="panel"><div class="panel-body" style="padding:0;" id="users-table">Lade...</div></div>
+  `;
+  await loadUsers();
+}
+
+async function loadUsers(search = '') {
+  const data = await api(`/api/admin/users?search=${encodeURIComponent(search)}`);
+  cache.users = data.users;
+  const el = document.getElementById('users-table');
+  if (!el) return;
+
+  el.innerHTML = `
+    <table>
+      <thead><tr><th>Email</th><th>Plan</th><th>Signup</th><th>Letzter Login</th><th>Aktionen</th></tr></thead>
+      <tbody>
+        ${data.users.map(u => `
+          <tr>
+            <td style="color:var(--t1)">${u.email}</td>
+            <td><span class="badge badge-${u.subscription.plan === 'pro' ? (u.subscription.status === 'trialing' ? 'trial' : 'pro') : 'free'}">${u.subscription.plan === 'pro' ? (u.subscription.status === 'trialing' ? 'TRIAL' : 'PRO') : 'FREE'}</span></td>
+            <td>${formatDate(u.created_at)}</td>
+            <td>${u.last_sign_in_at ? formatDate(u.last_sign_in_at) : '—'}</td>
+            <td>
+              <button class="btn btn-ghost btn-sm" onclick="showUserModal('${u.id}')">Details</button>
+              <button class="btn btn-success btn-sm" onclick="grantTrial('${u.id}')">Trial</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+    <div style="padding:12px;font-size:11px;color:var(--t3);">${data.total} User gefunden</div>
+  `;
+}
+
+let searchTimeout;
+function searchUsers() {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    const q = document.getElementById('user-search')?.value || '';
+    loadUsers(q);
+  }, 300);
+}
+
+// ─── User Modal ───
+async function showUserModal(userId) {
+  const data = await api(`/api/admin/users/${userId}`);
+  const u = data.user;
+  const s = data.subscription;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+  overlay.innerHTML = `
+    <div class="modal">
+      <h3>${u.email}</h3>
+      <div class="form-group">
+        <div class="form-label">USER ID</div>
+        <div style="font-size:11px;font-family:var(--mono);color:var(--t3);word-break:break-all;">${u.id}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="form-group">
+          <div class="form-label">SIGNUP</div>
+          <div style="font-size:13px;color:var(--t2);">${formatDate(u.created_at)}</div>
+        </div>
+        <div class="form-group">
+          <div class="form-label">LETZTER LOGIN</div>
+          <div style="font-size:13px;color:var(--t2);">${u.last_sign_in_at ? formatDate(u.last_sign_in_at) : '—'}</div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+        <div class="form-label" style="margin-bottom:8px;">SUBSCRIPTION</div>
+        <div class="form-group">
+          <select class="form-input" id="modal-plan">
+            <option value="free" ${s.plan === 'free' ? 'selected' : ''}>Free</option>
+            <option value="pro" ${s.plan === 'pro' ? 'selected' : ''}>Pro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <select class="form-input" id="modal-status">
+            <option value="active" ${s.status === 'active' ? 'selected' : ''}>Active</option>
+            <option value="trialing" ${s.status === 'trialing' ? 'selected' : ''}>Trialing</option>
+            <option value="canceled" ${s.status === 'canceled' ? 'selected' : ''}>Canceled</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="updateUserSub('${u.id}')">Plan speichern</button>
+      </div>
+
+      <div class="modal-actions" style="border-top:1px solid var(--border);padding-top:16px;">
+        <button class="btn btn-ghost" onclick="resetPassword('${u.id}')">Passwort-Reset senden</button>
+        <button class="btn btn-success btn-sm" onclick="grantTrial('${u.id}')">14-Tage-Trial</button>
+        <button class="btn btn-danger" onclick="deleteUser('${u.id}')">User löschen</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+async function updateUserSub(userId) {
+  const plan = document.getElementById('modal-plan').value;
+  const status = document.getElementById('modal-status').value;
+  await api(`/api/admin/users/${userId}/subscription`, { method: 'POST', body: { plan, status } });
+  document.querySelector('.modal-overlay')?.remove();
+  toast('Subscription aktualisiert');
+  refreshCurrentPage();
+}
+
+async function grantTrial(userId) {
+  await api(`/api/admin/users/${userId}/grant-trial`, { method: 'POST', body: { days: 14 } });
+  toast('14-Tage-Trial aktiviert');
+  refreshCurrentPage();
+}
+
+async function resetPassword(userId) {
+  const data = await api(`/api/admin/users/${userId}/reset-password`, { method: 'POST' });
+  toast(`Password-Reset an ${data.email} gesendet`);
+}
+
+async function deleteUser(userId) {
+  if (!confirm('User wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) return;
+  await api(`/api/admin/users/${userId}`, { method: 'DELETE' });
+  document.querySelector('.modal-overlay')?.remove();
+  toast('User gelöscht');
+  refreshCurrentPage();
+}
+
+// ─── Subscriptions ───
+async function renderSubscriptions(c) {
+  const data = await api('/api/admin/users');
+  const users = data.users;
+  const pro = users.filter(u => u.subscription.plan === 'pro' && u.subscription.status === 'active');
+  const trial = users.filter(u => u.subscription.status === 'trialing');
+  const free = users.filter(u => u.subscription.plan === 'free' || u.subscription.plan === undefined);
+
+  c.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-label">Pro</div><div class="stat-value" style="color:var(--green)">${pro.length}</div></div>
+      <div class="stat-card"><div class="stat-label">Trial</div><div class="stat-value" style="color:var(--signal)">${trial.length}</div></div>
+      <div class="stat-card"><div class="stat-label">Free</div><div class="stat-value" style="color:var(--t2)">${free.length}</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showSubTab('pro',this)">Pro (${pro.length})</button>
+      <button class="tab" onclick="showSubTab('trial',this)">Trial (${trial.length})</button>
+      <button class="tab" onclick="showSubTab('free',this)">Free (${free.length})</button>
+    </div>
+    <div class="panel"><div class="panel-body" style="padding:0;" id="sub-table"></div></div>
+  `;
+
+  window._subData = { pro, trial, free };
+  showSubTab('pro');
+}
+
+function showSubTab(tab, btn) {
+  if (btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const users = window._subData?.[tab] || [];
+  document.getElementById('sub-table').innerHTML = `
+    <table>
+      <thead><tr><th>Email</th><th>Status</th><th>Seit</th><th>Aktionen</th></tr></thead>
+      <tbody>
+        ${users.length === 0 ? '<tr><td colspan="4" style="text-align:center;color:var(--t3);">Keine Einträge</td></tr>' : ''}
+        ${users.map(u => `
+          <tr>
+            <td style="color:var(--t1)">${u.email}</td>
+            <td><span class="badge badge-${tab}">${tab.toUpperCase()}</span></td>
+            <td>${formatDate(u.created_at)}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="showUserModal('${u.id}')">Details</button></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ─── Revenue ───
+async function renderRevenue(c) {
+  try {
+    const data = await api('/api/admin/stripe/revenue');
+    c.innerHTML = `
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">Umsatz (Monat)</div><div class="stat-value" style="color:var(--signal)">${data.monthlyRevenue.toFixed(2)}€</div></div>
+        <div class="stat-card"><div class="stat-label">Stripe Kunden</div><div class="stat-value">${data.totalCustomers}</div></div>
+        <div class="stat-card"><div class="stat-label">Aktive Abos</div><div class="stat-value" style="color:var(--green)">${data.activeSubscriptions}</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Letzte Zahlungen</div></div>
+        <div class="panel-body" style="padding:0;">
+          <table>
+            <thead><tr><th>Datum</th><th>Email</th><th>Betrag</th><th>Status</th></tr></thead>
+            <tbody>
+              ${data.recentCharges.length === 0 ? '<tr><td colspan="4" style="text-align:center;color:var(--t3);">Keine Zahlungen</td></tr>' : ''}
+              ${data.recentCharges.map(ch => `
+                <tr>
+                  <td>${formatDate(ch.created)}</td>
+                  <td style="color:var(--t1)">${ch.customer_email || '—'}</td>
+                  <td style="color:var(--green)">${ch.amount.toFixed(2)} ${ch.currency.toUpperCase()}</td>
+                  <td><span class="badge badge-ok">${ch.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (err) {
+    c.innerHTML = '<div class="panel"><div class="panel-body"><p style="color:var(--red);" id="stripe-err"></p><p style="color:var(--t3);font-size:12px;margin-top:8px;">Stripe Secret Key in admin/.env konfigurieren.</p></div></div>';
+    document.getElementById('stripe-err').textContent = 'Stripe nicht verbunden: ' + (err.message || 'Unknown error');
+  }
+}
+
+// ─── Config ───
+async function renderConfig(c) {
+  const config = await api('/api/admin/config');
+  cache.config = config;
+
+  c.innerHTML = `
+    <div class="config-section">
+      <h4>PRICING</h4>
+      <div class="config-row">
+        <label>Monatspreis (€)</label>
+        <input type="number" step="0.01" value="${config.pricing.monthly}" id="cfg-monthly" />
+      </div>
+      <div class="config-row">
+        <label>Jahrespreis (€)</label>
+        <input type="number" step="0.01" value="${config.pricing.yearly}" id="cfg-yearly" />
+      </div>
+      <div class="config-row">
+        <label>Trial-Tage</label>
+        <input type="number" value="${config.pricing.trialDays}" id="cfg-trial-days" />
+      </div>
+    </div>
+
+    <div class="config-section">
+      <h4>FREE-TIER LIMITS</h4>
+      <div class="config-row">
+        <label>Max. Projekte (Free)</label>
+        <input type="number" value="${config.limits.freeProjects}" id="cfg-free-projects" />
+      </div>
+      <div class="config-row">
+        <label>Coach-Nachrichten/Tag (Free)</label>
+        <input type="number" value="${config.limits.freeCoachMsgsPerDay}" id="cfg-free-msgs" />
+      </div>
+    </div>
+
+    <div class="config-section">
+      <h4>KI-COACH</h4>
+      <div class="config-row">
+        <label>Modell</label>
+        <input value="${config.coach.model}" id="cfg-model" />
+      </div>
+      <div class="config-row">
+        <label>Max Tokens</label>
+        <input type="number" value="${config.coach.maxTokens}" id="cfg-max-tokens" />
+      </div>
+    </div>
+
+    <div class="config-section">
+      <h4>SPRACHEN</h4>
+      <div class="config-row">
+        <label>Aktive Sprachen</label>
+        <input value="${config.languages.join(', ')}" id="cfg-languages" />
+      </div>
+    </div>
+
+    <div class="config-section">
+      <h4>MAINTENANCE MODE</h4>
+      <div class="config-row">
+        <label>Wartungsmodus</label>
+        <button class="toggle ${config.maintenance ? 'on' : ''}" id="cfg-maintenance" onclick="this.classList.toggle('on')"></button>
+      </div>
+      <div class="config-row">
+        <label>Wartungs-Nachricht</label>
+        <input value="${config.maintenanceMessage}" id="cfg-maintenance-msg" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="saveConfig()">Konfiguration speichern</button>
+  `;
+}
+
+async function saveConfig() {
+  const config = cache.config;
+  config.pricing.monthly = parseFloat(document.getElementById('cfg-monthly').value);
+  config.pricing.yearly = parseFloat(document.getElementById('cfg-yearly').value);
+  config.pricing.trialDays = parseInt(document.getElementById('cfg-trial-days').value);
+  config.limits.freeProjects = parseInt(document.getElementById('cfg-free-projects').value);
+  config.limits.freeCoachMsgsPerDay = parseInt(document.getElementById('cfg-free-msgs').value);
+  config.coach.model = document.getElementById('cfg-model').value;
+  config.coach.maxTokens = parseInt(document.getElementById('cfg-max-tokens').value);
+  config.languages = document.getElementById('cfg-languages').value.split(',').map(s => s.trim());
+  config.maintenance = document.getElementById('cfg-maintenance').classList.contains('on');
+  config.maintenanceMessage = document.getElementById('cfg-maintenance-msg').value;
+
+  await api('/api/admin/config', { method: 'PUT', body: config });
+  toast('Konfiguration gespeichert');
+}
+
+// ─── Coach Prompts ───
+async function renderCoach(c) {
+  const config = await api('/api/admin/config');
+  cache.config = config;
+  const prompts = config.coach.systemPrompts;
+
+  c.innerHTML = `
+    <p style="font-size:13px;color:var(--t2);margin-bottom:20px;">System-Prompts pro ADHS-Typ. Diese steuern Ton und Verhalten des KI-Coaches.</p>
+    ${Object.entries(prompts).map(([type, prompt]) => `
+      <div class="panel" style="margin-bottom:12px;">
+        <div class="panel-header">
+          <div class="panel-title">${type === 'ADHD-I' ? '🌊' : type === 'ADHD-HI' ? '🔥' : '🔄'} ${type}</div>
+        </div>
+        <div class="panel-body">
+          <textarea class="form-input" id="prompt-${type}" rows="4">${prompt}</textarea>
+        </div>
+      </div>
+    `).join('')}
+    <button class="btn btn-primary" onclick="saveCoachPrompts()">Prompts speichern</button>
+  `;
+}
+
+async function saveCoachPrompts() {
+  const config = cache.config;
+  Object.keys(config.coach.systemPrompts).forEach(type => {
+    config.coach.systemPrompts[type] = document.getElementById(`prompt-${type}`).value;
+  });
+  await api('/api/admin/config', { method: 'PUT', body: config });
+  toast('Coach-Prompts gespeichert');
+}
+
+// ─── Features ───
+async function renderFeatures(c) {
+  const config = await api('/api/admin/config');
+  cache.config = config;
+
+  const features = [
+    { key: 'coachEnabled', label: 'KI-Coach (MIRROR)', icon: '🤖' },
+    { key: 'brainDumpEnabled', label: 'Brain Dump', icon: '🧠' },
+    { key: 'voiceCaptureEnabled', label: 'Voice Capture', icon: '🎙️' },
+    { key: 'revenueTrackingEnabled', label: 'Revenue Tracking', icon: '💰' },
+    { key: 'windDownEnabled', label: 'Wind-Down System', icon: '🌙' },
+    { key: 'mirrorEnabled', label: 'Mirror (Wochenreflexion)', icon: '🪞' },
+    { key: 'assessmentEnabled', label: 'ADHS-Assessment', icon: '📋' },
+  ];
+
+  c.innerHTML = `
+    <p style="font-size:13px;color:var(--t2);margin-bottom:20px;">Feature Flags — Features global aktivieren/deaktivieren.</p>
+    <div class="panel">
+      <div class="panel-body">
+        ${features.map(f => `
+          <div class="config-row" style="padding:8px 0;border-bottom:1px solid var(--border);">
+            <label><span style="margin-right:8px;">${f.icon}</span>${f.label}</label>
+            <button class="toggle ${config.features[f.key] ? 'on' : ''}" data-feature="${f.key}" onclick="this.classList.toggle('on')"></button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveFeatures()">Feature Flags speichern</button>
+  `;
+}
+
+async function saveFeatures() {
+  const config = cache.config;
+  document.querySelectorAll('[data-feature]').forEach(btn => {
+    config.features[btn.dataset.feature] = btn.classList.contains('on');
+  });
+  await api('/api/admin/config', { method: 'PUT', body: config });
+  toast('Feature Flags gespeichert');
+}
+
+// ─── Email Management ───
+let emailTab = 'preview';
+
+async function renderEmail(c) {
+  c.innerHTML = `
+    <div class="tabs" id="email-tabs">
+      <button class="tab active" onclick="switchEmailTab('preview',this)">Template Preview</button>
+      <button class="tab" onclick="switchEmailTab('send',this)">Send to User</button>
+      <button class="tab" onclick="switchEmailTab('broadcast',this)">Broadcast</button>
+      <button class="tab" onclick="switchEmailTab('log',this)">Email Log</button>
+    </div>
+    <div id="email-content"></div>
+  `;
+  switchEmailTab(emailTab);
+}
+
+function switchEmailTab(tab, btn) {
+  emailTab = tab;
+  if (btn) {
+    document.querySelectorAll('#email-tabs .tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  } else {
+    document.querySelectorAll('#email-tabs .tab').forEach(t => {
+      t.classList.toggle('active', t.textContent.toLowerCase().includes(
+        tab === 'preview' ? 'preview' : tab === 'send' ? 'send to' : tab === 'broadcast' ? 'broadcast' : 'log'
+      ));
+    });
+  }
+  const el = document.getElementById('email-content');
+  if (!el) return;
+  switch (tab) {
+    case 'preview': renderEmailPreview(el); break;
+    case 'send': renderEmailSend(el); break;
+    case 'broadcast': renderEmailBroadcast(el); break;
+    case 'log': renderEmailLog(el); break;
+  }
+}
+
+const EMAIL_TEMPLATES = ['welcome', 'trial-started', 'trial-ending', 'update', 'streak-reminder'];
+const EMAIL_LANGS = ['de', 'en', 'es'];
+
+function templateSelect(id, extra = '') {
+  return `<select class="form-input" id="${id}" ${extra}>
+    ${EMAIL_TEMPLATES.map(t => `<option value="${t}">${t}</option>`).join('')}
+  </select>`;
+}
+
+function langSelect(id) {
+  return `<select class="form-input" id="${id}">
+    ${EMAIL_LANGS.map(l => `<option value="${l}">${l.toUpperCase()}</option>`).join('')}
+  </select>`;
+}
+
+// ── Template Preview ──
+function renderEmailPreview(el) {
+  el.innerHTML = `
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Template Preview</div></div>
+      <div class="panel-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:16px;">
+          <div class="form-group" style="margin:0;">
+            <div class="form-label">TEMPLATE</div>
+            ${templateSelect('preview-template', 'onchange="loadEmailPreview()"')}
+          </div>
+          <div class="form-group" style="margin:0;">
+            <div class="form-label">LANGUAGE</div>
+            ${langSelect('preview-lang')}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="loadEmailPreview()">Preview</button>
+            <button class="btn btn-ghost" onclick="sendTestEmail()">Send Test</button>
+          </div>
+        </div>
+        <div id="email-preview-pane" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);min-height:200px;padding:16px;font-size:13px;color:var(--t2);">
+          Wähle ein Template und klicke "Preview"
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function loadEmailPreview() {
+  const template = document.getElementById('preview-template').value;
+  const lang = document.getElementById('preview-lang').value;
+  const pane = document.getElementById('email-preview-pane');
+  pane.innerHTML = '<div style="text-align:center;color:var(--t3);">Lade Preview...</div>';
+  try {
+    const data = await api(`/api/admin/email/preview?template=${template}&lang=${lang}`);
+    pane.innerHTML = `
+      <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+        <div class="form-label">SUBJECT</div>
+        <div style="color:var(--t1);font-weight:600;">${data.subject}</div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:16px;color:#1a1a1a;">
+        ${data.html}
+      </div>
+    `;
+  } catch (err) {
+    const errEl = document.createElement('div');
+    errEl.style.color = 'var(--red)';
+    errEl.textContent = 'Fehler: ' + (err.message || 'Unknown error');
+    pane.innerHTML = '';
+    pane.appendChild(errEl);
+  }
+}
+
+async function sendTestEmail() {
+  const template = document.getElementById('preview-template').value;
+  const lang = document.getElementById('preview-lang').value;
+  try {
+    await api('/api/admin/email/send-test', {
+      method: 'POST',
+      body: { template, lang },
+    });
+    toast('Test-Email gesendet');
+  } catch (err) {
+    toast('Fehler: ' + err.message, 'error');
+  }
+}
+
+// ── Send to User ──
+function renderEmailSend(el) {
+  el.innerHTML = `
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Send to User</div></div>
+      <div class="panel-body">
+        <div class="form-group">
+          <div class="form-label">EMAIL ADDRESS</div>
+          <input class="form-input" id="send-email" placeholder="user@example.com" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <div class="form-label">TEMPLATE</div>
+            ${templateSelect('send-template')}
+          </div>
+          <div class="form-group">
+            <div class="form-label">LANGUAGE</div>
+            ${langSelect('send-lang')}
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-label">CUSTOM VARIABLES (JSON)</div>
+          <textarea class="form-input" id="send-vars" placeholder='{"subject": "Custom Subject", "content": "Extra content..."}'>{}</textarea>
+        </div>
+        <button class="btn btn-primary" onclick="sendUserEmail()">Send Email</button>
+      </div>
+    </div>
+  `;
+}
+
+async function sendUserEmail() {
+  const email = document.getElementById('send-email').value.trim();
+  const template = document.getElementById('send-template').value;
+  const lang = document.getElementById('send-lang').value;
+  let vars = {};
+  try {
+    vars = JSON.parse(document.getElementById('send-vars').value || '{}');
+  } catch {
+    toast('Ungültiges JSON in Variables', 'error');
+    return;
+  }
+  if (!email) { toast('E-Mail-Adresse eingeben', 'error'); return; }
+  try {
+    await api('/api/admin/email/send', {
+      method: 'POST',
+      body: { email, template, lang, vars },
+    });
+    toast(`Email an ${email} gesendet`);
+  } catch (err) {
+    toast('Fehler: ' + err.message, 'error');
+  }
+}
+
+// ── Broadcast ──
+function renderEmailBroadcast(el) {
+  el.innerHTML = `
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Broadcast Email</div></div>
+      <div class="panel-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <div class="form-label">TEMPLATE</div>
+            ${templateSelect('bc-template')}
+          </div>
+          <div class="form-group">
+            <div class="form-label">LANGUAGE</div>
+            ${langSelect('bc-lang')}
+          </div>
+          <div class="form-group">
+            <div class="form-label">FILTER</div>
+            <select class="form-input" id="bc-filter" onchange="loadBroadcastCount()">
+              <option value="all">All Users</option>
+              <option value="pro">Pro Users</option>
+              <option value="free">Free Users</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-label">CUSTOM VARIABLES (JSON)</div>
+          <textarea class="form-input" id="bc-vars" placeholder='{"subject": "Important Update", "content": "..."}'>{}</textarea>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:16px;margin-top:8px;">
+          <div style="font-size:13px;color:var(--t2);">
+            Empfänger: <span id="bc-count" style="color:var(--signal);font-weight:700;font-family:var(--mono);">—</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="loadBroadcastCount()">Aktualisieren</button>
+        </div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+          <div class="form-label" style="margin-bottom:8px;">SICHERHEITS-BESTÄTIGUNG</div>
+          <p style="font-size:12px;color:var(--t3);margin-bottom:8px;">Tippe <span style="color:var(--red);font-weight:700;font-family:var(--mono);">SEND</span> um den Broadcast zu bestätigen.</p>
+          <div style="display:flex;gap:8px;">
+            <input class="form-input" id="bc-confirm" placeholder="SEND" style="max-width:160px;font-family:var(--mono);text-align:center;" />
+            <button class="btn btn-danger" onclick="sendBroadcast()">Broadcast senden</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  loadBroadcastCount();
+}
+
+async function loadBroadcastCount() {
+  const filter = document.getElementById('bc-filter')?.value || 'all';
+  try {
+    const data = await api(`/api/admin/email/broadcast-count?filter=${filter}`);
+    const el = document.getElementById('bc-count');
+    if (el) el.textContent = data.count;
+  } catch {
+    const el = document.getElementById('bc-count');
+    if (el) el.textContent = '?';
+  }
+}
+
+async function sendBroadcast() {
+  const confirm = document.getElementById('bc-confirm').value.trim();
+  if (confirm !== 'SEND') {
+    toast('Tippe SEND zur Bestätigung', 'error');
+    return;
+  }
+  const template = document.getElementById('bc-template').value;
+  const lang = document.getElementById('bc-lang').value;
+  const filter = document.getElementById('bc-filter').value;
+  let vars = {};
+  try {
+    vars = JSON.parse(document.getElementById('bc-vars').value || '{}');
+  } catch {
+    toast('Ungültiges JSON in Variables', 'error');
+    return;
+  }
+  try {
+    const data = await api('/api/admin/email/broadcast', {
+      method: 'POST',
+      body: { template, lang, filter, vars },
+    });
+    toast(`Broadcast an ${data.sent} User gesendet`);
+    document.getElementById('bc-confirm').value = '';
+  } catch (err) {
+    toast('Fehler: ' + err.message, 'error');
+  }
+}
+
+// ── Email Log ──
+async function renderEmailLog(el) {
+  el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--t3);">Lade Email-Log...</div>';
+  try {
+    const data = await api('/api/admin/email/log');
+    el.innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Letzte Emails (${data.entries.length})</div>
+          <button class="btn btn-ghost btn-sm" onclick="switchEmailTab('log')">↻ Aktualisieren</button>
+        </div>
+        <div class="panel-body" style="padding:0;">
+          <table>
+            <thead><tr><th>Zeitpunkt</th><th>Empfänger</th><th>Template</th><th>Lang</th><th>Status</th></tr></thead>
+            <tbody>
+              ${data.entries.length === 0 ? '<tr><td colspan="5" style="text-align:center;color:var(--t3);">Keine Emails gesendet</td></tr>' : ''}
+              ${data.entries.map(e => `
+                <tr>
+                  <td>${formatDate(e.timestamp)}</td>
+                  <td style="color:var(--t1)">${e.to}</td>
+                  <td><span class="badge badge-ok">${e.template}</span></td>
+                  <td>${e.lang?.toUpperCase() || '—'}</td>
+                  <td><span class="badge badge-${e.status === 'sent' ? 'ok' : 'error'}">${e.status?.toUpperCase() || '—'}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (err) {
+    const errEl2 = document.createElement('div');
+    errEl2.style.cssText = 'color:var(--red);padding:20px;';
+    errEl2.textContent = 'Fehler: ' + (err.message || 'Unknown error');
+    el.innerHTML = '';
+    el.appendChild(errEl2);
+  }
+}
+
+// ─── Health ───
+async function renderHealth(c) {
+  const data = await api('/api/admin/health');
+  const uptimeHours = (data.uptime / 3600).toFixed(1);
+  const memMB = (data.memory.heapUsed / 1024 / 1024).toFixed(1);
+
+  c.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Status</div>
+        <div class="stat-value" style="color:${data.status === 'healthy' ? 'var(--green)' : 'var(--red)'}">${data.status === 'healthy' ? 'OK' : 'DEGRADED'}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Uptime</div>
+        <div class="stat-value">${uptimeHours}h</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Memory</div>
+        <div class="stat-value">${memMB} MB</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Service Checks</div></div>
+      <div class="panel-body" style="padding:0;">
+        <table>
+          <thead><tr><th>Service</th><th>Status</th></tr></thead>
+          <tbody>
+            ${Object.entries(data.checks).map(([name, status]) => `
+              <tr>
+                <td style="color:var(--t1)">${name}</td>
+                <td><span class="badge badge-${status}">${status.toUpperCase()}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── Audit ───
+async function renderAudit(c) {
+  const data = await api('/api/admin/audit');
+
+  c.innerHTML = `
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Letzte 100 Aktionen</div></div>
+      <div class="panel-body" style="padding:0;">
+        <table>
+          <thead><tr><th>Zeitpunkt</th><th>Aktion</th><th>Details</th></tr></thead>
+          <tbody>
+            ${data.entries.length === 0 ? '<tr><td colspan="3" style="text-align:center;color:var(--t3);">Keine Einträge</td></tr>' : ''}
+            ${data.entries.map(e => `
+              <tr>
+                <td>${formatDate(e.timestamp)}</td>
+                <td style="color:var(--t1)">${e.action}</td>
+                <td style="font-size:11px;font-family:var(--mono);max-width:300px;overflow:hidden;text-overflow:ellipsis;">${e.details}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ─── Helpers ───
+function formatDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) + ' ' +
+    d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+}
+</script>
+</body>
+</html>

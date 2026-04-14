@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHScockpit — Feature Highlights</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --void: #0A0C11;
+    --surface: #12151E;
+    --gold: #D4A24A;
+    --t1: #E8ECF4;
+    --t2: #8A92A8;
+    --t3: #555C72;
+    --green: #6BBF7B;
+    --border: #252A38;
+  }
+
+  body {
+    background: var(--void);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    background: var(--void);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Grid background */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,162,74,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,162,74,0.03) 1px, transparent 1px);
+    background-size: 54px 54px;
+    z-index: 0;
+  }
+
+  /* Corner accents */
+  .corner {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-color: var(--border);
+    border-style: solid;
+    z-index: 1;
+  }
+  .corner.tl { top: 40px; left: 40px; border-width: 2px 0 0 2px; }
+  .corner.tr { top: 40px; right: 40px; border-width: 2px 2px 0 0; }
+  .corner.bl { bottom: 100px; left: 40px; border-width: 0 0 2px 2px; }
+  .corner.br { bottom: 100px; right: 40px; border-width: 0 2px 2px 0; }
+
+  /* Feature slides */
+  .feature-area {
+    position: relative;
+    z-index: 2;
+    width: 900px;
+    height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-slide {
+    position: absolute;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: none;
+    width: 100%;
+  }
+
+  .feature-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .feature-slide.exiting {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  .feature-icon {
+    font-size: 120px;
+    margin-bottom: 50px;
+    display: block;
+  }
+
+  .feature-title {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--t1);
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+
+  .feature-title .gold { color: var(--gold); }
+
+  .feature-sub {
+    font-size: 28px;
+    color: var(--t2);
+    font-weight: 400;
+  }
+
+  /* Animated timer for feature 1 */
+  .timer-ring {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 50px;
+  }
+
+  .timer-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .timer-bg { fill: none; stroke: var(--border); stroke-width: 6; }
+
+  .timer-fill {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 408;
+    stroke-dashoffset: 408;
+  }
+
+  .active .timer-fill {
+    animation: timerFill 1.8s ease-out 0.2s forwards;
+  }
+
+  @keyframes timerFill {
+    to { stroke-dashoffset: 80; }
+  }
+
+  .timer-text {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 42px;
+    font-weight: 700;
+    fill: var(--t1);
+    text-anchor: middle;
+    dominant-baseline: central;
+    transform: rotate(90deg);
+    transform-origin: center;
+  }
+
+  /* Brain animation for feature 2 */
+  .brain-icon {
+    font-size: 120px;
+    display: block;
+    margin: 0 auto 50px;
+  }
+
+  .active .brain-icon {
+    animation: brainPulse 1s ease-in-out 0.2s 2;
+  }
+
+  @keyframes brainPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); filter: drop-shadow(0 0 30px rgba(212,162,74,0.4)); }
+  }
+
+  /* Sun/Moon for feature 3 */
+  .day-night {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    margin: 0 auto 50px;
+    font-size: 100px;
+  }
+
+  .active .sun-icon {
+    animation: sunRise 1s ease-out 0.2s both;
+  }
+
+  .active .moon-icon {
+    animation: moonRise 1s ease-out 0.6s both;
+  }
+
+  @keyframes sunRise {
+    from { opacity: 0; transform: translateY(40px) scale(0.5); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes moonRise {
+    from { opacity: 0; transform: translateY(40px) scale(0.5); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Chart for feature 4 */
+  .chart-container {
+    width: 500px;
+    height: 160px;
+    margin: 0 auto 50px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .chart-bar {
+    width: 50px;
+    background: linear-gradient(to top, var(--gold), #E8C36A);
+    border-radius: 8px 8px 0 0;
+    height: 0;
+  }
+
+  .active .chart-bar {
+    animation: barGrow 0.6s ease-out forwards;
+  }
+
+  .active .chart-bar:nth-child(1) { animation-delay: 0.2s; }
+  .active .chart-bar:nth-child(2) { animation-delay: 0.35s; }
+  .active .chart-bar:nth-child(3) { animation-delay: 0.5s; }
+  .active .chart-bar:nth-child(4) { animation-delay: 0.65s; }
+  .active .chart-bar:nth-child(5) { animation-delay: 0.8s; }
+  .active .chart-bar:nth-child(6) { animation-delay: 0.95s; }
+  .active .chart-bar:nth-child(7) { animation-delay: 1.1s; }
+
+  @keyframes barGrow {
+    to { height: var(--h); }
+  }
+
+  /* Progress dots */
+  .dots {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* Bottom bar */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 90px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 2;
+  }
+
+  .bottom-bar span {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--t2);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .bottom-bar .sep {
+    color: var(--gold);
+    font-size: 20px;
+  }
+
+  .bottom-bar .domain {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    color: var(--t3);
+    font-weight: 400;
+    letter-spacing: 1px;
+    font-size: 24px;
+    text-transform: none;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="feature-area">
+    <!-- Feature 1: Focus Blocks -->
+    <div class="feature-slide" id="f0">
+      <div class="timer-ring">
+        <svg viewBox="0 0 160 160">
+          <circle class="timer-bg" cx="80" cy="80" r="65" />
+          <circle class="timer-fill" cx="80" cy="80" r="65" />
+          <text class="timer-text" x="80" y="80">25:00</text>
+        </svg>
+      </div>
+      <div class="feature-title">Focus-Bl&ouml;cke mit<br><span class="gold">Hyperfocus-Check</span></div>
+      <div class="feature-sub">Strukturierte Tiefenarbeit f&uuml;r ADHS-Gehirne</div>
+    </div>
+
+    <!-- Feature 2: Brain Dump -->
+    <div class="feature-slide" id="f1">
+      <span class="brain-icon">&#x1F9E0;</span>
+      <div class="feature-title">Brain Dump &mdash;<br><span class="gold">Gedanken raus, KI sortiert</span></div>
+      <div class="feature-sub">Chaos wird Klarheit. Automatisch.</div>
+    </div>
+
+    <!-- Feature 3: Morning/Evening -->
+    <div class="feature-slide" id="f2">
+      <div class="day-night">
+        <span class="sun-icon" style="opacity:0">&#x2600;&#xFE0F;</span>
+        <span class="moon-icon" style="opacity:0">&#x1F319;</span>
+      </div>
+      <div class="feature-title">Morgen-Check-in &amp;<br><span class="gold">Abend-Review</span></div>
+      <div class="feature-sub">Dein Tag. Reflektiert und geplant.</div>
+    </div>
+
+    <!-- Feature 4: Revenue Tracker -->
+    <div class="feature-slide" id="f3">
+      <div class="chart-container">
+        <div class="chart-bar" style="--h: 60px"></div>
+        <div class="chart-bar" style="--h: 90px"></div>
+        <div class="chart-bar" style="--h: 75px"></div>
+        <div class="chart-bar" style="--h: 120px"></div>
+        <div class="chart-bar" style="--h: 100px"></div>
+        <div class="chart-bar" style="--h: 140px"></div>
+        <div class="chart-bar" style="--h: 155px"></div>
+      </div>
+      <div class="feature-title">Revenue Tracker &mdash;<br><span class="gold">Dein Business im Blick</span></div>
+      <div class="feature-sub">MRR, Kunden, Ziele. Alles auf einen Blick.</div>
+    </div>
+  </div>
+
+  <div class="dots">
+    <div class="dot" id="d0"></div>
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <span>ADHScockpit</span>
+    <span class="sep">&middot;</span>
+    <span class="domain">adhsupport.de</span>
+  </div>
+</div>
+
+<script>
+  const total = 4;
+  let current = 0;
+
+  function showSlide(index) {
+    // Remove active/exiting from all
+    for (let i = 0; i < total; i++) {
+      const slide = document.getElementById('f' + i);
+      const dot = document.getElementById('d' + i);
+      slide.classList.remove('active', 'exiting');
+      dot.classList.remove('active');
+    }
+
+    // Exit old slide
+    const prevIndex = (index - 1 + total) % total;
+    const prevSlide = document.getElementById('f' + prevIndex);
+    prevSlide.classList.add('exiting');
+
+    // Activate new slide after brief delay
+    setTimeout(() => {
+      prevSlide.classList.remove('exiting');
+      const slide = document.getElementById('f' + index);
+      const dot = document.getElementById('d' + index);
+
+      // Clone to re-trigger CSS animations
+      const clone = slide.cloneNode(true);
+      clone.classList.add('active');
+      slide.parentNode.replaceChild(clone, slide);
+
+      dot.classList.add('active');
+    }, 300);
+  }
+
+  // Start first slide
+  showSlide(0);
+
+  // Cycle every 2.5s
+  setInterval(() => {
+    current = (current + 1) % total;
+    showSlide(current);
+  }, 2500);
+</script>
+</body>
+</html>

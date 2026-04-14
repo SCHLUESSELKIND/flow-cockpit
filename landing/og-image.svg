@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0C11"/>
+      <stop offset="100%" stop-color="#12151E"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4A24A"/>
+      <stop offset="100%" stop-color="#E0B860"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#D4A24A" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#D4A24A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.03" stroke="#D4A24A" stroke-width="0.5">
+    <line x1="0" y1="0" x2="1200" y2="630"/>
+    <line x1="200" y1="0" x2="1200" y2="500"/>
+    <line x1="400" y1="0" x2="1200" y2="400"/>
+    <line x1="0" y1="200" x2="800" y2="630"/>
+    <line x1="0" y1="400" x2="400" y2="630"/>
+  </g>
+
+  <!-- Top glow -->
+  <ellipse cx="600" cy="0" rx="600" ry="300" fill="url(#glow)"/>
+
+  <!-- Gold accent line top -->
+  <rect x="100" y="80" width="60" height="3" rx="1.5" fill="#D4A24A" opacity="0.6"/>
+
+  <!-- Badge -->
+  <rect x="100" y="110" width="280" height="30" rx="15" fill="#D4A24A" fill-opacity="0.12" stroke="#D4A24A" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="240" y="130" text-anchor="middle" fill="#D4A24A" font-family="monospace" font-size="11" font-weight="600" letter-spacing="2">GEBAUT FUR ADHS-GEHIRNE</text>
+
+  <!-- Main title -->
+  <text x="100" y="210" fill="#E8ECF4" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" letter-spacing="-2">
+    ADHS
+  </text>
+  <text x="310" y="210" fill="url(#gold)" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" letter-spacing="-2">
+    COCKPIT
+  </text>
+
+  <!-- Subtitle -->
+  <text x="100" y="260" fill="#8A92A8" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">
+    Dein Rennwagen-Gehirn. Dein System.
+  </text>
+
+  <!-- Feature pills -->
+  <g transform="translate(100, 310)">
+    <!-- Pill 1 -->
+    <rect width="160" height="36" rx="18" fill="#12151E" stroke="#252A38" stroke-width="1"/>
+    <text x="18" y="24" fill="#6BBF7B" font-family="system-ui, sans-serif" font-size="13" font-weight="600">AES-256 Encrypted</text>
+
+    <!-- Pill 2 -->
+    <rect x="175" width="120" height="36" rx="18" fill="#12151E" stroke="#252A38" stroke-width="1"/>
+    <text x="193" y="24" fill="#6B9FD4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">100% Local</text>
+
+    <!-- Pill 3 -->
+    <rect x="310" width="130" height="36" rx="18" fill="#12151E" stroke="#252A38" stroke-width="1"/>
+    <text x="328" y="24" fill="#9878C4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">AI-Powered</text>
+
+    <!-- Pill 4 -->
+    <rect x="455" width="140" height="36" rx="18" fill="#12151E" stroke="#252A38" stroke-width="1"/>
+    <text x="473" y="24" fill="#D4A24A" font-family="system-ui, sans-serif" font-size="13" font-weight="600">3 ADHS-Typen</text>
+  </g>
+
+  <!-- Phone mockup (right side) -->
+  <g transform="translate(780, 100)">
+    <!-- Phone frame -->
+    <rect width="300" height="480" rx="24" fill="#12151E" stroke="#252A38" stroke-width="1.5"/>
+
+    <!-- Status bar -->
+    <rect x="12" y="12" width="276" height="28" rx="6" fill="#0A0C11"/>
+    <circle cx="150" cy="26" r="6" fill="#252A38"/>
+
+    <!-- App header -->
+    <text x="24" y="68" fill="#555C72" font-family="monospace" font-size="9" font-weight="700" letter-spacing="1.5">ADHScockpit</text>
+    <text x="24" y="90" fill="#E8ECF4" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Dashboard</text>
+
+    <!-- Score ring -->
+    <circle cx="150" cy="170" r="50" fill="none" stroke="#252A38" stroke-width="5"/>
+    <circle cx="150" cy="170" r="50" fill="none" stroke="#6BBF7B" stroke-width="5" stroke-dasharray="245" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 150 170)"/>
+    <text x="150" y="178" text-anchor="middle" fill="#E8ECF4" font-family="monospace" font-size="28" font-weight="800">82</text>
+    <text x="150" y="195" text-anchor="middle" fill="#555C72" font-family="system-ui, sans-serif" font-size="9">Score</text>
+
+    <!-- Block cards -->
+    <rect x="16" y="240" width="268" height="50" rx="10" fill="#1A1E2B" stroke="#D4A24A" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="32" y="258" fill="#D4A24A" font-family="monospace" font-size="8" font-weight="700" letter-spacing="1">AKTIVER BLOCK</text>
+    <text x="32" y="276" fill="#E8ECF4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Deep Work Session</text>
+
+    <rect x="16" y="298" width="268" height="44" rx="10" fill="#1A1E2B"/>
+    <text x="32" y="316" fill="#555C72" font-family="monospace" font-size="8" font-weight="700" letter-spacing="1">NEXT</text>
+    <text x="32" y="332" fill="#8A92A8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">E-Mail Inbox Zero</text>
+
+    <!-- Streak + Energy -->
+    <g transform="translate(16, 354)">
+      <rect width="128" height="60" rx="10" fill="#1A1E2B"/>
+      <text x="64" y="28" text-anchor="middle" fill="#E8ECF4" font-size="22" font-weight="800" font-family="monospace">12</text>
+      <text x="64" y="46" text-anchor="middle" fill="#555C72" font-size="9" font-family="system-ui, sans-serif">Tage Streak</text>
+
+      <rect x="140" width="128" height="60" rx="10" fill="#1A1E2B"/>
+      <text x="204" y="28" text-anchor="middle" fill="#6BBF7B" font-size="18" font-weight="800" font-family="monospace">4/5</text>
+      <text x="204" y="46" text-anchor="middle" fill="#555C72" font-size="9" font-family="system-ui, sans-serif">Energie</text>
+    </g>
+
+    <!-- Bottom nav -->
+    <rect x="0" y="430" width="300" height="50" rx="0" fill="#0A0C11"/>
+    <line x1="0" y1="430" x2="300" y2="430" stroke="#252A38" stroke-width="1"/>
+    <text x="30" y="458" fill="#D4A24A" font-size="18">🏠</text>
+    <text x="90" y="458" fill="#555C72" font-size="18">📋</text>
+    <text x="150" y="458" fill="#555C72" font-size="18">🧠</text>
+    <text x="210" y="458" fill="#555C72" font-size="18">🎙</text>
+    <text x="264" y="458" fill="#555C72" font-size="14">☰</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="590" width="1200" height="40" fill="#D4A24A" fill-opacity="0.06"/>
+  <text x="100" y="616" fill="#555C72" font-family="system-ui, sans-serif" font-size="13">adhsupport.de</text>
+  <text x="1100" y="616" text-anchor="end" fill="#555C72" font-family="system-ui, sans-serif" font-size="13">Free · Pro ab 5,83 €/Mo</text>
+</svg>

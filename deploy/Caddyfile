@@ -1,0 +1,54 @@
+# ─── Redirect www to apex ───
+www.adhsupport.de {
+	redir https://adhsupport.de{uri} permanent
+}
+
+adhsupport.de {
+	# ─── Compression ───
+	encode gzip
+
+	# ─── Security Headers ───
+	header {
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		X-XSS-Protection "1; mode=block"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.zehnx.me https://api.anthropic.com https://*.google.com https://*.googleapis.com; manifest-src 'self'; worker-src 'self' blob:;"
+		Permissions-Policy "camera=(), microphone=(self), geolocation=()"
+	}
+
+	# ─── API: Claude Proxy + Bot → localhost:5075 ───
+	handle /api/claude* {
+		reverse_proxy localhost:5075
+	}
+	handle /api/bot {
+		reverse_proxy localhost:5075
+	}
+
+	# ─── Admin Panel → localhost:5071 ───
+	handle /admin* {
+		reverse_proxy localhost:5071
+	}
+
+	# ─── App: Vite SPA Build ───
+	handle /app/* {
+		root * /var/www/adhscockpit/dist
+		try_files {path} /app/index.html
+		file_server
+	}
+
+	# ─── Tom Frerich Info Page ───
+	handle /tom-frerich {
+		root * /var/www/adhscockpit/landing
+		rewrite * /tom-frerich.html
+		file_server
+	}
+
+	# ─── Landing Page (root) ───
+	handle {
+		root * /var/www/adhscockpit/landing
+		try_files {path} /index.html
+		file_server
+	}
+}

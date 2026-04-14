@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tom Frerich — ADHScockpit</title>
+  <meta name="description" content="AI Product Builder, ADHS-diagnostiziert, Gründer von ADHScockpit. Ich baue Tools für ADHS-Gehirne — aus eigener Erfahrung." />
+  <meta name="theme-color" content="#D4A24A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --void: #0A0C11;
+      --surface: #12151E;
+      --surface2: #1A1E2B;
+      --border: #252A38;
+      --signal: #D4A24A;
+      --signal-dim: #D4A24A22;
+      --t1: #E8ECF4;
+      --t2: #8A92A8;
+      --t3: #555C72;
+      --green: #6BBF7B;
+      --radius: 12px;
+      --font: 'DM Sans', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--void);
+      color: var(--t1);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--void)cc;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+    /* ─── Hero ─── */
+    .hero {
+      padding: 120px 20px 60px;
+      text-align: center;
+    }
+
+    .hero img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--signal)44;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero .role {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--signal);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .hero .location {
+      font-size: 13px;
+      color: var(--t3);
+    }
+
+    /* ─── Sections ─── */
+    .section {
+      padding: 40px 20px;
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--signal);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--t1);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--t2);
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .card p strong { color: var(--t1); }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ─── CTA ─── */
+    .cta {
+      text-align: center;
+      padding: 48px 20px 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--signal);
+      color: var(--void);
+    }
+    .btn-primary:hover { background: #e0af55; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--t2);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--t2); color: var(--t1); }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--t3);
+      text-decoration: none;
+      font-size: 12px;
+      margin: 0 10px;
+    }
+    footer a:hover { color: var(--t1); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 12px;
+    }
+
+    /* ─── Lang ─── */
+    [data-lang] { display: none; }
+    [data-lang].visible { display: inline; }
+
+    .lang-toggle {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--t3);
+      cursor: pointer;
+      font-family: var(--mono);
+    }
+    .lang-btn.active {
+      background: var(--signal);
+      color: var(--void);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+    <img src="/logo.svg" alt="ADHScockpit" style="height:28px;width:auto;">
+  </a>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="lang-toggle" role="group">
+      <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+      <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+    </div>
+    <a href="/" class="btn btn-ghost" style="padding:6px 14px;font-size:12px;">← Back</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="/landing/img/tom-portrait.png" alt="Tom Frerich">
+  <h1>Tom Frerich</h1>
+  <div class="role">AI PRODUCT BUILDER</div>
+  <div class="location">
+    <span data-lang="de" class="visible">ADHS-diagnostiziert · Köln, Deutschland</span>
+    <span data-lang="en">ADHD-diagnosed · Cologne, Germany</span>
+    <span data-lang="es">Diagnosticado con TDAH · Colonia, Alemania</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHY -->
+<div class="section">
+  <div class="container">
+    <div class="section-title">
+      <span data-lang="de" class="visible">WARUM ADHScockpit</span>
+      <span data-lang="en">WHY ADHScockpit</span>
+      <span data-lang="es">POR QUÉ ADHScockpit</span>
+    </div>
+    <div class="card">
+      <p>
+        <span data-lang="de" class="visible">
+          Ich habe ADHScockpit <strong>für mich selbst gebaut</strong> — weil kein Tool auf dem Markt wirklich verstanden hat, wie mein ADHS-Gehirn funktioniert.
+          Jeder Task-Manager fühlte sich an wie Hausaufgaben. Jede Kalender-App ging davon aus, dass ich „einfach anfange". Nichts war für die Art gebaut, wie wir denken, fühlen und arbeiten.
+          <br><br>
+          Also habe ich angefangen, mein eigenes System zu bauen — Stück für Stück, basierend auf dem, was für mich <strong>tatsächlich funktioniert hat</strong>.
+          Und weil ich gemerkt habe, dass es anderen genauso geht, möchte ich dir die Möglichkeit geben, diese Werkzeuge auch für dich zu nutzen.
+        </span>
+        <span data-lang="en">
+          I <strong>built ADHScockpit for myself</strong> — because no tool on the market truly understood how my ADHD brain works.
+          Every task manager felt like homework. Every calendar app assumed I'd "just start." Nothing was built for the way we think, feel, and work.
+          <br><br>
+          So I started building my own system — piece by piece, based on what <strong>actually worked for me</strong>.
+          And because I realized others feel the same way, I want to give you the opportunity to use these tools for yourself.
+        </span>
+        <span data-lang="es">
+          <strong>Construí ADHScockpit para mí mismo</strong> — porque ninguna herramienta del mercado realmente entendía cómo funciona mi cerebro con TDAH.
+          Cada gestor de tareas se sentía como deberes. Cada app de calendario asumía que simplemente "empezaría". Nada estaba construido para la forma en que pensamos, sentimos y trabajamos.
+          <br><br>
+          Así que empecé a construir mi propio sistema — pieza a pieza, basado en lo que <strong>realmente funcionó para mí</strong>.
+          Y porque me di cuenta de que otros sienten lo mismo, quiero darte la oportunidad de usar estas herramientas para ti.
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- KLARSTELLUNG -->
+<div class="section">
+  <div class="container">
+    <div class="section-title">
+      <span data-lang="de" class="visible">WICHTIG ZU WISSEN</span>
+      <span data-lang="en">IMPORTANT TO KNOW</span>
+      <span data-lang="es">IMPORTANTE</span>
+    </div>
+    <div class="card">
+      <h3>
+        <span data-lang="de" class="visible">Was ich bin — und was nicht</span>
+        <span data-lang="en">What I am — and what I'm not</span>
+        <span data-lang="es">Lo que soy — y lo que no</span>
+      </h3>
+      <p>
+        <span data-lang="de" class="visible">
+          <strong>Ich bin kein Arzt, kein Psychiater, kein Psychologe und kein Therapeut.</strong>
+          Ich bin Unternehmer und Entwickler mit einer ADHS-Diagnose.
+          <br><br>
+          ADHScockpit ist ein ehrliches Projekt von jemandem, der die gleichen Kämpfe kennt wie du.
+          Was hier hilft, basiert auf <strong>persönlicher Erfahrung — nicht auf klinischer Forschung</strong>.
+          <br><br>
+          Die App ist kein Medizinprodukt und ersetzt keine professionelle Diagnose oder Therapie.
+          Bei psychischen Krisen wende dich bitte an die <strong>Telefonseelsorge (0800 111 0 111)</strong> oder den <strong>ärztlichen Bereitschaftsdienst (116 117)</strong>.
+        </span>
+        <span data-lang="en">
+          <strong>I am not a doctor, not a psychiatrist, not a psychologist, and not a therapist.</strong>
+          I'm an entrepreneur and developer with an ADHD diagnosis.
+          <br><br>
+          ADHScockpit is an honest project from someone who knows the same struggles you do.
+          What helps here is based on <strong>personal experience — not clinical research</strong>.
+          <br><br>
+          The app is not a medical product and does not replace professional diagnosis or therapy.
+          If you're in crisis, please contact a <strong>mental health helpline</strong> or <strong>emergency services</strong>.
+        </span>
+        <span data-lang="es">
+          <strong>No soy médico, ni psiquiatra, ni psicólogo, ni terapeuta.</strong>
+          Soy emprendedor y desarrollador con un diagnóstico de TDAH.
+          <br><br>
+          ADHScockpit es un proyecto honesto de alguien que conoce las mismas luchas que tú.
+          Lo que ayuda aquí se basa en <strong>experiencia personal — no en investigación clínica</strong>.
+          <br><br>
+          La app no es un producto médico y no sustituye el diagnóstico o la terapia profesional.
+          En caso de crisis, contacta a un <strong>servicio de ayuda en salud mental</strong> o a <strong>emergencias</strong>.
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- APPROACH -->
+<div class="section">
+  <div class="container">
+    <div class="section-title">
+      <span data-lang="de" class="visible">MEIN ANSATZ</span>
+      <span data-lang="en">MY APPROACH</span>
+      <span data-lang="es">MI ENFOQUE</span>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <h3>🔒 <span data-lang="de" class="visible">Privacy First</span><span data-lang="en">Privacy First</span><span data-lang="es">Privacidad Primero</span></h3>
+      <p>
+        <span data-lang="de" class="visible">Deine Gesundheitsdaten gehören dir. Alles wird <strong>verschlüsselt auf deinem Gerät</strong> gespeichert. Unser Server sieht nur E-Mail, Abo-Status und KI-Anfragen — sonst nichts.</span>
+        <span data-lang="en">Your health data belongs to you. Everything is stored <strong>encrypted on your device</strong>. Our server only sees email, subscription status, and AI requests — nothing else.</span>
+        <span data-lang="es">Tus datos de salud son tuyos. Todo se almacena <strong>cifrado en tu dispositivo</strong>. Nuestro servidor solo ve email, estado de suscripción y solicitudes de IA — nada más.</span>
+      </p>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <h3>🧠 <span data-lang="de" class="visible">Gebaut für ADHS</span><span data-lang="en">Built for ADHD</span><span data-lang="es">Construido para TDAH</span></h3>
+      <p>
+        <span data-lang="de" class="visible">Keine Überflutung, keine endlosen Listen. Jedes Feature ist so designed, dass es mit deinem ADHS-Gehirn arbeitet — nicht dagegen. Kurze Loops, klare Strukturen, sofortiges Feedback.</span>
+        <span data-lang="en">No overwhelm, no endless lists. Every feature is designed to work with your ADHD brain — not against it. Short loops, clear structures, instant feedback.</span>
+        <span data-lang="es">Sin sobrecarga, sin listas interminables. Cada función está diseñada para trabajar con tu cerebro TDAH — no en su contra. Ciclos cortos, estructuras claras, retroalimentación instantánea.</span>
+      </p>
+    </div>
+    <div class="card">
+      <h3>🤖 <span data-lang="de" class="visible">KI als Copilot</span><span data-lang="en">AI as Copilot</span><span data-lang="es">IA como Copiloto</span></h3>
+      <p>
+        <span data-lang="de" class="visible">Der KI-Coach versteht ADHS-Kontext und hilft bei Blockaden, Planung und Reflexion. Aber er ist <strong>kein Therapeut</strong> — er ist ein Werkzeug, das Vorschläge macht. Deine Gespräche werden weder gespeichert noch für Training genutzt.</span>
+        <span data-lang="en">The AI coach understands ADHD context and helps with blocks, planning, and reflection. But it's <strong>not a therapist</strong> — it's a tool that makes suggestions. Your conversations are neither stored nor used for training.</span>
+        <span data-lang="es">El coach de IA entiende el contexto de TDAH y ayuda con bloqueos, planificación y reflexión. Pero <strong>no es un terapeuta</strong> — es una herramienta que hace sugerencias. Tus conversaciones no se almacenan ni se usan para entrenamiento.</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ALSO BY TOM -->
+<div class="section">
+  <div class="container">
+    <div class="section-title">
+      <span data-lang="de" class="visible">AUCH VON MIR</span>
+      <span data-lang="en">ALSO BY ME</span>
+      <span data-lang="es">TAMBIÉN DE MI</span>
+    </div>
+    <a href="https://zehnx.me" target="_blank" rel="noopener" class="card" style="display:block;text-decoration:none;border-color:var(--border);transition:border-color 0.15s;">
+      <h3 style="color:var(--signal);">ZehnX Academy</h3>
+      <p>
+        <span data-lang="de" class="visible">Deutsche AI-Lernplattform mit Sprint-basiertem Training, KI-News und AI Executive Mentor.</span>
+        <span data-lang="en">German AI learning platform with sprint-based training, AI news, and AI Executive Mentor.</span>
+        <span data-lang="es">Plataforma alemana de aprendizaje de IA con entrenamiento basado en sprints, noticias de IA y AI Executive Mentor.</span>
+      </p>
+    </a>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <a href="/app/" class="btn btn-primary">
+    <span data-lang="de" class="visible">ADHScockpit starten →</span>
+    <span data-lang="en">Start ADHScockpit →</span>
+    <span data-lang="es">Iniciar ADHScockpit →</span>
+  </a>
+  <br><br>
+  <a href="mailto:support@adhsupport.de" style="font-size:13px;color:var(--t3);text-decoration:none;">support@adhsupport.de</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="/">
+    <span data-lang="de" class="visible">Startseite</span>
+    <span data-lang="en">Home</span>
+    <span data-lang="es">Inicio</span>
+  </a>
+  <a href="/app/impressum">Impressum</a>
+  <a href="/app/datenschutz">
+    <span data-lang="de" class="visible">Datenschutz</span>
+    <span data-lang="en">Privacy</span>
+    <span data-lang="es">Privacidad</span>
+  </a>
+  <a href="/app/agb">AGB</a>
+  <div class="footer-copy">
+    © 2026 ADHScockpit · Frerich United Ventures GmbH · Köln
+  </div>
+</footer>
+
+<script>
+  let currentLang = 'de';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      if (el.dataset.lang === lang) {
+        el.classList.add('visible');
+      } else {
+        el.classList.remove('visible');
+      }
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('btn-' + lang).classList.add('active');
+  }
+</script>
+
+</body>
+</html>

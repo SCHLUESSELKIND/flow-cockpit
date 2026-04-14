@@ -1,0 +1,27 @@
+[Unit]
+Description=ADHScockpit Admin Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/adhscockpit/admin
+ExecStart=/usr/bin/node /var/www/adhscockpit/admin/server.js
+EnvironmentFile=/var/www/adhscockpit/.env.production
+Environment=PORT=5071
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=adhscockpit-admin
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/adhscockpit/admin
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

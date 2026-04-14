@@ -1,0 +1,150 @@
+:root {
+  --void: #0A0C11;
+  --deep: #0F1118;
+  --surface: #141720;
+  --border: #1C2030;
+  --signal: #D4A24A;
+  --teal: #4AADA8;
+  --red: #CF5F5F;
+  --green: #6BBF7B;
+  --blue: #54A8E8;
+  --pink: #E84393;
+  --purple: #9878C4;
+  --lime: #B8D44A;
+  --t1: #E6E3DB;
+  --t2: #9A978F;
+  --t3: #A09A94;
+  --font: 'DM Sans', -apple-system, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Skip-to-content link */
+.fc-skip-link:focus {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--void);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, [role="button"] {
+  transition: opacity 0.15s, transform 0.1s, filter 0.15s;
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled), [role="button"]:hover {
+    filter: brightness(1.15);
+  }
+}
+
+button:active, [role="button"]:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Page transition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fc-page-enter {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Modal animation */
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.95); }
+}
+
+@keyframes impulseGateIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Warm shift for WIND-DOWN */
+.wind-down-active {
+  --void: #0D0B08;
+  --deep: #12100B;
+  --surface: #1A1610;
+  --signal: #C49A40;
+  --t1: #E0D8C8;
+}

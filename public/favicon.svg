@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Cockpit instrument background -->
+  <rect x="6" y="4" width="20" height="24" rx="8" fill="#4A4A6A"/>
+  <!-- White border ring -->
+  <rect x="8" y="6" width="16" height="20" rx="6" fill="#FFFFFF"/>
+  <!-- Inner dark -->
+  <rect x="9.5" y="7.5" width="13" height="17" rx="5" fill="#3D3D5C"/>
+  <!-- Brain left (pink) -->
+  <ellipse cx="13.5" cy="16" rx="3.5" ry="5" fill="#E84393"/>
+  <!-- Brain right (blue) -->
+  <ellipse cx="18.5" cy="16" rx="3.5" ry="5" fill="#54A8E8"/>
+  <!-- Brain divider -->
+  <line x1="16" y1="11" x2="16" y2="21" stroke="#3D3D5C" stroke-width="0.8"/>
+  <!-- Brain folds left -->
+  <path d="M11.5 13.5c1 0.5 2 0 2.5-0.5M11 16c1.2 0.3 2.5 0 3-0.5M11.5 18.5c1-0.5 2-0.3 2.5 0.3" stroke="#3D3D5C" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+  <!-- Brain folds right -->
+  <path d="M20.5 13.5c-1 0.5-2 0-2.5-0.5M21 16c-1.2 0.3-2.5 0-3-0.5M20.5 18.5c-1-0.5-2-0.3-2.5 0.3" stroke="#3D3D5C" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+</svg>

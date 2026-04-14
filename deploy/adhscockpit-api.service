@@ -1,0 +1,27 @@
+[Unit]
+Description=ADHScockpit API Proxy (Claude)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/adhscockpit/api
+ExecStart=/usr/bin/node /var/www/adhscockpit/api/server.js
+EnvironmentFile=/var/www/adhscockpit/.env.production
+Environment=PORT=5075
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=adhscockpit-api
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/adhscockpit/api
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

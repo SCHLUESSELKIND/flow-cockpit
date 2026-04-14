@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHScockpit — Your ADHD Brain, Optimized</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --void: #0A0C11;
+    --surface: #12151E;
+    --gold: #D4A24A;
+    --t1: #E8ECF4;
+    --t2: #8A92A8;
+    --t3: #555C72;
+    --green: #6BBF7B;
+    --border: #252A38;
+  }
+
+  body {
+    background: var(--void);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .card {
+    width: 1080px;
+    height: 1920px;
+    background: var(--void);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Subtle grid background */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,162,74,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,162,74,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  /* Glow orb */
+  .glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,162,74,0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    z-index: 0;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -60%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); }
+  }
+
+  .content { position: relative; z-index: 1; text-align: center; width: 100%; }
+
+  /* Score ring */
+  .score-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto 80px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease-out 0.3s forwards;
+  }
+
+  .score-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .ring-bg {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 12;
+  }
+
+  .ring-fill {
+    fill: none;
+    stroke: url(#goldGradient);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 1131;
+    stroke-dashoffset: 1131;
+    animation: fillRing 3s ease-out 0.8s forwards;
+  }
+
+  @keyframes fillRing {
+    to { stroke-dashoffset: 203.6; }
+  }
+
+  .score-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 120px;
+    font-weight: 700;
+    color: var(--t1);
+    letter-spacing: -2px;
+  }
+
+  .score-label {
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+  }
+
+  /* Headlines */
+  .headline-de {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--t1);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: slideUp 0.8s ease-out 2.5s forwards;
+  }
+
+  .headline-de .gold { color: var(--gold); }
+
+  .headline-en {
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--t2);
+    margin-bottom: 100px;
+    opacity: 0;
+    animation: slideUp 0.8s ease-out 2.8s forwards;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Features */
+  .features {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    margin-bottom: 120px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 30px;
+    color: var(--t2);
+    opacity: 0;
+  }
+
+  .feature:nth-child(1) { animation: popIn 0.5s ease-out 3.5s forwards; }
+  .feature:nth-child(2) { animation: popIn 0.5s ease-out 3.8s forwards; }
+  .feature:nth-child(3) { animation: popIn 0.5s ease-out 4.1s forwards; }
+
+  .feature .icon { font-size: 36px; }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    70% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Bottom CTA */
+  .bottom {
+    opacity: 0;
+    animation: slideUp 1s ease-out 5s forwards;
+  }
+
+  .logo-text {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--t1);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .logo-text .fc { color: var(--gold); }
+
+  .domain {
+    font-size: 30px;
+    color: var(--t3);
+    margin-bottom: 30px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  .cta {
+    display: inline-block;
+    padding: 20px 60px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  /* Loop: reset everything at 8s */
+  .card {
+    animation: loopReset 8s linear infinite;
+  }
+
+  @keyframes loopReset {
+    0%, 92% { opacity: 1; }
+    97% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="glow"></div>
+  <div class="content">
+    <div class="score-container">
+      <svg class="score-ring" viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#D4A24A" />
+            <stop offset="50%" stop-color="#E8C36A" />
+            <stop offset="100%" stop-color="#D4A24A" />
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="200" cy="200" r="180" />
+        <circle class="ring-fill" cx="200" cy="200" r="180" />
+      </svg>
+      <div class="score-value" id="scoreVal">0</div>
+      <div class="score-label">Flow Score</div>
+    </div>
+
+    <div class="headline-de">Dein ADHS-Gehirn.<br><span class="gold">Optimiert.</span></div>
+    <div class="headline-en">Your ADHD Brain. Optimized.</div>
+
+    <div class="features">
+      <div class="feature"><span class="icon">&#x1F512;</span> Verschl&uuml;sselt</div>
+      <div class="feature"><span class="icon">&#x1F4F1;</span> 100% Lokal</div>
+      <div class="feature"><span class="icon">&#x1F9E0;</span> KI-Copilot</div>
+    </div>
+
+    <div class="bottom">
+      <div class="logo-text"><span class="fc">ADHS</span>cockpit</div>
+      <div class="domain">adhsupport.de</div>
+      <div class="cta">Kostenlos starten</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function animateScore() {
+    const el = document.getElementById('scoreVal');
+    const target = 82;
+    const duration = 2800;
+    const start = performance.now();
+    const delay = 800;
+
+    function update(now) {
+      const elapsed = now - start - delay;
+      if (elapsed < 0) { requestAnimationFrame(update); return; }
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // Initial run + loop every 8s
+  animateScore();
+  setInterval(() => {
+    document.getElementById('scoreVal').textContent = '0';
+    // Re-trigger animations by cloning
+    const card = document.querySelector('.card');
+    const clone = card.cloneNode(true);
+    card.parentNode.replaceChild(clone, card);
+    animateScore();
+  }, 8000);
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHScockpit — Privacy & Trust</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --void: #0A0C11;
+    --surface: #12151E;
+    --gold: #D4A24A;
+    --t1: #E8ECF4;
+    --t2: #8A92A8;
+    --t3: #555C72;
+    --green: #6BBF7B;
+    --red: #E05555;
+    --border: #252A38;
+  }
+
+  body {
+    background: var(--void);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .card {
+    width: 1920px;
+    height: 1080px;
+    background: var(--void);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Grid background */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,162,74,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,162,74,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  /* Center divider glow */
+  .divider-glow {
+    position: absolute;
+    top: 10%;
+    bottom: 20%;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .divider-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 120px;
+    left: -59px;
+    background: linear-gradient(to bottom, transparent, rgba(212,162,74,0.04) 30%, rgba(212,162,74,0.04) 70%, transparent);
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 70px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease-out 0.2s forwards;
+  }
+
+  .header h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--t1);
+    letter-spacing: 1px;
+  }
+
+  .header h1 .gold { color: var(--gold); }
+
+  .header .sub {
+    font-size: 26px;
+    color: var(--t2);
+    margin-top: 12px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Comparison columns */
+  .comparison {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 160px;
+    align-items: flex-start;
+  }
+
+  .col {
+    width: 560px;
+  }
+
+  .col-header {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .col.bad .col-header {
+    color: var(--t3);
+  }
+
+  .col.good .col-header {
+    color: var(--gold);
+  }
+
+  /* List items */
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    font-size: 30px;
+    opacity: 0;
+  }
+
+  .item .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  /* Bad items */
+  .col.bad .item .icon {
+    background: rgba(224, 85, 85, 0.12);
+    color: var(--red);
+  }
+
+  .col.bad .item .text {
+    color: var(--t3);
+    text-decoration: line-through;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Good items */
+  .col.good .item .icon {
+    background: rgba(107, 191, 123, 0.12);
+    color: var(--green);
+  }
+
+  .col.good .item .text {
+    color: var(--t1);
+  }
+
+  /* Animation delays for items */
+  .col.bad .item:nth-child(2) { animation: slideInLeft 0.5s ease-out 0.8s forwards; }
+  .col.bad .item:nth-child(3) { animation: slideInLeft 0.5s ease-out 1.3s forwards; }
+  .col.bad .item:nth-child(4) { animation: slideInLeft 0.5s ease-out 1.8s forwards; }
+  .col.bad .item:nth-child(5) { animation: slideInLeft 0.5s ease-out 2.3s forwards; }
+
+  .col.good .item:nth-child(2) { animation: slideInRight 0.5s ease-out 1.0s forwards; }
+  .col.good .item:nth-child(3) { animation: slideInRight 0.5s ease-out 1.5s forwards; }
+  .col.good .item:nth-child(4) { animation: slideInRight 0.5s ease-out 2.0s forwards; }
+  .col.good .item:nth-child(5) { animation: slideInRight 0.5s ease-out 2.5s forwards; }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Bottom section */
+  .bottom {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease-out 3.5s forwards;
+  }
+
+  .bottom .personal {
+    font-size: 30px;
+    color: var(--t2);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .bottom .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .bottom .logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--t1);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+  }
+
+  .bottom .logo .fc { color: var(--gold); }
+
+  .bottom .sep { color: var(--border); font-size: 28px; }
+
+  .bottom .domain {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 24px;
+    color: var(--t3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* VS badge */
+  .vs-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--t3);
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: popIn 0.4s ease-out 0.5s forwards;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+    70% { transform: translate(-50%, -50%) scale(1.15); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="divider-glow"></div>
+  <div class="vs-badge">VS</div>
+
+  <div class="header">
+    <h1>Datenschutz ist kein <span class="gold">Feature</span></h1>
+    <div class="sub">Es ist das Fundament.</div>
+  </div>
+
+  <div class="comparison">
+    <!-- Bad: Other apps -->
+    <div class="col bad">
+      <div class="col-header">Andere Apps</div>
+      <div class="item">
+        <div class="icon">&#x2717;</div>
+        <span class="text">Cloud-Speicher</span>
+      </div>
+      <div class="item">
+        <div class="icon">&#x2717;</div>
+        <span class="text">Werbung</span>
+      </div>
+      <div class="item">
+        <div class="icon">&#x2717;</div>
+        <span class="text">Tracking</span>
+      </div>
+      <div class="item">
+        <div class="icon">&#x2717;</div>
+        <span class="text">Daten verkauft</span>
+      </div>
+    </div>
+
+    <!-- Good: ADHScockpit -->
+    <div class="col good">
+      <div class="col-header">ADHScockpit</div>
+      <div class="item">
+        <div class="icon">&#x2713;</div>
+        <span class="text">AES-256 verschl&uuml;sselt</span>
+      </div>
+      <div class="item">
+        <div class="icon">&#x2713;</div>
+        <span class="text">100% auf deinem Ger&auml;t</span>
+      </div>
+      <div class="item">
+        <div class="icon">&#x2713;</div>
+        <span class="text">Keine Werbung &mdash; niemals</span>
+      </div>
+      <div class="item">
+        <div class="icon">&#x2713;</div>
+        <span class="text">Deine Daten geh&ouml;ren dir</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="personal">Gebaut aus eigener Erfahrung mit ADHS.</div>
+    <div class="brand">
+      <span class="logo"><span class="fc">ADHS</span>cockpit</span>
+      <span class="sep">|</span>
+      <span class="domain">adhsupport.de</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
