@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Ultra-stilisiert: Gehirn als zwei elegante C-Kurven -->
+  <!-- Left hemisphere — single elegant stroke -->
+  <path d="M248 305 C195 295, 135 255, 132 195 C129 140, 175 108, 230 105 C248 104, 254 112, 256 125"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Right hemisphere -->
+  <path d="M256 125 C258 112, 264 104, 282 105 C337 108, 383 140, 380 195 C377 255, 317 295, 264 305"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Einzige Gehirnfalte — eine elegant geschwungene Linie -->
+  <path d="M155 215 C195 195, 245 193, 256 202 C267 193, 317 195, 357 215"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.2"/>
+  <!-- Nadel — from center of brain downward, thin -->
+  <line x1="256" y1="150" x2="256" y2="360" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+  <!-- Nadel zeigt leicht nach rechts-oben am Pivot -->
+  <line x1="256" y1="305" x2="310" y2="155" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <!-- Feiner Pivot -->
+  <circle cx="256" cy="305" r="4.5" fill="#1A1A1A"/>
+</svg>

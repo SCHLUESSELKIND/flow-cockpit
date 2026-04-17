@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Stilisierte Gehirn-Silhouette als offener Bogen — elegant, nicht plump -->
+  <!-- Nur die obere Hälfte des Gehirns, wie ein Tacho-Display -->
+  <!-- Left arc -->
+  <path d="M145 310
+    C125 270, 120 200, 150 155
+    C180 115, 225 100, 256 100"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Right arc -->
+  <path d="M256 100
+    C287 100, 332 115, 362 155
+    C392 200, 387 270, 367 310"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Minimal sulci — just 2 elegant curves hinting at brain folds -->
+  <path d="M168 195 C200 178, 240 176, 256 185"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.2"/>
+  <path d="M256 185 C272 176, 312 178, 344 195"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.2"/>
+  <!-- Tacho-Nadel — dünn, elegant, leicht angewinkelt -->
+  <line x1="256" y1="295" x2="295" y2="138" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Nadel-Pivot — klein, fein -->
+  <circle cx="256" cy="295" r="5" fill="#1A1A1A"/>
+  <!-- Kleine Tick-Marks am Bogen — wie Tacho-Skala -->
+  <line x1="145" y1="310" x2="150" y2="300" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="367" y1="310" x2="362" y2="300" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="128" y1="245" x2="138" y2="240" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="384" y1="245" x2="374" y2="240" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+  <line x1="256" y1="98" x2="256" y2="108" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+</svg>

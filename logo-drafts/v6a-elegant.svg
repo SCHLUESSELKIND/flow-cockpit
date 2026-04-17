@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain outline — thin, elegant -->
+  <path d="M140 320
+    C115 280, 115 195, 160 150
+    C200 115, 235 105, 256 105
+    C277 105, 312 115, 352 150
+    C397 195, 397 280, 372 320"
+    fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Midline cleft — subtle hemisphere split -->
+  <path d="M256 108 C254 135, 252 160, 256 185"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <!-- Brain fold 1 — upper left -->
+  <path d="M175 185 C195 170, 230 168, 250 178"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+  <!-- Brain fold 2 — upper right -->
+  <path d="M262 178 C282 168, 317 170, 337 185"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+  <!-- Brain fold 3 — lower left -->
+  <path d="M155 250 C180 235, 220 232, 248 245"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" opacity="0.25"/>
+  <!-- Brain fold 4 — lower right -->
+  <path d="M264 245 C292 232, 332 235, 357 250"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" opacity="0.25"/>
+  <!-- Vertical control line — the stick -->
+  <line x1="256" y1="185" x2="256" y2="395" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <!-- Activation dot -->
+  <circle cx="256" cy="395" r="8" fill="#1A1A1A"/>
+</svg>

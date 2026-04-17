@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain silhouette as gauge/tacho — open at bottom -->
+  <!-- Left hemisphere -->
+  <path d="M256 340
+    C195 340, 120 300, 115 220
+    C110 155, 150 110, 200 100
+    C230 94, 248 105, 256 120"
+    fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Right hemisphere -->
+  <path d="M256 120
+    C264 105, 282 94, 312 100
+    C362 110, 402 155, 397 220
+    C392 300, 317 340, 256 340"
+    fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Brain fold / sulcus — left (acts as gauge marking) -->
+  <path d="M148 205 C175 185, 220 182, 248 195"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <!-- Brain fold / sulcus — right -->
+  <path d="M264 195 C292 182, 337 185, 364 205"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <!-- Brain fold — lower left -->
+  <path d="M135 270 C165 252, 215 248, 248 260"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.2"/>
+  <!-- Brain fold — lower right -->
+  <path d="M264 260 C297 248, 347 252, 377 270"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.2"/>
+  <!-- Gauge needle — pointing upper right (optimal state) -->
+  <line x1="256" y1="310" x2="320" y2="155" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <!-- Needle pivot point -->
+  <circle cx="256" cy="310" r="10" fill="#1A1A1A"/>
+</svg>

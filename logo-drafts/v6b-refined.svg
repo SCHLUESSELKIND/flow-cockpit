@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain — left hemisphere -->
+  <path d="M248 320
+    C200 315, 135 280, 130 210
+    C125 150, 170 115, 215 110
+    C240 107, 250 112, 256 120"
+    fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <!-- Brain — right hemisphere -->
+  <path d="M256 120
+    C262 112, 272 107, 297 110
+    C342 115, 387 150, 382 210
+    C377 280, 312 315, 264 320"
+    fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sulcus 1 — top left curve -->
+  <path d="M185 175 C205 158, 235 155, 252 165"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+  <!-- Sulcus 2 — top right curve -->
+  <path d="M260 165 C277 155, 307 158, 327 175"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+  <!-- Sulcus 3 — mid left -->
+  <path d="M155 235 C180 218, 225 215, 250 228"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+  <!-- Sulcus 4 — mid right -->
+  <path d="M262 228 C287 215, 332 218, 357 235"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+  <!-- Sulcus 5 — lower left -->
+  <path d="M165 275 C190 262, 225 260, 248 270"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.18"/>
+  <!-- Sulcus 6 — lower right -->
+  <path d="M264 270 C287 260, 322 262, 347 275"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.18"/>
+  <!-- Center control line -->
+  <line x1="256" y1="165" x2="256" y2="400" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Dot -->
+  <circle cx="256" cy="400" r="7" fill="#1A1A1A"/>
+</svg>

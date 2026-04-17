@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C060"/>
+      <stop offset="50%" stop-color="#D4A24A"/>
+      <stop offset="100%" stop-color="#B8862E"/>
+    </linearGradient>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1018"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+    <linearGradient id="needle2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4A24A" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#E8C060"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg2)"/>
+
+  <!-- Outer gauge ring -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#D4A24A" stroke-width="4" opacity="0.12"/>
+
+  <!-- Main gauge arc (270° sweep, open at bottom) -->
+  <path d="M130 360 A160 160 0 1 1 382 360"
+    fill="none" stroke="url(#gold2)" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Tick marks on the gauge -->
+  <g opacity="0.35" stroke="#D4A24A" stroke-width="3" stroke-linecap="round">
+    <!-- 7 ticks evenly spaced along the arc -->
+    <line x1="120" y1="300" x2="140" y2="290"/>
+    <line x1="112" y1="230" x2="134" y2="234"/>
+    <line x1="140" y1="165" x2="158" y2="175"/>
+    <line x1="200" y1="118" x2="208" y2="138"/>
+    <line x1="270" y1="100" x2="270" y2="122"/>
+    <line x1="340" y1="118" x2="332" y2="138"/>
+    <line x1="390" y1="170" x2="374" y2="180"/>
+  </g>
+
+  <!-- Needle — pointing to "flow zone" (upper right, ~2 o'clock) -->
+  <line x1="256" y1="264" x2="370" y2="148"
+    stroke="url(#needle2)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Needle center hub -->
+  <circle cx="256" cy="264" r="18" fill="#0E1018" stroke="#D4A24A" stroke-width="4"/>
+  <circle cx="256" cy="264" r="6" fill="#D4A24A"/>
+
+  <!-- Needle tip glow -->
+  <circle cx="370" cy="148" r="10" fill="#D4A24A" opacity="0.25"/>
+  <circle cx="370" cy="148" r="4" fill="#E8C060"/>
+
+  <!-- F inside the gauge -->
+  <text x="214" y="340" font-family="'DM Sans', Arial, sans-serif" font-weight="800" font-size="80" fill="#D4A24A" opacity="0.6" letter-spacing="-0.02em">F</text>
+
+  <!-- "FLOW" label at bottom -->
+  <text x="256" y="420" font-family="'DM Sans', Arial, sans-serif" font-weight="700" font-size="28" fill="#E8ECF4" text-anchor="middle" letter-spacing="0.15em">FLOW</text>
+  <text x="256" y="448" font-family="monospace" font-weight="500" font-size="18" fill="#D4A24A" text-anchor="middle" letter-spacing="0.2em" opacity="0.7">COCKPIT</text>
+</svg>

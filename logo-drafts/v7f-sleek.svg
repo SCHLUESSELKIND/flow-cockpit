@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Sleek brain-gauge: Gehirn-Umriss als Halbbogen, Nadel als Hauptelement -->
+  <!-- Outer brain arc — left -->
+  <path d="M150 320 C120 280, 110 215, 140 165 C170 118, 220 100, 256 100"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Outer brain arc — right -->
+  <path d="M256 100 C292 100, 342 118, 372 165 C402 215, 392 280, 362 320"
+    fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Inner brain contour — left (gives brain depth) -->
+  <path d="M180 295 C160 260, 152 210, 172 172 C192 138, 230 125, 256 125"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.15"/>
+  <!-- Inner brain contour — right -->
+  <path d="M256 125 C282 125, 320 138, 340 172 C360 210, 352 260, 332 295"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.15"/>
+  <!-- Single sulcus hint -->
+  <path d="M165 225 C205 208, 250 206, 256 212 C262 206, 307 208, 347 225"
+    fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" opacity="0.18"/>
+  <!-- Nadel — elegant, leicht angewinkelt -->
+  <line x1="256" y1="300" x2="285" y2="140" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Pivot — small -->
+  <circle cx="256" cy="300" r="5" fill="#1A1A1A"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain as tacho — rounder, more compact -->
+  <!-- Left half -->
+  <path d="M160 330
+    C130 300, 110 250, 115 200
+    C120 145, 165 108, 215 100
+    C240 96, 252 108, 256 125"
+    fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Right half -->
+  <path d="M256 125
+    C260 108, 272 96, 297 100
+    C347 108, 392 145, 397 200
+    C402 250, 382 300, 352 330"
+    fill="none" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sulcus left — like a gauge tick -->
+  <path d="M140 235 C175 215, 225 212, 250 225"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+  <!-- Sulcus right -->
+  <path d="M262 225 C287 212, 337 215, 372 235"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+  <!-- Central fissure hint -->
+  <line x1="256" y1="100" x2="256" y2="140" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
+  <!-- Gauge needle — vertical/centered (balanced state) -->
+  <line x1="256" y1="300" x2="256" y2="140" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Needle base / pivot -->
+  <circle cx="256" cy="300" r="9" fill="#1A1A1A"/>
+  <!-- Small dot at needle tip -->
+  <circle cx="256" cy="140" r="4" fill="#1A1A1A" opacity="0.4"/>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C060"/>
+      <stop offset="50%" stop-color="#D4A24A"/>
+      <stop offset="100%" stop-color="#B8862E"/>
+    </linearGradient>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1018"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4A24A" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#D4A24A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spark3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C060"/>
+      <stop offset="100%" stop-color="#D4A24A" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg3)"/>
+
+  <!-- Shield shape — racing crest style -->
+  <path d="M256 56
+    C256 56, 400 72, 420 88
+    C440 104, 448 144, 448 192
+    C448 296, 380 380, 256 448
+    C132 380, 64 296, 64 192
+    C64 144, 72 104, 92 88
+    C112 72, 256 56, 256 56Z"
+    fill="url(#shieldFill)" stroke="url(#gold3)" stroke-width="5"/>
+
+  <!-- Inner shield line -->
+  <path d="M256 88
+    C256 88, 376 100, 392 112
+    C408 124, 416 156, 416 196
+    C416 280, 360 352, 256 410
+    C152 352, 96 280, 96 196
+    C96 156, 104 124, 120 112
+    C136 100, 256 88, 256 88Z"
+    fill="none" stroke="#D4A24A" stroke-width="1.5" opacity="0.2"/>
+
+  <!-- Central neuron body -->
+  <circle cx="256" cy="220" r="32" fill="#0E1018" stroke="url(#gold3)" stroke-width="5"/>
+  <circle cx="256" cy="220" r="14" fill="#D4A24A" opacity="0.15"/>
+  <circle cx="256" cy="220" r="6" fill="#D4A24A"/>
+
+  <!-- Dendrites / neural branches radiating out -->
+  <!-- Top -->
+  <path d="M256 188 C256 160, 240 140, 220 120"
+    stroke="url(#spark3)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="220" cy="120" r="5" fill="#D4A24A" opacity="0.5"/>
+
+  <path d="M256 188 C260 155, 280 135, 305 118"
+    stroke="url(#spark3)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="305" cy="118" r="4" fill="#D4A24A" opacity="0.4"/>
+
+  <!-- Left -->
+  <path d="M224 220 C196 215, 170 228, 148 218"
+    stroke="url(#spark3)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="148" cy="218" r="5" fill="#D4A24A" opacity="0.45"/>
+
+  <!-- Right -->
+  <path d="M288 220 C316 215, 342 228, 364 218"
+    stroke="url(#spark3)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="364" cy="218" r="5" fill="#D4A24A" opacity="0.45"/>
+
+  <!-- Bottom left -->
+  <path d="M240 250 C225 275, 200 290, 180 310"
+    stroke="url(#spark3)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="180" cy="310" r="4" fill="#D4A24A" opacity="0.35"/>
+
+  <!-- Bottom right -->
+  <path d="M272 250 C287 275, 312 290, 332 310"
+    stroke="url(#spark3)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="332" cy="310" r="4" fill="#D4A24A" opacity="0.35"/>
+
+  <!-- Small synapse sparks -->
+  <circle cx="204" cy="148" r="2.5" fill="#E8C060" opacity="0.3"/>
+  <circle cx="320" cy="152" r="2" fill="#E8C060" opacity="0.25"/>
+  <circle cx="160" cy="250" r="2" fill="#E8C060" opacity="0.2"/>
+  <circle cx="352" cy="250" r="2" fill="#E8C060" opacity="0.2"/>
+
+  <!-- Bottom text -->
+  <text x="256" y="390" font-family="'DM Sans', Arial, sans-serif" font-weight="800" font-size="32" fill="#E8ECF4" text-anchor="middle" letter-spacing="0.08em">FLOW</text>
+  <text x="256" y="418" font-family="monospace" font-weight="500" font-size="20" fill="#D4A24A" text-anchor="middle" letter-spacing="0.18em" opacity="0.7">COCKPIT</text>
+</svg>

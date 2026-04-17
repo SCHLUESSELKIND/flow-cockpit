@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold4b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C060"/>
+      <stop offset="50%" stop-color="#D4A24A"/>
+      <stop offset="100%" stop-color="#B8862E"/>
+    </linearGradient>
+    <linearGradient id="shaft4b" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4A24A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#D4A24A" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#0A0C11"/>
+
+  <!-- Base — clean ellipse -->
+  <ellipse cx="256" cy="408" rx="80" ry="20" fill="none" stroke="url(#gold4b)" stroke-width="3.5"/>
+  <ellipse cx="256" cy="408" rx="80" ry="20" fill="#D4A24A" opacity="0.04"/>
+
+  <!-- Shaft — clean straight -->
+  <rect x="246" y="235" width="20" height="178" rx="4" fill="url(#shaft4b)"/>
+
+  <!-- Brain grip — simplified, geometric but organic -->
+  <!-- Outer brain shape -->
+  <ellipse cx="256" cy="165" rx="95" ry="82" fill="#0A0C11" stroke="url(#gold4b)" stroke-width="4.5"/>
+
+  <!-- Brain center divide -->
+  <line x1="256" y1="90" x2="256" y2="235" stroke="#D4A24A" stroke-width="1.5" opacity="0.15"/>
+
+  <!-- Left hemisphere curves — 3 clean arcs -->
+  <path d="M185 125 Q220 118, 250 130" stroke="#D4A24A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M172 162 Q215 152, 250 165" stroke="#D4A24A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+  <path d="M180 198 Q218 190, 250 200" stroke="#D4A24A" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.3"/>
+
+  <!-- Right hemisphere curves — mirrored -->
+  <path d="M327 125 Q292 118, 262 130" stroke="#D4A24A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M340 162 Q297 152, 262 165" stroke="#D4A24A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+  <path d="M332 198 Q294 190, 262 200" stroke="#D4A24A" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.3"/>
+
+  <!-- Thumb button on stick — a small circle that's also the "activation" -->
+  <circle cx="256" cy="258" r="10" fill="#0A0C11" stroke="#D4A24A" stroke-width="2.5"/>
+  <circle cx="256" cy="258" r="4" fill="#E8C060"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#4A4A5A"/>
+    </linearGradient>
+    <linearGradient id="needleGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#D4A24A"/>
+      <stop offset="100%" stop-color="#E8C878"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain arc — left, gradient stroke -->
+  <path d="M148 328
+    C115 282, 108 208, 142 155
+    C175 110, 225 96, 256 96"
+    fill="none" stroke="url(#brainGrad)" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Brain arc — right -->
+  <path d="M256 96
+    C287 96, 337 110, 370 155
+    C404 208, 397 282, 364 328"
+    fill="none" stroke="url(#brainGrad)" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Sulcus 1 — left -->
+  <path d="M160 188 C195 170, 240 168, 254 178"
+    fill="none" stroke="#6B7B8D" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+  <!-- Sulcus 1 — right -->
+  <path d="M258 178 C272 168, 317 170, 352 188"
+    fill="none" stroke="#6B7B8D" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+  <!-- Sulcus 2 — left -->
+  <path d="M138 248 C178 230, 230 228, 252 240"
+    fill="none" stroke="#6B7B8D" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+  <!-- Sulcus 2 — right -->
+  <path d="M260 240 C282 228, 334 230, 374 248"
+    fill="none" stroke="#6B7B8D" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+  <!-- Sulcus 3 — left -->
+  <path d="M148 292 C182 278, 228 276, 250 285"
+    fill="none" stroke="#6B7B8D" stroke-width="1.5" stroke-linecap="round" opacity="0.18"/>
+  <!-- Sulcus 3 — right -->
+  <path d="M262 285 C284 276, 330 278, 364 292"
+    fill="none" stroke="#6B7B8D" stroke-width="1.5" stroke-linecap="round" opacity="0.18"/>
+  <!-- Needle — gradient gold -->
+  <line x1="256" y1="305" x2="298" y2="138" stroke="url(#needleGrad)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Pivot -->
+  <circle cx="256" cy="305" r="8" fill="#D4A24A"/>
+  <!-- Needle tip glow -->
+  <circle cx="298" cy="138" r="3" fill="#E8C878" opacity="0.6"/>
+</svg>

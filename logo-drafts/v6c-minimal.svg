@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain outline — continuous, elegant thin stroke -->
+  <path d="M256 108
+    C200 108, 128 145, 128 220
+    C128 295, 185 335, 248 335
+    L248 335
+    M256 108
+    C312 108, 384 145, 384 220
+    C384 295, 327 335, 264 335"
+    fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <!-- Central fissure — defines the two hemispheres -->
+  <line x1="256" y1="108" x2="256" y2="175" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <!-- Sulcus — left upper (lateral sulcus inspired) -->
+  <path d="M152 210 C185 190, 228 190, 250 205"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <!-- Sulcus — right upper -->
+  <path d="M262 205 C284 190, 327 190, 360 210"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <!-- Sulcus — left lower -->
+  <path d="M160 270 C190 255, 228 255, 250 265"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.2"/>
+  <!-- Sulcus — right lower -->
+  <path d="M262 265 C284 255, 322 255, 352 270"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.2"/>
+  <!-- Control line — from brain base down -->
+  <line x1="256" y1="200" x2="256" y2="405" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Activation dot -->
+  <circle cx="256" cy="405" r="7" fill="#1A1A1A"/>
+</svg>

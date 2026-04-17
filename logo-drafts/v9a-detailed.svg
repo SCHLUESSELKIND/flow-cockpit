@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+
+  <!-- Orbital rings around brain -->
+  <ellipse cx="256" cy="240" rx="210" ry="120" fill="none" stroke="#1A1A1A" stroke-width="0.8" opacity="0.15" transform="rotate(-20 256 240)"/>
+  <ellipse cx="256" cy="240" rx="195" ry="105" fill="none" stroke="#1A1A1A" stroke-width="0.6" opacity="0.1" transform="rotate(25 256 240)"/>
+  <ellipse cx="256" cy="240" rx="180" ry="90" fill="none" stroke="#1A1A1A" stroke-width="0.5" opacity="0.08" transform="rotate(-50 256 240)"/>
+
+  <!-- Brain outline — left hemisphere, detailed -->
+  <path d="M252 145
+    C235 142, 205 148, 185 158
+    C162 170, 145 188, 138 210
+    C130 235, 132 262, 140 282
+    C148 305, 165 320, 185 330
+    C205 342, 230 340, 250 335"
+    fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Brain outline — right hemisphere -->
+  <path d="M260 145
+    C277 142, 307 148, 327 158
+    C350 170, 367 188, 374 210
+    C382 235, 380 262, 372 282
+    C364 305, 347 320, 327 330
+    C307 342, 282 340, 262 335"
+    fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Brain stem -->
+  <path d="M250 335 C248 348, 245 362, 248 375 C252 385, 260 385, 264 375 C267 362, 264 348, 262 335"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Central fissure -->
+  <path d="M256 148 C254 165, 253 185, 255 205 C257 225, 256 250, 256 270"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- == LEFT HEMISPHERE FOLDS == -->
+  <!-- Frontal lobe — upper folds -->
+  <path d="M200 158 C210 165, 225 168, 248 162"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M185 172 C200 178, 222 182, 250 175"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M168 188 C188 195, 215 200, 252 192"
+    fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Lateral sulcus (Sylvian fissure) — left -->
+  <path d="M145 215 C170 225, 200 228, 248 215"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Temporal/parietal folds — left -->
+  <path d="M155 235 C178 242, 208 245, 250 238"
+    fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+  <path d="M148 255 C172 262, 205 265, 250 258"
+    fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>
+  <path d="M142 275 C168 282, 200 285, 250 278"
+    fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" opacity="0.28"/>
+  <path d="M150 295 C172 302, 205 305, 248 298"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+  <path d="M165 315 C185 320, 210 322, 248 315"
+    fill="none" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" opacity="0.2"/>
+
+  <!-- == RIGHT HEMISPHERE FOLDS == -->
+  <!-- Frontal lobe — upper folds -->
+  <path d="M264 162 C287 168, 302 165, 312 158"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M262 175 C290 182, 312 178, 327 172"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M260 192 C297 200, 324 195, 344 188"
+    fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Lateral sulcus — right -->
+  <path d="M264 215 C312 228, 342 225, 367 215"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Temporal/parietal folds — right -->
+  <path d="M262 238 C304 245, 334 242, 357 235"
+    fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+  <path d="M262 258 C307 265, 340 262, 364 255"
+    fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>
+  <path d="M262 278 C312 285, 344 282, 370 275"
+    fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" opacity="0.28"/>
+  <path d="M264 298 C307 305, 340 302, 362 295"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+  <path d="M264 315 C302 322, 327 320, 347 315"
+    fill="none" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" opacity="0.2"/>
+
+  <!-- Tacho needle — golden, cutting through center -->
+  <line x1="256" y1="320" x2="300" y2="155" stroke="#D4A24A" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="256" cy="320" r="7" fill="#D4A24A"/>
+
+  <!-- Sparkles -->
+  <g fill="#1A1A1A" opacity="0.3">
+    <!-- 4-point star sparkles -->
+    <path d="M120 155 L123 160 L120 165 L117 160Z"/>
+    <path d="M392 170 L395 175 L392 180 L389 175Z"/>
+    <path d="M150 340 L153 345 L150 350 L147 345Z"/>
+    <path d="M365 335 L368 340 L365 345 L362 340Z"/>
+    <path d="M340 120 L342 124 L340 128 L338 124Z"/>
+    <path d="M175 125 L177 129 L175 133 L173 129Z"/>
+    <path d="M100 250 L102 254 L100 258 L98 254Z"/>
+    <path d="M412 245 L414 249 L412 253 L410 249Z"/>
+  </g>
+</svg>

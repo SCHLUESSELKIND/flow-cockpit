@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain-Tacho: dickere Outline, Gehirn-Struktur, mehrfarbig -->
+  <!-- Gehirn-Bogen links -->
+  <path d="M150 325
+    C118 280, 108 210, 142 158
+    C172 115, 222 98, 256 98"
+    fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+  <!-- Gehirn-Bogen rechts -->
+  <path d="M256 98
+    C290 98, 340 115, 370 158
+    C404 210, 394 280, 362 325"
+    fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+  <!-- Gehirnfalte 1 — oberes Drittel, kräftiger -->
+  <path d="M162 185 C198 165, 242 163, 256 175"
+    fill="none" stroke="#8B9DAF" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M256 175 C270 163, 314 165, 350 185"
+    fill="none" stroke="#8B9DAF" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+  <!-- Gehirnfalte 2 — mittleres Drittel -->
+  <path d="M135 240 C175 222, 232 218, 256 230"
+    fill="none" stroke="#8B9DAF" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+  <path d="M256 230 C280 218, 337 222, 377 240"
+    fill="none" stroke="#8B9DAF" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+  <!-- Gehirnfalte 3 — unteres Drittel -->
+  <path d="M145 285 C180 270, 230 268, 252 278"
+    fill="none" stroke="#8B9DAF" stroke-width="1.8" stroke-linecap="round" opacity="0.25"/>
+  <path d="M260 278 C282 268, 332 270, 367 285"
+    fill="none" stroke="#8B9DAF" stroke-width="1.8" stroke-linecap="round" opacity="0.25"/>
+  <!-- Tacho-Nadel — Akzentfarbe -->
+  <line x1="256" y1="305" x2="300" y2="140" stroke="#D4A24A" stroke-width="4" stroke-linecap="round"/>
+  <!-- Pivot — Akzentfarbe -->
+  <circle cx="256" cy="305" r="8" fill="#D4A24A"/>
+  <!-- Kleine Skala-Ticks -->
+  <line x1="150" y1="325" x2="155" y2="315" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+  <line x1="362" y1="325" x2="357" y2="315" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+</svg>

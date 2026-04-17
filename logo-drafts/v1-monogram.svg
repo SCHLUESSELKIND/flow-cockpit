@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C060"/>
+      <stop offset="50%" stop-color="#D4A24A"/>
+      <stop offset="100%" stop-color="#B8862E"/>
+    </linearGradient>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1018"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg1)"/>
+
+  <!-- Subtle border -->
+  <rect x="4" y="4" width="504" height="504" rx="92" fill="none" stroke="#D4A24A" stroke-width="2" opacity="0.15"/>
+
+  <!-- F letterform -->
+  <path d="M148 136 h120 v40 h-76 v52 h64 v38 h-64 v110 h-44 z"
+    fill="url(#gold1)"/>
+
+  <!-- C letterform wrapping the F -->
+  <path d="M340 152 c48 0 72 28 72 72 v0"
+    stroke="url(#gold1)" stroke-width="36" stroke-linecap="round" fill="none"/>
+  <path d="M412 288 c0 44-24 72-72 72 h-32"
+    stroke="url(#gold1)" stroke-width="36" stroke-linecap="round" fill="none"/>
+
+  <!-- Flow line / tachometer needle cutting through -->
+  <path d="M180 310 C220 290, 300 200, 400 168"
+    stroke="#E8C060" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+  <!-- Needle tip glow dot -->
+  <circle cx="400" cy="168" r="8" fill="#E8C060" opacity="0.7"/>
+  <circle cx="400" cy="168" r="4" fill="#FFFFFF" opacity="0.9"/>
+</svg>

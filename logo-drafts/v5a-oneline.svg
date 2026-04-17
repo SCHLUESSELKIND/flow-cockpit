@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0A0C11"/>
+  <!-- Single continuous line: brain curve morphing into a flight path -->
+  <path d="M140 310
+    C120 280, 120 200, 160 160
+    C200 120, 240 110, 256 110
+    C272 110, 312 120, 352 160
+    C392 200, 392 280, 372 310"
+    fill="none" stroke="#D4A24A" stroke-width="6" stroke-linecap="round"/>
+  <!-- Brain fold — one single line -->
+  <path d="M190 195 C220 180, 290 180, 322 195"
+    fill="none" stroke="#D4A24A" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <!-- Vertical control line through center — the "stick" -->
+  <line x1="256" y1="155" x2="256" y2="380" stroke="#D4A24A" stroke-width="5" stroke-linecap="round"/>
+  <!-- Dot — activation point -->
+  <circle cx="256" cy="380" r="10" fill="#D4A24A"/>
+</svg>

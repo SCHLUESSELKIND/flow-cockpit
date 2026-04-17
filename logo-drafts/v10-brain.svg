@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+
+  <!-- Orbital rings (behind brain) -->
+  <ellipse cx="256" cy="245" rx="215" ry="130" fill="none" stroke="#1A1A1A" stroke-width="0.7" opacity="0.12" transform="rotate(-25 256 245)"/>
+  <ellipse cx="256" cy="245" rx="200" ry="115" fill="none" stroke="#1A1A1A" stroke-width="0.6" opacity="0.10" transform="rotate(20 256 245)"/>
+  <ellipse cx="256" cy="245" rx="185" ry="100" fill="none" stroke="#1A1A1A" stroke-width="0.5" opacity="0.08" transform="rotate(-55 256 245)"/>
+  <ellipse cx="256" cy="245" rx="170" ry="85" fill="none" stroke="#1A1A1A" stroke-width="0.4" opacity="0.06" transform="rotate(50 256 245)"/>
+
+  <!-- ========== BRAIN — LATERAL VIEW ========== -->
+  <!-- Main outline — top contour (frontal to occipital) -->
+  <path d="M155 255
+    C148 235, 148 210, 155 192
+    C162 172, 175 155, 195 142
+    C215 130, 240 125, 265 125
+    C290 125, 315 130, 335 142
+    C355 155, 370 175, 378 198
+    C385 220, 382 248, 375 268"
+    fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Main outline — bottom contour (temporal lobe + brainstem) -->
+  <path d="M155 255
+    C152 270, 155 288, 168 305
+    C182 325, 210 335, 240 340
+    C260 342, 280 340, 305 335
+    C330 328, 352 315, 365 295
+    C375 280, 378 268, 375 268"
+    fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Brainstem -->
+  <path d="M240 340 C238 352, 235 365, 238 378 C242 388, 252 392, 262 388 C268 378, 265 365, 262 352 C260 345, 258 342, 256 340"
+    fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Cerebellum — lower back -->
+  <path d="M310 330 C325 340, 340 345, 352 338 C362 330, 365 318, 365 305"
+    fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <path d="M318 338 C332 342, 345 340, 355 332"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+  <path d="M322 345 C335 348, 348 345, 358 338"
+    fill="none" stroke="#1A1A1A" stroke-width="1" stroke-linecap="round" opacity="0.25"/>
+
+  <!-- ========== GYRI AND SULCI — flowing wave lines ========== -->
+
+  <!-- Frontal lobe — top front area, wavy flowing lines -->
+  <path d="M175 165 C195 155, 220 150, 248 148 C260 148, 272 150, 285 155"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M168 178 C190 168, 218 162, 250 160 C275 160, 298 165, 318 172"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.42"/>
+  <path d="M162 192 C185 182, 215 175, 252 173 C288 175, 318 182, 342 192"
+    fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  <path d="M158 208 C182 198, 218 190, 256 188 C294 190, 328 198, 358 210"
+    fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+
+  <!-- Lateral (Sylvian) fissure — the deep, prominent diagonal line -->
+  <path d="M162 232 C190 245, 225 252, 260 248 C295 244, 330 235, 365 225"
+    fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Pre-central / post-central area — above Sylvian -->
+  <path d="M155 218 C180 212, 215 205, 256 202 C298 205, 332 212, 368 218"
+    fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Temporal lobe — below Sylvian, flowing curves -->
+  <path d="M160 252 C188 262, 222 268, 258 265 C295 262, 330 255, 368 248"
+    fill="none" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
+  <path d="M162 268 C190 278, 225 284, 260 282 C298 280, 335 272, 372 265"
+    fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>
+  <path d="M165 284 C195 294, 230 298, 262 296 C300 294, 338 288, 370 280"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/>
+  <path d="M172 298 C200 308, 235 312, 265 310 C300 308, 338 302, 365 295"
+    fill="none" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" opacity="0.24"/>
+  <path d="M185 312 C210 320, 240 324, 268 322 C300 320, 335 315, 358 308"
+    fill="none" stroke="#1A1A1A" stroke-width="1" stroke-linecap="round" opacity="0.2"/>
+  <path d="M200 325 C225 330, 250 333, 272 332 C300 330, 325 325, 345 320"
+    fill="none" stroke="#1A1A1A" stroke-width="0.9" stroke-linecap="round" opacity="0.16"/>
+
+  <!-- Parietal area — flowing lines in the mid-upper region -->
+  <path d="M260 155 C280 158, 305 165, 328 178 C348 190, 362 205, 372 222"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M250 160 C268 162, 295 170, 315 182 C338 198, 355 215, 368 238"
+    fill="none" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" opacity="0.25"/>
+
+  <!-- Occipital lobe — back of brain, subtle curves -->
+  <path d="M355 232 C365 245, 372 260, 372 275"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M348 242 C358 255, 365 270, 362 285"
+    fill="none" stroke="#1A1A1A" stroke-width="1" stroke-linecap="round" opacity="0.22"/>
+
+  <!-- Frontal pole — front curves -->
+  <path d="M165 210 C158 225, 155 242, 158 258"
+    fill="none" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M172 200 C162 218, 158 238, 160 255"
+    fill="none" stroke="#1A1A1A" stroke-width="1" stroke-linecap="round" opacity="0.22"/>
+
+  <!-- ========== SPARKLES ========== -->
+  <g fill="none" stroke="#1A1A1A" opacity="0.25">
+    <!-- Top sparkle -->
+    <line x1="348" y1="100" x2="348" y2="112" stroke-width="1"/>
+    <line x1="342" y1="106" x2="354" y2="106" stroke-width="1"/>
+    <!-- Top-left -->
+    <line x1="128" y1="148" x2="128" y2="158" stroke-width="0.8"/>
+    <line x1="123" y1="153" x2="133" y2="153" stroke-width="0.8"/>
+    <!-- Right -->
+    <line x1="408" y1="195" x2="408" y2="207" stroke-width="1"/>
+    <line x1="402" y1="201" x2="414" y2="201" stroke-width="1"/>
+    <!-- Bottom-right -->
+    <line x1="395" y1="330" x2="395" y2="340" stroke-width="0.8"/>
+    <line x1="390" y1="335" x2="400" y2="335" stroke-width="0.8"/>
+    <!-- Bottom-left -->
+    <line x1="118" y1="310" x2="118" y2="320" stroke-width="0.8"/>
+    <line x1="113" y1="315" x2="123" y2="315" stroke-width="0.8"/>
+    <!-- Left -->
+    <line x1="105" y1="228" x2="105" y2="238" stroke-width="0.8"/>
+    <line x1="100" y1="233" x2="110" y2="233" stroke-width="0.8"/>
+    <!-- Right mid -->
+    <line x1="415" y1="268" x2="415" y2="276" stroke-width="0.7"/>
+    <line x1="411" y1="272" x2="419" y2="272" stroke-width="0.7"/>
+    <!-- Top-right small -->
+    <line x1="170" y1="108" x2="170" y2="114" stroke-width="0.6"/>
+    <line x1="167" y1="111" x2="173" y2="111" stroke-width="0.6"/>
+  </g>
+
+  <!-- Small dot sparkles -->
+  <g fill="#1A1A1A" opacity="0.15">
+    <circle cx="135" cy="185" r="2"/>
+    <circle cx="400" cy="152" r="1.5"/>
+    <circle cx="385" cy="310" r="1.5"/>
+    <circle cx="125" cy="285" r="1.5"/>
+    <circle cx="280" cy="105" r="1.5"/>
+    <circle cx="190" cy="365" r="1.5"/>
+    <circle cx="340" cy="365" r="1.5"/>
+  </g>
+</svg>

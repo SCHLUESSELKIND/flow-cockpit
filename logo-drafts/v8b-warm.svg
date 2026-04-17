@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F5F3EF"/>
+  <!-- Brain-Tacho: warme Palette, kräftige Outline -->
+  <!-- Gehirn-Bogen links — dunkelgrau -->
+  <path d="M148 330
+    C115 285, 105 210, 140 155
+    C175 108, 225 95, 256 95"
+    fill="none" stroke="#2D2D2D" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Gehirn-Bogen rechts -->
+  <path d="M256 95
+    C287 95, 337 108, 372 155
+    C407 210, 397 285, 364 330"
+    fill="none" stroke="#2D2D2D" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Hemisphären-Split oben -->
+  <line x1="256" y1="95" x2="256" y2="140" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+  <!-- Sulci — linke Seite, warme Töne -->
+  <path d="M158 190 C195 172, 238 170, 252 180"
+    fill="none" stroke="#C0816A" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M135 248 C175 230, 228 228, 250 240"
+    fill="none" stroke="#C0816A" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <!-- Sulci — rechte Seite -->
+  <path d="M260 180 C274 170, 317 172, 354 190"
+    fill="none" stroke="#C0816A" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M262 240 C284 228, 337 230, 377 248"
+    fill="none" stroke="#C0816A" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <!-- Nadel — Signal-Gold -->
+  <line x1="256" y1="308" x2="298" y2="138" stroke="#D4A24A" stroke-width="4" stroke-linecap="round"/>
+  <!-- Pivot -->
+  <circle cx="256" cy="308" r="7.5" fill="#D4A24A"/>
+  <!-- Base line -->
+  <line x1="148" y1="330" x2="364" y2="330" stroke="#2D2D2D" stroke-width="1.5" stroke-linecap="round" opacity="0.12"/>
+</svg>
