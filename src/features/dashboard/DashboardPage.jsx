@@ -50,10 +50,12 @@ export default function DashboardPage() {
   const { items: streaks, refresh: refreshStreaks } = useDB('streaks');
 
   // Persist today's streak + daily score (populates streaks/daily_scores the UI reads).
+  // todayCheckin is included so a just-saved check-in re-triggers the write immediately
+  // (each useDB instance is independent, so the dashboard's checkIns won't refresh on its own).
   useEffect(() => {
     if (!cryptoReady) return;
     recordDailyProgress(profile?.type).then(() => refreshStreaks());
-  }, [cryptoReady, blocks, checkIns, profile?.type, refreshStreaks]);
+  }, [cryptoReady, blocks, checkIns, todayCheckin, profile?.type, refreshStreaks]);
 
   const today = todayKey();
   const todayBlocks = useMemo(() => blocks.filter(b => b.date === today), [blocks, today]);

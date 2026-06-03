@@ -165,12 +165,12 @@
     "blocksCompleted": "Blocks done",
     "completionRate": "Erfolgsrate",
     "trialBanner": "Trial: {days} Tage verbleibend",
-    "welcomeBackTitle": "Willkommen zurueck!",
-    "welcomeBackDesc": "Pausen gehoeren dazu. Dein Cockpit wartet auf dich — kein Druck, kein Urteil.",
-    "welcomeBackDesc_i": "Hey, schoenes Comeback. Kein Stress — lass uns einfach ganz klein anfangen. Ein Block reicht.",
-    "welcomeBackDesc_hi": "Du bist zurueck — nice! Hier ist dein Stand. Ein Blick, eine Entscheidung, los.",
-    "welcomeBackDesc_c": "Pausen gehoeren dazu. Dein Cockpit wartet auf dich — kein Druck, kein Urteil.",
-    "whereYouLeftOff": "Wo du aufgehoert hast",
+    "welcomeBackTitle": "Willkommen zurück!",
+    "welcomeBackDesc": "Pausen gehören dazu. Dein Cockpit wartet auf dich — kein Druck, kein Urteil.",
+    "welcomeBackDesc_i": "Hey, schönes Comeback. Kein Stress — lass uns einfach ganz klein anfangen. Ein Block reicht.",
+    "welcomeBackDesc_hi": "Du bist zurück — nice! Hier ist dein Stand. Ein Blick, eine Entscheidung, los.",
+    "welcomeBackDesc_c": "Pausen gehören dazu. Dein Cockpit wartet auf dich — kein Druck, kein Urteil.",
+    "whereYouLeftOff": "Wo du aufgehört hast",
     "letsGo": "Los geht's",
     "staleBlocks": "Vergessene Blocks",
     "staleBlocksHint": "Diese Blocks warten schon eine Weile. Neu planen oder loslassen?",
@@ -180,7 +180,7 @@
     "daysAgo": "vor {days} Tagen",
     "reschedule": "Heute",
     "letGo": "Loslassen",
-    "yourStrengths": "Deine Staerken"
+    "yourStrengths": "Deine Stärken"
   },
   "blocks": {
     "title": "Tagesplanung",
@@ -256,7 +256,7 @@
     "urgent": "Eilt",
     "important": "Wichtig",
     "niceToHave": "Nice-to-have",
-    "skipConfirm": "Diesen Block ueberspringen? Du kannst spaeter darauf zurueckkommen.",
+    "skipConfirm": "Diesen Block überspringen? Du kannst später darauf zurückkommen.",
     "quickfireRound": "Quickfire-Runde",
     "quickfireDesc": "3 x 10 Min. Kleine Aufgaben, schnell weg damit. Motor warmfahren.",
     "quickfireTask": "Aufgabe...",
@@ -273,7 +273,7 @@
     "noTemplates": "Noch keine Vorlagen",
     "deleteTemplate": "Vorlage löschen",
     "editBlock": "Block bearbeiten",
-    "deleteConfirm": "Block wirklich loeschen?",
+    "deleteConfirm": "Block wirklich löschen?",
     "goodEnough": "GUT GENUG",
     "goodEnoughHint": "Wann ist es gut genug? Definiere deine Fertig-Kriterien.",
     "goodEnoughPlaceholder": "Kriterium...",
@@ -285,10 +285,10 @@
     "feedbackHard": "Schwer",
     "howWasIt": "Wie lief der Block?",
     "almostThere": "Du bist fast da!",
-    "lastMileHint": "80% geschafft. Die letzten 20% sind der harte Teil — aber du bist naeher dran als du denkst. Ein Schritt noch.",
+    "lastMileHint": "80% geschafft. Die letzten 20% sind der harte Teil — aber du bist näher dran als du denkst. Ein Schritt noch.",
     "lastMileHint_i": "Du hast 80% geschafft — mega! Das ist schon richtig viel. Der Rest ist Feinschliff. Du schaffst das.",
     "lastMileHint_hi": "80% done. Nicht abschweifen jetzt — Fokus halten, sauber abschliessen. Fast geschafft.",
-    "lastMileHint_c": "80% geschafft. Die letzten 20% sind der harte Teil — aber du bist naeher dran als du denkst.",
+    "lastMileHint_c": "80% geschafft. Die letzten 20% sind der harte Teil — aber du bist näher dran als du denkst.",
     "gotIt": "Verstanden"
   },
   "coach": {
@@ -309,7 +309,7 @@
       "unfreeze": "UNFREEZE",
       "quickfire": "Quickfire",
       "mood": "Mood Check",
-      "more": "Erzaehl mehr",
+      "more": "Erzähl mehr",
       "revenue": "Quick EUR",
       "prioritize": "Priorisieren",
       "blocked": "Ich blockiere",
@@ -330,20 +330,20 @@
     "prompts": {
       "unfreeze": "Ich stecke fest. Motor stottert. Hilf mir.",
       "quickfire": "Ich brauche eine Quickfire-Runde. 3 kleine Aufgaben.",
-      "mood": "Wie fuehle ich mich gerade? Check mein Cockpit.",
-      "more": "Erzaehl mir mehr ueber mein Cockpit heute.",
+      "mood": "Wie fühle ich mich gerade? Check mein Cockpit.",
+      "more": "Erzähl mir mehr über mein Cockpit heute.",
       "revenue": "Was bringt mir schnell Geld? Analysiere meine Projekte und schlag was vor.",
       "prioritize": "Hilf mir priorisieren. Was ist heute am wichtigsten?",
       "blocked": "Ich blockiere gerade. Warum? Analysiere meine Blocker.",
       "breakeven": "Wie ist mein Weg zum Break-Even? Gib mir einen Plan.",
-      "penguin": "Ich fuehle mich frustriert und will aufgeben. Wende das Pinguin-Prinzip an: Zeig mir, was ich NICHT sehe — meine verborgenen Staerken, blinde Flecken, und was ich schon geschafft habe. Reframe meine Situation positiv.",
+      "penguin": "Ich fühle mich frustriert und will aufgeben. Wende das Pinguin-Prinzip an: Zeig mir, was ich NICHT sehe — meine verborgenen Stärken, blinde Flecken, und was ich schon geschafft habe. Reframe meine Situation positiv.",
       "eisenhower": "Ich habe zu viele Aufgaben und weiss nicht, was zuerst. Sortiere meine heutigen Blocks nach der Eisenhower-Matrix: Dringend+Wichtig, Wichtig aber nicht dringend, Dringend aber nicht wichtig, Weder noch. Gib mir eine klare Reihenfolge.",
       "plagegeist": "Welcher Plagegeist nervt mich gerade? Hier sind die ADHS-Plagegeister: 🦥 Lethargo (kann nicht starten), 🌫️ Brainfog (Vergesslichkeit), 🌪️ Chaotikus (nichts zu Ende bringen), ⚡ Impulso (impulsives Handeln), 😶 Muto (emotionale Blockade), 🐿️ Squirrel (Ablenkbarkeit). Frag mich, welcher gerade da ist, und gib mir eine konkrete Strategie gegen genau diesen Plagegeist. Externalisiere das Problem — nicht ICH bin das Problem, der Plagegeist ist es."
     },
     "starters": {
       "focus": "Wie bleibe ich heute fokussiert?",
       "morning": "Hilf mir, meinen Morgen zu planen",
-      "stuck": "Ich fuehle mich festgefahren"
+      "stuck": "Ich fühle mich festgefahren"
     }
   },
   "brainDump": {
@@ -587,7 +587,7 @@
     },
     "burn": "Burn / Monat",
     "hoursWeekly": "Stunden / Woche",
-    "milestone": "Naechster Meilenstein",
+    "milestone": "Nächster Meilenstein",
     "milestonePlaceholder": "z.B. MVP live, erster Kunde...",
     "progress": "Fortschritt",
     "frozen": "Eingefroren",
@@ -595,28 +595,28 @@
     "details": "Details",
     "edit": "Bearbeiten",
     "readiness": "Readiness Checklist",
-    "readinessAdd": "Neuen Punkt hinzufuegen...",
+    "readinessAdd": "Neuen Punkt hinzufügen...",
     "readinessCritical": "Launch-kritisch",
     "readinessProgress": "{done} von {total} erledigt",
     "blockers": "Blocker",
-    "blockerAdd": "Blocker hinzufuegen...",
+    "blockerAdd": "Blocker hinzufügen...",
     "blockerCost": "{amount}/Tag",
     "blockerCategories": {
       "technical": "Technisch",
       "decision": "Entscheidung",
-      "dependency": "Abhaengigkeit",
+      "dependency": "Abhängigkeit",
       "motivation": "Motivation",
       "other": "Sonstiges"
     },
-    "blockerResolved": "Geloest",
+    "blockerResolved": "Gelöst",
     "projectBlocks": "Blocks in diesem Projekt",
-    "noBlockers": "Keine Blocker — laeuft!",
+    "noBlockers": "Keine Blocker — läuft!",
     "noReadinessItems": "Noch keine Checklist-Punkte.",
     "optional": "Optional",
     "moreFields": "Mehr Felder",
     "resurrection": "Projekt wiederbeleben",
     "resurrectionDesc": "Dieses Projekt ist eingefroren. Wiederbeleben oder bewusst loslassen — beides ist eine gute Entscheidung.",
-    "resurrectBtn": "Naechste Schritte vorschlagen",
+    "resurrectBtn": "Nächste Schritte vorschlagen",
     "unfreezeBtn": "Projekt reaktivieren",
     "letGoBtn": "Bewusst loslassen"
   },
@@ -710,14 +710,14 @@
   },
   "types": {
     "adhdI": {
-      "label": "Ueberwiegend Unaufmerksam",
+      "label": "Überwiegend Unaufmerksam",
       "cockpitLabel": "Dein Cockpit ist ruhig eingestellt. Klare Sicht, wenig Rauschen.",
-      "desc": "Tagtraeume, Vergesslichkeit, Schwierigkeiten bei der Konzentration"
+      "desc": "Tagträume, Vergesslichkeit, Schwierigkeiten bei der Konzentration"
     },
     "adhdHI": {
-      "label": "Ueberwiegend Hyperaktiv-Impulsiv",
+      "label": "Überwiegend Hyperaktiv-Impulsiv",
       "cockpitLabel": "Dein Cockpit ist auf Speed. Bremsen bereit.",
-      "desc": "Unruhe, Impulsivitaet, staendiger Bewegungsdrang"
+      "desc": "Unruhe, Impulsivität, ständiger Bewegungsdrang"
     },
     "adhdC": {
       "label": "Kombiniert",
@@ -729,7 +729,7 @@
       "desc": "Kein Problem — wir starten mit dem kombinierten Profil"
     },
     "selectTitle": "Welcher ADHS-Typ bist du?",
-    "selectDesc": "Falls du deinen Typ kennst, waehle ihn hier. Wenn nicht, kein Problem — du kannst es spaeter in den Einstellungen aendern.",
+    "selectDesc": "Falls du deinen Typ kennst, wähle ihn hier. Wenn nicht, kein Problem — du kannst es später in den Einstellungen ändern.",
     "continue": "Weiter"
   },
   "subscription": {
@@ -859,8 +859,8 @@
   "milestones": {
     "streak7": "7-Tage-Streak",
     "streak30": "30-Tage-Streak",
-    "blocks10": "10 Bloecke",
-    "blocks50": "50 Bloecke",
+    "blocks10": "10 Blöcke",
+    "blocks50": "50 Blöcke",
     "blocks100": "Block-Meister",
     "dumps10": "10 Brain Dumps",
     "checkins30": "30 Check-ins"
@@ -870,11 +870,11 @@
     "enable": "Benachrichtigungen aktivieren",
     "granted": "Benachrichtigungen aktiviert",
     "denied": "Benachrichtigungen im Browser blockiert",
-    "unsupported": "Benachrichtigungen nicht unterstuetzt",
+    "unsupported": "Benachrichtigungen nicht unterstützt",
     "morningReminder": "Morgen-Erinnerung",
     "winddownAlert": "Wind-Down Alarm",
     "streakReminder": "Streak-Erinnerung",
-    "morningTitle": "Zeit fuer dein Morgen-Check-in",
+    "morningTitle": "Zeit für dein Morgen-Check-in",
     "morningBody": "Energie, Schlaf, Stimmung — 2 Minuten.",
     "winddownTitle": "Wind-Down Zeit",
     "winddownBody": "90 Minuten bis zum Schlafenszeit-Ziel.",
@@ -882,23 +882,23 @@
     "streakBody": "Kurzes Check-in, um deinen Streak zu halten."
   },
   "feedback": {
-    "question": "Wie laeuft FLOW COCKPIT fuer dich?",
-    "commentPlaceholder": "Erzaehl uns mehr (optional)",
+    "question": "Wie läuft FLOW COCKPIT für dich?",
+    "commentPlaceholder": "Erzähl uns mehr (optional)",
     "submit": "Absenden",
     "rateGood": "Gut",
     "rateNeutral": "Neutral",
     "rateBad": "Schlecht"
   },
   "aria": {
-    "addSubtask": "Unteraufgabe hinzufuegen",
+    "addSubtask": "Unteraufgabe hinzufügen",
     "send": "Absenden",
     "decreaseSleep": "Schlafstunden verringern",
-    "increaseSleep": "Schlafstunden erhoehen",
-    "moodHappy": "Gluecklich",
+    "increaseSleep": "Schlafstunden erhöhen",
+    "moodHappy": "Glücklich",
     "moodRelaxed": "Entspannt",
     "moodNeutral": "Neutral",
     "moodFrustrated": "Frustriert",
-    "moodAnxious": "Aengstlich",
+    "moodAnxious": "Ängstlich",
     "moodSad": "Traurig",
     "moodStrong": "Stark",
     "moodInspired": "Inspiriert"
