@@ -25,6 +25,7 @@ const ShiftPage = lazy(() => import('./features/shift/ShiftPage'));
 const SettingsPage = lazy(() => import('./features/settings/SettingsPage'));
 const PgsProjectsPage = lazy(() => import('./features/projects-pgs/PgsProjectsPage'));
 const NowPage = lazy(() => import('./features/progress/NowPage'));
+const BrainDumpsPage = lazy(() => import('./features/brain-dump/BrainDumpsPage'));
 const Impressum = lazy(() => import('./features/legal/Impressum'));
 const Datenschutz = lazy(() => import('./features/legal/Datenschutz'));
 const AGB = lazy(() => import('./features/legal/AGB'));
@@ -84,6 +85,7 @@ createRoot(document.getElementById('root')).render(
             <Route path="/" element={<DashboardPage />} />
             <Route path="/heute" element={<TodayFlow />} />
             <Route path="/now" element={<PaywallGate feature="Now — Progress System"><NowPage /></PaywallGate>} />
+            <Route path="/dumps" element={<BrainDumpsPage />} />
             <Route path="/coach" element={<CoachPanel />} />
             <Route path="/shift" element={<ShiftPage />} />
             <Route path="/more" element={<SettingsPage />} />

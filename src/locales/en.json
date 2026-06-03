@@ -398,7 +398,14 @@
     "orTextInput": "or enter text:",
     "textPlaceholder": "Thought, idea, task...",
     "micBlocked": "Microphone access blocked. Allow access in your browser settings.",
-    "networkError": "Speech recognition unavailable. Check your internet connection."
+    "networkError": "Speech recognition unavailable. Check your internet connection.",
+    "colInbox": "Inbox",
+    "colDoing": "Doing",
+    "colParked": "Parked",
+    "colDone": "Done",
+    "dumpsTitle": "Your dumps",
+    "noDumps": "No dumps yet. Tell your cockpit what's racing through your head.",
+    "label": "BRAIN DUMP"
   },
   "checkin": {
     "morning": {
@@ -692,7 +699,8 @@
     "notFound": "Page not found",
     "notFoundDesc": "This page doesn't exist or has been moved.",
     "backToDashboard": "Back to Dashboard",
-    "decrypting": "Decrypting cockpit..."
+    "decrypting": "Decrypting cockpit...",
+    "all": "All"
   },
   "time": {
     "justNow": "just now",

@@ -86,7 +86,7 @@ export default function VoiceCapture({ onResult, onClose }) {
   const processTranscript = async (text) => {
     setStatus('processing');
     try {
-      const projects = await dbGetAll('projects');
+      const projects = (await dbGetAll('pgs_projects')).filter(p => p.gate !== 'killed');
       const projectNames = projects?.map(p => p.name).join(', ') || '-';
       const prompt = BRAIN_DUMP_PROMPTS[lang] || BRAIN_DUMP_PROMPTS.de;
 

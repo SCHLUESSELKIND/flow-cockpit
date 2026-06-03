@@ -398,7 +398,14 @@
     "orTextInput": "o escribe texto:",
     "textPlaceholder": "Pensamiento, idea, tarea...",
     "micBlocked": "Acceso al micrófono bloqueado. Permite el acceso en la configuración del navegador.",
-    "networkError": "Reconocimiento de voz no disponible. Comprueba tu conexión a internet."
+    "networkError": "Reconocimiento de voz no disponible. Comprueba tu conexión a internet.",
+    "colInbox": "Entrada",
+    "colDoing": "En curso",
+    "colParked": "Aparcado",
+    "colDone": "Hecho",
+    "dumpsTitle": "Tus dumps",
+    "noDumps": "Aún no hay dumps. Dile a tu cockpit qué te ronda la cabeza.",
+    "label": "BRAIN DUMP"
   },
   "checkin": {
     "morning": {
@@ -692,7 +699,8 @@
     "notFound": "Página no encontrada",
     "notFoundDesc": "Esta página no existe o ha sido movida.",
     "backToDashboard": "Volver al Dashboard",
-    "decrypting": "Desencriptando cockpit..."
+    "decrypting": "Desencriptando cockpit...",
+    "all": "Todos"
   },
   "time": {
     "justNow": "justo ahora",

@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useDB } from '../../core/hooks';
 import { useStore } from '../../core/store';
 import { useT } from '../../core/i18n';
@@ -65,7 +66,8 @@ export default function TodayFlow() {
   const { t, lang } = useT();
   const { items: blocks, add: addBlock, update: updateBlock, remove: removeBlock, refresh } = useDB('blocks');
   const { items: dumps, add: addDump } = useDB('brain_dumps');
-  const { items: projects } = useDB('projects');
+  const { items: allProjects } = useDB('pgs_projects');
+  const projects = allProjects.filter(p => p.gate !== 'killed');
   const profile = useStore(s => s.profile);
   const typeConfig = getTypeConfig(profile?.type);
 
@@ -273,6 +275,15 @@ export default function TodayFlow() {
           </h1>
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
+          {dumps.length > 0 && (
+            <Link to="/dumps" aria-label={t('brainDump.dumpsTitle') || 'Dumps'} style={{
+              display: 'inline-flex', alignItems: 'center', gap: 4, padding: '8px 12px',
+              fontSize: 12, fontWeight: 600, color: 'var(--t2)',
+              border: '1px solid var(--border)', borderRadius: 8,
+            }}>
+              📥 {dumps.length}
+            </Link>
+          )}
           <Button onClick={() => setMode('dump')} style={{ padding: '8px 14px', fontSize: 12 }}>
             🎙 {t('today.brainDump')}
           </Button>

@@ -15,7 +15,7 @@ import Card from '../../design/Card';
 export default function WelcomeBack({ onDismiss }) {
   const { t } = useT();
   const { items: blocks } = useDB('blocks');
-  const { items: projects } = useDB('projects');
+  const { items: projects } = useDB('pgs_projects');
   const profile = useStore(s => s.profile);
   const config = getTypeConfig(profile?.type);
   const toneKey = config.coachTone === 'warm_activating' ? 'i' : config.coachTone === 'direct_braking' ? 'hi' : 'c';
@@ -27,7 +27,7 @@ export default function WelcomeBack({ onDismiss }) {
     ).slice(0, 3);
   }, [blocks]);
 
-  const activeProjects = projects.filter(p => p.status === 'active').slice(0, 3);
+  const activeProjects = projects.filter(p => p.gate === 'build').slice(0, 3);
 
   return (
     <div style={{ padding: '24px 16px', textAlign: 'center' }}>

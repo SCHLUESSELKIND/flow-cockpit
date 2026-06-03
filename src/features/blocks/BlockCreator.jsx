@@ -30,7 +30,8 @@ export default function BlockCreator({ typeConfig, onSave, onClose, editBlock })
   const [goodEnough, setGoodEnough] = useState(editBlock?.good_enough || []);
   const [newGoodEnough, setNewGoodEnough] = useState('');
   const [intention, setIntention] = useState(editBlock?.intention || '');
-  const { items: projects } = useDB('projects');
+  const { items: allProjects } = useDB('pgs_projects');
+  const projects = allProjects.filter(p => p.gate !== 'killed');
   const [projectId, setProjectId] = useState(editBlock?.project_id || null);
   const [saving, setSaving] = useState(false);
   const [templates, setTemplates] = useState([]);

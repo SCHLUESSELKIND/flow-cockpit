@@ -398,7 +398,14 @@
     "orTextInput": "oder Text eingeben:",
     "textPlaceholder": "Gedanke, Idee, Aufgabe...",
     "micBlocked": "Mikrofon-Zugriff blockiert. Erlaube den Zugriff in deinen Browser-Einstellungen.",
-    "networkError": "Spracherkennung nicht verfügbar. Prüfe deine Internetverbindung."
+    "networkError": "Spracherkennung nicht verfügbar. Prüfe deine Internetverbindung.",
+    "colInbox": "Eingang",
+    "colDoing": "Dabei",
+    "colParked": "Geparkt",
+    "colDone": "Erledigt",
+    "dumpsTitle": "Deine Dumps",
+    "noDumps": "Noch keine Dumps. Sag deinem Cockpit, was im Kopf rast.",
+    "label": "BRAIN DUMP"
   },
   "checkin": {
     "morning": {
@@ -692,7 +699,8 @@
     "notFound": "Seite nicht gefunden",
     "notFoundDesc": "Diese Seite existiert nicht oder wurde verschoben.",
     "backToDashboard": "Zurück zum Dashboard",
-    "decrypting": "Cockpit wird entschlüsselt..."
+    "decrypting": "Cockpit wird entschlüsselt...",
+    "all": "Alle"
   },
   "time": {
     "justNow": "gerade eben",

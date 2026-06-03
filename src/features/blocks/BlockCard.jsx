@@ -11,7 +11,7 @@ const PRIORITY_STYLE = {
 
 export default function BlockCard({ block, onStart, onComplete, onEdit }) {
   const { t } = useT();
-  const { items: projects } = useDB('projects');
+  const { items: projects } = useDB('pgs_projects');
   const project = block.project_id ? projects.find(p => p.id === block.project_id) : null;
   const priorityLabels = { high: t('blocks.urgent'), medium: t('blocks.important'), low: t('blocks.niceToHave') };
   const style = PRIORITY_STYLE[block.priority] || PRIORITY_STYLE.medium;

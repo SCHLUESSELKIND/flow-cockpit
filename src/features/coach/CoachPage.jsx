@@ -86,7 +86,6 @@ export default function CoachPage({ initialPrompt } = {}) {
   const { items: moodEntries } = useDB('mood_log');
   const { items: streakEntries } = useDB('streaks');
   const { items: blockerItems } = useDB('blockers');
-  const { items: projects } = useDB('projects');
   const profile = useStore(s => s.profile);
   const { isPro } = useSubscription();
   const [streaming, setStreaming] = useState(false);
@@ -148,7 +147,7 @@ export default function CoachPage({ initialPrompt } = {}) {
       : null;
 
     return { energy, blocksDone, blocksTotal, lastMood, streak, feedbackSummary, blockerSummary, avgAccuracy };
-  }, [checkIns, blocks, moodEntries, streakEntries, blockerItems, projects, today]);
+  }, [checkIns, blocks, moodEntries, streakEntries, blockerItems, today]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
