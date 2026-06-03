@@ -37,6 +37,11 @@ export const useStore = create((set, get) => ({
   cryptoReady: false,
   setCryptoReady: (ready) => set({ cryptoReady: ready }),
 
+  // Profile load finished (so ProfileGuard doesn't bounce returning users to onboarding
+  // before the encrypted profile has been read back on reload/PWA reopen)
+  profileLoaded: false,
+  setProfileLoaded: (loaded) => set({ profileLoaded: loaded }),
+
   // UI state
   activeTab: 'home',
   setActiveTab: (tab) => set({ activeTab: tab }),

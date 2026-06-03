@@ -3,10 +3,10 @@ import { useStore } from '../../core/store';
 import { useT } from '../../core/i18n';
 
 export default function ProfileGuard({ children }) {
-  const { profile, cryptoReady } = useStore();
+  const { profile, cryptoReady, profileLoaded } = useStore();
   const { t } = useT();
 
-  if (!cryptoReady) {
+  if (!cryptoReady || !profileLoaded) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: 'var(--void)', color: 'var(--t2)', fontFamily: 'var(--font)' }}>
         <div style={{ textAlign: 'center' }}>

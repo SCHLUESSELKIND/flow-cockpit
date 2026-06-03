@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { supabase } from './supabase';
 import { useStore } from './store';
-import { db, setCryptoKey, getCryptoKey } from './db';
+import { db, dbGetAll, setCryptoKey, getCryptoKey } from './db';
 import { deriveKey, generateSalt } from './crypto';
 
 async function ensureTrial(token) {
@@ -28,6 +28,16 @@ async function ensureEncryption(userId) {
   useStore.getState().setCryptoReady(true);
 }
 
+// Read the encrypted profile back into the store so ProfileGuard doesn't redirect a
+// returning user to onboarding before their profile has loaded (reload / PWA reopen).
+async function loadProfileIntoStore() {
+  try {
+    const profiles = await dbGetAll('profile');
+    if (profiles[0]) useStore.getState().setProfile(profiles[0]);
+  } catch { /* ignore — guard will fall back to onboarding */ }
+  useStore.getState().setProfileLoaded(true);
+}
+
 export default function AuthProvider({ children }) {
   const { setUser, setSession, setLoading } = useStore();
 
@@ -40,7 +50,10 @@ export default function AuthProvider({ children }) {
       setUser(session?.user ?? null);
       if (session?.user) {
         await ensureEncryption(session.user.id);
+        await loadProfileIntoStore();
         ensureTrial(session.access_token);
+      } else {
+        useStore.getState().setProfileLoaded(true);
       }
       setLoading(false);
     }).catch(() => {
@@ -51,7 +64,10 @@ export default function AuthProvider({ children }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
       setSession(session);
       setUser(session?.user ?? null);
-      if (session?.user) await ensureEncryption(session.user.id);
+      if (session?.user) {
+        await ensureEncryption(session.user.id);
+        await loadProfileIntoStore();
+      }
     });
 
     return () => {

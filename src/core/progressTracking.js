@@ -4,8 +4,10 @@
 // Idempotent: safe to call repeatedly; today's streak is counted at most once.
 // Called from the dashboard (home route) once data + crypto key are ready.
 
-import { dbGetAll, dbAdd, dbPut } from './db';
+import { dbGetAll, dbAdd, dbPut, dbDelete } from './db';
 import { calculateDailyScore } from '../utils/scoring';
+
+let _pending = null; // serialise concurrent calls (dashboard re-renders) → no duplicate rows
 
 const dayStr = (d = new Date()) => {
   const x = new Date(d);
@@ -18,7 +20,13 @@ function dayDiff(fromStr, toStr) {
   return Math.round((b - a) / 86400000);
 }
 
-export async function recordDailyProgress(profileType) {
+export function recordDailyProgress(profileType) {
+  if (_pending) return _pending; // collapse concurrent re-renders into one write
+  _pending = _record(profileType).finally(() => { _pending = null; });
+  return _pending;
+}
+
+async function _record(profileType) {
   const today = dayStr();
   const [blocks, checkIns, streaks, scores] = await Promise.all([
     dbGetAll('blocks'), dbGetAll('check_ins'), dbGetAll('streaks'), dbGetAll('daily_scores'),
@@ -38,9 +46,11 @@ export async function recordDailyProgress(profileType) {
     checkin_done: !!checkinToday,
     profileType,
   });
-  const existingScore = scores.find(s => s.date === today);
+  // Collapse any duplicate rows for today (self-heals earlier races), then upsert one.
+  const todayScores = scores.filter(s => s.date === today);
+  for (let i = 1; i < todayScores.length; i++) await dbDelete('daily_scores', todayScores[i].id);
   await dbPut('daily_scores', {
-    ...(existingScore || {}),
+    ...(todayScores[0] || {}),
     date: today,
     blocks_total: todayBlocks.length,
     blocks_done: doneBlocks.length,
