@@ -1,0 +1,10 @@
+{
+  "appId": "app.flowcockpit",
+  "appName": "FLOW COCKPIT",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#0A0C11"
+  },
+  "backgroundColor": "#0A0C11"
+}

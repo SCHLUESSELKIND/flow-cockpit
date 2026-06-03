@@ -66,7 +66,7 @@ function LoadingScreen() {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ErrorBoundary>
-    <BrowserRouter basename="/app">
+    <BrowserRouter basename={import.meta.env.VITE_CAP ? '' : '/app'}>
       <I18nProvider>
       <AuthProvider>
         <Suspense fallback={<LoadingScreen />}>

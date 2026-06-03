@@ -1,9 +1,16 @@
 import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/app/',
+  // Web deploy lives under adhsupport.de/app/; the Capacitor (iOS) build serves from
+  // the bundle root, so CAP_BUILD switches the base to '/'.
+  base: process.env.CAP_BUILD ? '/' : '/app/',
+  // In the Capacitor build the PWA plugin is off, so stub its virtual register module.
+  resolve: process.env.CAP_BUILD ? {
+    alias: { 'virtual:pwa-register/react': fileURLToPath(new URL('./src/core/pwa-stub.js', import.meta.url)) },
+  } : undefined,
   build: {
     sourcemap: false,
     rolldownOptions: {
@@ -32,13 +39,15 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    VitePWA({
+    // No service worker in the Capacitor (native) build — the app is bundled, and a SW
+    // would reintroduce the stale-cache-on-update problem inside the webview.
+    ...(process.env.CAP_BUILD ? [] : [VitePWA({
       registerType: 'prompt',
       includeAssets: [],
       manifest: {
         name: 'FLOW COCKPIT',
         short_name: 'FlowCockpit',
-        description: 'Dein Rennwagen-Gehirn. Dein Cockpit. Typ-adaptives ADHS-Management mit KI-Coach.',
+        description: 'Dein Gehirn. Dein Cockpit. Typ-adaptives ADHS-Management mit KI-Coach.',
         lang: 'de',
         theme_color: '#4A4A6A',
         background_color: '#0A0C11',
@@ -68,6 +77,6 @@ export default defineConfig({
           },
         ],
       },
-    }),
+    })]),
   ],
 })

@@ -1,6 +1,8 @@
 import { supabase } from './supabase';
 
-const PROXY_URL = '/api/claude';
+// Web uses a same-origin proxy (/api/claude via Caddy). The Capacitor (iOS) build runs
+// from capacitor://localhost, so it needs the absolute API origin (VITE_API_BASE).
+const PROXY_URL = (import.meta.env.VITE_API_BASE || '') + '/api/claude';
 const MODEL = import.meta.env.VITE_CLAUDE_MODEL || 'claude-sonnet-4-20250514';
 
 async function getAuthToken() {
