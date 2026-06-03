@@ -8,7 +8,8 @@
     "more": "More",
     "heute": "Today",
     "projects": "Projects",
-    "shift": "Shift"
+    "shift": "Shift",
+    "now": "Now"
   },
   "auth": {
     "login": "Log in",
@@ -42,7 +43,7 @@
     "emailRequired": "Please enter your email.",
     "invalidCredentials": "Email or password incorrect.",
     "createCockpit": "Create cockpit",
-    "signupDesc": "Your race-car brain deserves a cockpit.",
+    "signupDesc": "Your brain deserves a cockpit.",
     "signupDataLocal": "All data stays on your device.",
     "passwordHint": "Min. 8 characters. This password encrypts your local data.",
     "creating": "Creating...",
@@ -56,7 +57,7 @@
   },
   "onboarding": {
     "welcome": "Welcome to your Cockpit",
-    "welcomeSub": "Your race-car brain deserves a system that fits.",
+    "welcomeSub": "Your brain deserves a system that fits.",
     "startAssessment": "Start assessment",
     "uploadDiagnosis": "I already have a diagnosis",
     "uploadDiagnosisPdf": "I have a diagnosis (PDF)",
@@ -153,7 +154,7 @@
     "daysStreak": "Day streak",
     "welcomeBack": "Welcome back! 🌱",
     "freshStart": "Every day is a fresh start",
-    "streakFrozen": "Streak frozen ❄️",
+    "streakFrozen": "Streak protected ✓ — no day lost",
     "rearview": "Your rearview — This week",
     "deepWork": "Deep Work",
     "weekBlocks": "You completed {count} blocks this week. Your engine is running. Good enough is perfect.",
@@ -314,7 +315,8 @@
       "breakeven": "Break-even",
       "penguin": "Penguin Principle",
       "eisenhower": "Eisenhower",
-      "plagegeist": "Gremlin"
+      "plagegeist": "Gremlin",
+      "revenue": "Quick EUR"
     },
     "proOnly": "Unlimited AI Coach with Pro",
     "copilot": "COPILOT",
@@ -642,8 +644,8 @@
     "deleteAllData": "Delete all local data",
     "deleteConfirm": "Really delete all local data? This cannot be undone.",
     "pauseSub": "Pause subscription",
-    "disclaimer": "<strong style='color: var(--t2)'>Disclaimer:</strong> ADHScockpit is a daily productivity tool — not a medical product. We are not doctors, psychologists, or therapists. This app was built from personal experience with ADHD and makes no medical, diagnostic, or therapeutic claims whatsoever. For health-related questions, please consult a qualified professional. No health data is stored on our servers — all data remains encrypted on your device.",
-    "disclaimerText": "ADHScockpit is a daily productivity tool — not a medical product. We are not doctors, psychologists, or therapists. This app was built from personal experience with ADHD and makes no medical, diagnostic, or therapeutic claims whatsoever. For health-related questions, please consult a qualified professional. No health data is stored on our servers — all data remains encrypted on your device.",
+    "disclaimer": "<strong style='color: var(--t2)'>Disclaimer:</strong> FLOW COCKPIT is a daily productivity tool — not a medical product. We are not doctors, psychologists, or therapists. This app was built from personal experience with ADHD and makes no medical, diagnostic, or therapeutic claims whatsoever. For health-related questions, please consult a qualified professional. No health data is stored on our servers — all data remains encrypted on your device.",
+    "disclaimerText": "FLOW COCKPIT is a daily productivity tool — not a medical product. We are not doctors, psychologists, or therapists. This app was built from personal experience with ADHD and makes no medical, diagnostic, or therapeutic claims whatsoever. For health-related questions, please consult a qualified professional. No health data is stored on our servers — all data remains encrypted on your device.",
     "cockpitSetup": "Cockpit Setup",
     "exportPreview": "YOUR DATA",
     "totalRecords": "records total"
@@ -820,15 +822,15 @@
     "installTitle": "Install App",
     "installSubtitle": "For the best experience — launch directly from your home screen",
     "alreadyInstalled": "All set up!",
-    "alreadyInstalledSub": "ADHScockpit is already running as an app on your device.",
+    "alreadyInstalledSub": "FLOW COCKPIT is already running as an app on your device.",
     "iosStep1": "Tap the Share button",
     "iosStep2": "Select \"Add to Home Screen\"",
     "iosStep3": "Tap \"Add\"",
-    "androidStep1": "Tap the menu \u22ee",
+    "androidStep1": "Tap the menu ⋮",
     "androidStep2": "Select \"Add to Home Screen\"",
     "androidStep3": "Tap \"Install\"",
     "androidInstallBtn": "Install now",
-    "desktopMessage": "ADHScockpit works best on mobile. Open this page on your phone for the full experience.",
+    "desktopMessage": "FLOW COCKPIT works best on mobile. Open this page on your phone for the full experience.",
     "skip": "Later",
     "continue": "Continue",
     "step": "Step"
@@ -872,7 +874,7 @@
     "streakBody": "Quick check-in to keep your streak alive."
   },
   "feedback": {
-    "question": "How's ADHScockpit working for you?",
+    "question": "How's FLOW COCKPIT working for you?",
     "commentPlaceholder": "Tell us more (optional)",
     "submit": "Submit",
     "rateGood": "Good",
@@ -917,5 +919,75 @@
     "windDownDesc": "Power down your engine",
     "powerUp": "Power Up",
     "powerUpDesc": "Break out of paralysis"
+  },
+  "progress": {
+    "label": "PROGRESS",
+    "now": "Now",
+    "justStart": "Just start",
+    "stateQuestion": "How are you right now?",
+    "states": {
+      "clear": "Clear",
+      "tired": "Tired",
+      "avoidant": "Avoiding"
+    },
+    "when": "When",
+    "triggers": {
+      "first_coffee": "first coffee",
+      "getting_dressed": "getting dressed",
+      "after_dinner": "after dinner"
+    },
+    "levels": {
+      "minimum": "Minimum",
+      "standard": "Standard",
+      "power": "Power"
+    },
+    "oneMove": "1 move",
+    "tooBig": "Too big? Make it smaller",
+    "frictionQuestion": "What was in the way?",
+    "frictionHint": "Not failure — just friction. I'll shrink it.",
+    "frictions": {
+      "too_big": "Too big",
+      "unclear": "Unclear",
+      "low_energy": "No energy",
+      "avoidance": "Avoidance",
+      "forgotten": "Forgot",
+      "wrong_time": "Wrong time"
+    },
+    "shrinkHint": "Missed 3x and mostly 'too big'. Take just the minimum today — it counts.",
+    "shrinkDone": "Made it smaller. Minimum only — you can stop after.",
+    "counts": "Counts. ✓",
+    "online": "{name} online",
+    "startsThisWeek": "{n} starts this week",
+    "lastComeback": "Last comeback: {date}",
+    "noComebackYet": "Still going — no gap.",
+    "setups": {
+      "morning_command": {
+        "name": "Morning Command"
+      },
+      "body_activation": {
+        "name": "Body Activation"
+      },
+      "evening_reset": {
+        "name": "Evening Reset"
+      }
+    },
+    "frames": [
+      "Not everything. Just the next smallest step.",
+      "Starting beats planning. Today the first move counts.",
+      "You don't need motivation — we start mechanically.",
+      "One visible bit of progress is enough for today.",
+      "Too big? Then we make it smaller. Right now.",
+      "A comeback beats a streak. Good to see you."
+    ]
+  },
+  "insights": {
+    "title": "INSIGHTS",
+    "subtitle": "Patterns observed in your data — associations, not causes, and not a diagnosis.",
+    "sleepBlocks": "Pattern: on days with ≥7h sleep you completed about {ratio}× as many blocks",
+    "energyCompletion": "Pattern: on energy-4/5 days {high}% done vs. {low}% on low-energy days",
+    "movementEnergy": "Pattern: on days you moved, your reported energy was ~+{delta} higher",
+    "consistency": "{rate}% check-in rate over 30 days — strong consistency!",
+    "inconsistency": "{rate}% check-in rate — irregular. Small habit, big effect.",
+    "morningPerson": "{pct}% of your completed blocks fall in the morning — try scheduling deep work then?"
   }
 }

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADHScockpit — Gebaut für ADHS-Gehirne</title>
+  <title>FLOW COCKPIT — Gebaut für ADHS-Gehirne</title>
   <meta name="description" content="Kein Task-Manager. Kein gewöhnlicher Kalender. Ein Cockpit — gebaut für dein ADHS-Gehirn." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ADHScockpit — Gebaut für ADHS-Gehirne" />
+  <meta property="og:title" content="FLOW COCKPIT — Gebaut für ADHS-Gehirne" />
   <meta property="og:description" content="Kein Task-Manager. Ein Cockpit — gebaut für dein ADHS-Gehirn. Verschlüsselt. Lokal. KI-gestützt." />
   <meta property="og:image" content="https://adhsupport.de/landing/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -15,7 +15,7 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="es_ES" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ADHScockpit — Built for ADHD Brains" />
+  <meta name="twitter:title" content="FLOW COCKPIT — Built for ADHD Brains" />
   <meta name="twitter:description" content="Not a task manager. A cockpit — built for your ADHD brain. Encrypted. Local. AI-powered." />
   <meta name="twitter:image" content="https://adhsupport.de/landing/og-image.png" />
   <meta name="theme-color" content="#4A4A6A" />
@@ -33,7 +33,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "ADHScockpit",
+    "name": "FLOW COCKPIT",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Web, iOS, Android",
     "description": "Typ-adaptives ADHS-Management fuer Erwachsene. Verschluesselt. Lokal. KI-gestuetzt.",
@@ -74,17 +74,17 @@
     "mainEntity": [
       {"@type":"Question","name":"Was passiert nach den 14 Tagen Trial?","acceptedAnswer":{"@type":"Answer","text":"Dein Account bleibt bestehen. Du wirst automatisch auf den Free-Plan zurueckgestuft. Alle Daten bleiben erhalten. Du kannst jederzeit upgraden."}},
       {"@type":"Question","name":"Sind meine Daten sicher?","acceptedAnswer":{"@type":"Answer","text":"Ja. Alle Gesundheitsdaten werden mit AES-256-GCM verschluesselt und bleiben auf deinem Geraet. Kein Cloud-Sync. Der AI Coach (Claude) hat Zero Data Retention. Server steht in Deutschland. DSGVO-konform."}},
-      {"@type":"Question","name":"Funktioniert die App offline?","acceptedAnswer":{"@type":"Answer","text":"Ja. ADHScockpit ist eine PWA. Blocks, Check-ins, Projekte und Brain Dump funktionieren offline. Nur der AI Coach braucht eine Verbindung."}},
+      {"@type":"Question","name":"Funktioniert die App offline?","acceptedAnswer":{"@type":"Answer","text":"Ja. FLOW COCKPIT ist eine PWA. Blocks, Check-ins, Projekte und Brain Dump funktionieren offline. Nur der AI Coach braucht eine Verbindung."}},
       {"@type":"Question","name":"Kann ich meine Daten exportieren?","acceptedAnswer":{"@type":"Answer","text":"Ja. In den Einstellungen kannst du alle Daten als JSON oder CSV exportieren. Deine Daten gehoeren dir."}},
-      {"@type":"Question","name":"Ist das ein medizinisches Produkt?","acceptedAnswer":{"@type":"Answer","text":"Nein. ADHScockpit ist ein Produktivitaetstool, kein medizinisches Produkt. Es ersetzt keine Diagnose, Therapie oder aerztliche Beratung."}}
+      {"@type":"Question","name":"Ist das ein medizinisches Produkt?","acceptedAnswer":{"@type":"Answer","text":"Nein. FLOW COCKPIT ist ein Produktivitaetstool, kein medizinisches Produkt. Es ersetzt keine Diagnose, Therapie oder aerztliche Beratung."}}
     ]
   }
   </script>
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <!-- Self-hosted fonts (CSP font-src 'self', no Google IP leak — matches the
+       local-first promise). Daily Design rotates --font across 14 faces. -->
+  <link rel="stylesheet" href="fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -96,9 +96,14 @@
       --surface3: #0F1118;
       --border: #1C2030;
       --border-light: #252A38;
-      --signal: #E84393;
-      --signal-dim: #E8439315;
-      --signal-glow: #E8439333;
+      /* --signal is the daily-rotating primary accent (set by JS on load,
+         falls back to the app's gold #D4A24A). --signal-strong = hover shade,
+         --accent = lighter highlight used in the hero gradient. */
+      --signal: #D4A24A;
+      --signal-strong: #E0B45E;
+      --accent: #E0B45E;
+      --signal-dim: rgba(212,162,74,0.09);
+      --signal-glow: rgba(212,162,74,0.22);
       --blue: #54A8E8;
       --blue-dim: #54A8E815;
       --blue-glow: #54A8E833;
@@ -243,7 +248,7 @@
       box-shadow: 0 0 0 0 var(--signal-glow);
     }
     .btn-primary:hover {
-      background: #d63784;
+      background: var(--signal-strong);
       transform: translateY(-2px);
       box-shadow: 0 8px 32px var(--signal-glow);
     }
@@ -305,7 +310,7 @@
     }
 
     .hero h1 .gradient {
-      background: linear-gradient(135deg, var(--signal) 0%, #F0C878 50%, var(--signal) 100%);
+      background: linear-gradient(135deg, var(--signal) 0%, var(--accent) 50%, var(--signal) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -337,6 +342,62 @@
     }
 
     .hero-note svg { flex-shrink: 0; }
+
+    /* ─── Daily Signal caption ─── */
+    .daily-signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 7px 16px 7px 12px;
+      background: var(--signal-dim);
+      border: 1px solid var(--signal-glow);
+      border-radius: 100px;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      color: var(--t2);
+      line-height: 1.4;
+      max-width: 560px;
+    }
+    .daily-signal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--signal);
+      box-shadow: 0 0 0 4px var(--signal-dim);
+    }
+    .daily-signal-day {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--signal);
+      white-space: nowrap;
+    }
+    .daily-signal-frame {
+      color: var(--t2);
+    }
+    .daily-signal-sep {
+      color: var(--border-light);
+      flex-shrink: 0;
+    }
+    @media (max-width: 540px) {
+      .daily-signal { flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+      .daily-signal-sep { display: none; }
+    }
+
+    /* ─── Breathing glow on the single primary hero CTA ─── */
+    @keyframes signalBreathe {
+      0%   { box-shadow: 0 0 0 0 var(--signal-glow); }
+      50%  { box-shadow: 0 0 28px 2px var(--signal-glow); }
+      100% { box-shadow: 0 0 0 0 var(--signal-glow); }
+    }
+    .btn-breathe {
+      animation: signalBreathe 4.5s ease-in-out infinite;
+    }
+    /* keep the hover lift/shadow winning over the idle pulse */
+    .btn-breathe:hover { animation-play-state: paused; }
 
     /* ─── App Preview ─── */
     .preview-wrap {
@@ -997,6 +1058,7 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal { transition: none; opacity: 1; transform: none; }
       .fade-up { animation: none; opacity: 1; transform: none; }
+      .btn-breathe { animation: none; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -1005,9 +1067,8 @@
 
 <!-- NAV -->
 <nav>
-  <a href="/" class="nav-logo" style="text-decoration:none;">
-    <img src="logo.svg" alt="ADHScockpit" style="height:22px;width:auto;">
-    <span class="nav-logo-flow">ADHS</span><span class="nav-logo-cockpit">cockpit</span>
+  <a href="/" class="nav-logo" style="text-decoration:none;" aria-label="FLOW COCKPIT">
+    <span class="nav-logo-flow">FLOW</span><span class="nav-logo-cockpit">COCKPIT</span>
   </a>
   <div class="nav-center">
     <a href="#features" class="nav-link">
@@ -1057,9 +1118,9 @@
     </div>
 
     <h1 class="fade-up delay-1">
-      <span data-lang="de" class="visible">Dein Rennwagen-Gehirn.<br/>Dein <span class="gradient">Cockpit.</span></span>
-      <span data-lang="en">Your race-car brain.<br/>Your <span class="gradient">Cockpit.</span></span>
-      <span data-lang="es">Tu cerebro de carreras.<br/>Tu <span class="gradient">Cockpit.</span></span>
+      <span data-lang="de" class="visible">Dein Gehirn.<br/>Dein <span class="gradient">Cockpit.</span></span>
+      <span data-lang="en">Your brain.<br/>Your <span class="gradient">Cockpit.</span></span>
+      <span data-lang="es">Tu cerebro.<br/>Tu <span class="gradient">Cockpit.</span></span>
     </h1>
 
     <p class="hero-sub fade-up delay-2">
@@ -1068,11 +1129,20 @@
       <span data-lang="es">Ni calendario. Ni gestor de tareas. Un sistema de productividad — diseñado para cómo funciona realmente tu cerebro con TDAH. Adaptado a tu tipo. Cifrado. Local.</span>
     </p>
 
+    <!-- DAILY SIGNAL — accent + frame rotate once per calendar day (set by JS).
+         Demonstrates the product idea on the landing itself: always something new. -->
+    <div class="daily-signal fade-up delay-2" id="daily-signal" hidden>
+      <span class="daily-signal-dot" aria-hidden="true"></span>
+      <span class="daily-signal-day" id="daily-signal-day"></span>
+      <span class="daily-signal-sep" aria-hidden="true">·</span>
+      <span class="daily-signal-frame" id="daily-signal-frame"></span>
+    </div>
+
     <div class="hero-actions fade-up delay-3">
-      <a href="/app/" class="btn btn-primary btn-lg">
-        <span data-lang="de" class="visible">Cockpit starten — kostenlos</span>
-        <span data-lang="en">Start Cockpit — free</span>
-        <span data-lang="es">Iniciar Cockpit — gratis</span>
+      <a href="/app/" class="btn btn-primary btn-lg btn-breathe" id="hero-cta">
+        <span data-lang="de" class="visible">Jetzt starten — kostenlos</span>
+        <span data-lang="en">Start now — free</span>
+        <span data-lang="es">Empezar ahora — gratis</span>
       </a>
       <a href="#features" class="btn btn-ghost btn-lg">
         <span data-lang="de" class="visible">Mehr erfahren</span>
@@ -1290,9 +1360,9 @@
 <!-- WHY SECTION -->
 <section>
   <div class="container">
-    <div class="section-label reveal visible" data-lang="de">WARUM ADHScockpit</div>
-    <div class="section-label reveal" data-lang="en">WHY ADHScockpit</div>
-    <div class="section-label reveal" data-lang="es">POR QUE ADHScockpit</div>
+    <div class="section-label reveal visible" data-lang="de">WARUM FLOW COCKPIT</div>
+    <div class="section-label reveal" data-lang="en">WHY FLOW COCKPIT</div>
+    <div class="section-label reveal" data-lang="es">POR QUE FLOW COCKPIT</div>
 
     <h2 class="section-title reveal">
       <span data-lang="de" class="visible">ADHS kostet Erwachsene<br/>22 Arbeitstage pro Jahr</span>
@@ -1300,9 +1370,9 @@
       <span data-lang="es">El TDAH les cuesta a los adultos<br/>22 dias laborales al año</span>
     </h2>
     <p class="section-sub reveal">
-      <span data-lang="de" class="visible">Todoist und Notion helfen nicht — sie sind für neurotypische Gehirne gebaut. ADHScockpit ist das erste System, das nicht erwartet, dass du funktionierst wie alle anderen.</span>
-      <span data-lang="en">Todoist and Notion don't help — they're built for neurotypical brains. ADHScockpit is the first system that doesn't expect you to function like everyone else.</span>
-      <span data-lang="es">Todoist y Notion no ayudan — están diseñados para cerebros neurotípicos. ADHScockpit es el primer sistema que no espera que funciones como todos los demás.</span>
+      <span data-lang="de" class="visible">Todoist und Notion helfen nicht — sie sind für neurotypische Gehirne gebaut. FLOW COCKPIT ist das erste System, das nicht erwartet, dass du funktionierst wie alle anderen.</span>
+      <span data-lang="en">Todoist and Notion don't help — they're built for neurotypical brains. FLOW COCKPIT is the first system that doesn't expect you to function like everyone else.</span>
+      <span data-lang="es">Todoist y Notion no ayudan — están diseñados para cerebros neurotípicos. FLOW COCKPIT es el primer sistema que no espera que funciones como todos los demás.</span>
     </p>
 
     <ul class="feature-list">
@@ -1731,9 +1801,9 @@
 <!-- WHAT WE'RE NOT -->
 <section>
   <div class="container">
-    <div class="section-label reveal visible" data-lang="de">WAS ADHScockpit NICHT IST</div>
-    <div class="section-label reveal" data-lang="en">WHAT ADHScockpit IS NOT</div>
-    <div class="section-label reveal" data-lang="es">LO QUE ADHScockpit NO ES</div>
+    <div class="section-label reveal visible" data-lang="de">WAS FLOW COCKPIT NICHT IST</div>
+    <div class="section-label reveal" data-lang="en">WHAT FLOW COCKPIT IS NOT</div>
+    <div class="section-label reveal" data-lang="es">LO QUE FLOW COCKPIT NO ES</div>
     <h2 class="section-title reveal">
       <span data-lang="de" class="visible">Kein Bullshit. Kein Schuldgefühl.</span>
       <span data-lang="en">No bullshit. No guilt.</span>
@@ -1806,7 +1876,7 @@
           </div>
           <div style="font-size:13px;color:var(--t2);line-height:1.8;text-align:justify;">
             <span data-lang="de" class="visible">
-              ADHScockpit habe ich <strong style="color:var(--t1);">für mich selbst gebaut</strong> — weil kein Tool auf dem Markt wirklich verstanden hat, wie mein ADHS-Gehirn funktioniert.
+              FLOW COCKPIT habe ich <strong style="color:var(--t1);">für mich selbst gebaut</strong> — weil kein Tool auf dem Markt wirklich verstanden hat, wie mein ADHS-Gehirn funktioniert.
               Jeder Task-Manager fühlte sich an wie Hausaufgaben. Jede Kalender-App ging davon aus, dass ich „einfach anfange".
               <br><br>
               Also habe ich angefangen, mein eigenes System zu bauen — basierend auf dem, was für mich tatsächlich funktioniert hat.
@@ -1814,7 +1884,7 @@
               Was hier hilft, basiert auf persönlicher Erfahrung — nicht auf klinischer Forschung.
             </span>
             <span data-lang="en">
-              I <strong style="color:var(--t1);">built ADHScockpit for myself</strong> — because no tool on the market truly understood how my ADHD brain works.
+              I <strong style="color:var(--t1);">built FLOW COCKPIT for myself</strong> — because no tool on the market truly understood how my ADHD brain works.
               Every task manager felt like homework. Every calendar app assumed I'd "just start."
               <br><br>
               So I started building my own system — based on what actually worked for me.
@@ -1822,7 +1892,7 @@
               What helps here is based on personal experience — not clinical research.
             </span>
             <span data-lang="es">
-              <strong style="color:var(--t1);">Construí ADHScockpit para mí mismo</strong> — porque ninguna herramienta del mercado realmente entendía cómo funciona mi cerebro con TDAH.
+              <strong style="color:var(--t1);">Construí FLOW COCKPIT para mí mismo</strong> — porque ninguna herramienta del mercado realmente entendía cómo funciona mi cerebro con TDAH.
               Cada gestor de tareas se sentía como deberes. Cada app de calendario asumía que simplemente "empezaría".
               <br><br>
               Así que empecé a construir mi propio sistema — basado en lo que realmente funcionó para mí.
@@ -1851,7 +1921,7 @@
       </div>
       <div class="disclaimer-body">
         <span data-lang="de" class="visible">
-          ADHScockpit ist <strong style="color:var(--t1);">kein Medizinprodukt</strong> und ersetzt <strong style="color:var(--t1);">keine ärztliche Diagnose, Therapie oder Beratung</strong>.
+          FLOW COCKPIT ist <strong style="color:var(--t1);">kein Medizinprodukt</strong> und ersetzt <strong style="color:var(--t1);">keine ärztliche Diagnose, Therapie oder Beratung</strong>.
           Die App dient ausschließlich der persönlichen Selbstorganisation und Produktivitätsunterstützung.
           Sie wurde nicht als Medizinprodukt gemäß der EU-Medizinprodukteverordnung (MDR 2017/745) zugelassen und erhebt keinen Anspruch auf therapeutische oder diagnostische Wirkung.
           <br><br>
@@ -1859,7 +1929,7 @@
           Die Inhalte der App (inklusive KI-Coach) stellen <strong style="color:var(--t1);">keine medizinische Beratung</strong> dar und ersetzen keinesfalls professionelle Behandlung.
         </span>
         <span data-lang="en">
-          ADHScockpit is <strong style="color:var(--t1);">not a medical product</strong> and does <strong style="color:var(--t1);">not replace professional medical diagnosis, therapy, or advice</strong>.
+          FLOW COCKPIT is <strong style="color:var(--t1);">not a medical product</strong> and does <strong style="color:var(--t1);">not replace professional medical diagnosis, therapy, or advice</strong>.
           The app serves exclusively for personal self-organization and productivity support.
           It has not been approved as a medical device under the EU Medical Device Regulation (MDR 2017/745) and makes no claim of therapeutic or diagnostic effect.
           <br><br>
@@ -1867,7 +1937,7 @@
           The app's content (including the AI coach) does <strong style="color:var(--t1);">not constitute medical advice</strong> and in no way replaces professional treatment.
         </span>
         <span data-lang="es">
-          ADHScockpit <strong style="color:var(--t1);">no es un producto médico</strong> y <strong style="color:var(--t1);">no sustituye el diagnóstico, la terapia o el asesoramiento médico profesional</strong>.
+          FLOW COCKPIT <strong style="color:var(--t1);">no es un producto médico</strong> y <strong style="color:var(--t1);">no sustituye el diagnóstico, la terapia o el asesoramiento médico profesional</strong>.
           La aplicación sirve exclusivamente para la autoorganización personal y el apoyo a la productividad.
           No ha sido aprobada como dispositivo médico según el Reglamento Europeo de Dispositivos Médicos (MDR 2017/745) y no reclama ningún efecto terapéutico o diagnóstico.
           <br><br>
@@ -1889,7 +1959,7 @@
       </div>
       <div class="disclaimer-body">
         <span data-lang="de" class="visible">
-          ADHScockpit verwendet eine <strong style="color:var(--t1);">hybride Architektur</strong>, die deine sensiblen Daten konsequent von unseren Servern trennt:
+          FLOW COCKPIT verwendet eine <strong style="color:var(--t1);">hybride Architektur</strong>, die deine sensiblen Daten konsequent von unseren Servern trennt:
           <br><br>
           <strong style="color:var(--green);">Was lokal auf deinem Gerät bleibt (verschlüsselt):</strong><br>
           Alle Gesundheitsdaten, Stimmungswerte, Tagesblöcke, Focus-Timer, Brain Dumps, Coach-Gespräche, Schlaf-Tracking, Reflexionen und Projektdaten werden in einer <strong style="color:var(--t1);">verschlüsselten IndexedDB</strong> direkt in deinem Browser gespeichert.
@@ -1909,7 +1979,7 @@
           <strong style="color:var(--t1);">Warum hybrid?</strong> Weil ein reines Local-only-System keinen Login, kein Abo-Management und keinen KI-Coach ermöglichen würde. Wir haben die Architektur so gewählt, dass der Server <strong style="color:var(--t1);">so wenig wie technisch möglich</strong> über dich weiß — und alles Sensible bei dir bleibt.
         </span>
         <span data-lang="en">
-          ADHScockpit uses a <strong style="color:var(--t1);">hybrid architecture</strong> that consistently separates your sensitive data from our servers:
+          FLOW COCKPIT uses a <strong style="color:var(--t1);">hybrid architecture</strong> that consistently separates your sensitive data from our servers:
           <br><br>
           <strong style="color:var(--green);">What stays locally on your device (encrypted):</strong><br>
           All health data, mood scores, daily blocks, focus timer, brain dumps, coach conversations, sleep tracking, reflections, and project data are stored in an <strong style="color:var(--t1);">encrypted IndexedDB</strong> directly in your browser.
@@ -1929,7 +1999,7 @@
           <strong style="color:var(--t1);">Why hybrid?</strong> Because a pure local-only system wouldn't allow login, subscription management, or an AI coach. We designed the architecture so the server knows <strong style="color:var(--t1);">as little as technically possible</strong> about you — and everything sensitive stays with you.
         </span>
         <span data-lang="es">
-          ADHScockpit utiliza una <strong style="color:var(--t1);">arquitectura híbrida</strong> que separa consistentemente tus datos sensibles de nuestros servidores:
+          FLOW COCKPIT utiliza una <strong style="color:var(--t1);">arquitectura híbrida</strong> que separa consistentemente tus datos sensibles de nuestros servidores:
           <br><br>
           <strong style="color:var(--green);">Lo que permanece localmente en tu dispositivo (cifrado):</strong><br>
           Todos los datos de salud, puntuaciones de ánimo, bloques diarios, temporizador de enfoque, brain dumps, conversaciones con el coach, seguimiento del sueño, reflexiones y datos de proyectos se almacenan en una <strong style="color:var(--t1);">IndexedDB cifrada</strong> directamente en tu navegador.
@@ -2042,7 +2112,7 @@
       </div>
       <div class="disclaimer-body">
         <span data-lang="de" class="visible">
-          Die Nutzung von ADHScockpit erfolgt <strong style="color:var(--t1);">auf eigene Verantwortung</strong>.
+          Die Nutzung von FLOW COCKPIT erfolgt <strong style="color:var(--t1);">auf eigene Verantwortung</strong>.
           Wir übernehmen keine Haftung für Schäden, die durch die Nutzung der App oder der KI-generierten Inhalte entstehen.
           Insbesondere haften wir nicht für Entscheidungen, die auf Basis der in der App dargestellten Informationen getroffen werden.
           <br><br>
@@ -2054,7 +2124,7 @@
           <a href="/app/agb" style="color:var(--signal);text-decoration:underline;">AGB</a>
         </span>
         <span data-lang="en">
-          Use of ADHScockpit is <strong style="color:var(--t1);">at your own risk</strong>.
+          Use of FLOW COCKPIT is <strong style="color:var(--t1);">at your own risk</strong>.
           We assume no liability for damages arising from the use of the app or AI-generated content.
           In particular, we are not liable for decisions made based on information presented in the app.
           <br><br>
@@ -2066,7 +2136,7 @@
           <a href="/app/agb" style="color:var(--signal);text-decoration:underline;">Terms of Service</a>
         </span>
         <span data-lang="es">
-          El uso de ADHScockpit es <strong style="color:var(--t1);">bajo tu propia responsabilidad</strong>.
+          El uso de FLOW COCKPIT es <strong style="color:var(--t1);">bajo tu propia responsabilidad</strong>.
           No asumimos ninguna responsabilidad por daños derivados del uso de la app o del contenido generado por IA.
           En particular, no somos responsables de decisiones tomadas en base a la información presentada en la app.
           <br><br>
@@ -2237,9 +2307,9 @@
           <span style="color:var(--t3);font-size:18px;flex-shrink:0;margin-left:12px;">+</span>
         </summary>
         <div style="padding:0 20px 16px;font-size:13px;color:var(--t2);line-height:1.6;">
-          <span data-lang="de" class="visible">Ja — ADHScockpit ist eine PWA. Blocks, Check-ins, Projekte und Brain Dump funktionieren offline. Nur der AI Coach braucht eine Verbindung.</span>
-          <span data-lang="en">Yes — ADHScockpit is a PWA. Blocks, check-ins, projects, and brain dump work offline. Only the AI Coach needs a connection.</span>
-          <span data-lang="es">Si — ADHScockpit es una PWA. Bloques, check-ins, proyectos y brain dump funcionan sin conexion. Solo el AI Coach necesita conexion.</span>
+          <span data-lang="de" class="visible">Ja — FLOW COCKPIT ist eine PWA. Blocks, Check-ins, Projekte und Brain Dump funktionieren offline. Nur der AI Coach braucht eine Verbindung.</span>
+          <span data-lang="en">Yes — FLOW COCKPIT is a PWA. Blocks, check-ins, projects, and brain dump work offline. Only the AI Coach needs a connection.</span>
+          <span data-lang="es">Si — FLOW COCKPIT es una PWA. Bloques, check-ins, proyectos y brain dump funcionan sin conexion. Solo el AI Coach necesita conexion.</span>
         </div>
       </details>
 
@@ -2265,9 +2335,9 @@
           <span style="color:var(--t3);font-size:18px;flex-shrink:0;margin-left:12px;">+</span>
         </summary>
         <div style="padding:0 20px 16px;font-size:13px;color:var(--t2);line-height:1.6;">
-          <span data-lang="de" class="visible">Nein. ADHScockpit ist ein Produktivitaetstool, kein medizinisches Produkt. Es ersetzt keine Diagnose, Therapie oder aerztliche Beratung. Bei Fragen wende dich an eine Fachperson.</span>
-          <span data-lang="en">No. ADHScockpit is a productivity tool, not a medical product. It does not replace diagnosis, therapy, or medical advice. For health questions, consult a professional.</span>
-          <span data-lang="es">No. ADHScockpit es una herramienta de productividad, no un producto medico. No reemplaza diagnostico, terapia o consejo medico. Consulta a un profesional.</span>
+          <span data-lang="de" class="visible">Nein. FLOW COCKPIT ist ein Produktivitaetstool, kein medizinisches Produkt. Es ersetzt keine Diagnose, Therapie oder aerztliche Beratung. Bei Fragen wende dich an eine Fachperson.</span>
+          <span data-lang="en">No. FLOW COCKPIT is a productivity tool, not a medical product. It does not replace diagnosis, therapy, or medical advice. For health questions, consult a professional.</span>
+          <span data-lang="es">No. FLOW COCKPIT es una herramienta de productividad, no un producto medico. No reemplaza diagnostico, terapia o consejo medico. Consulta a un profesional.</span>
         </div>
       </details>
     </div>
@@ -2373,7 +2443,7 @@
     </a>
   </div>
   <div class="footer-copy" style="margin-top:12px;">
-    © 2026 ADHScockpit · adhsupport.de ·
+    © 2026 FLOW COCKPIT · adhsupport.de ·
     <span data-lang="de" class="visible">Gebaut für ADHS-Gehirne</span>
     <span data-lang="en">Built for ADHD brains</span>
     <span data-lang="es">Creado para cerebros con TDAH</span>
@@ -2390,7 +2460,7 @@
     <div id="fc-bot-header">
       <div style="display:flex;align-items:center;gap:8px">
         <div style="width:8px;height:8px;border-radius:50%;background:#6BBF7B;flex-shrink:0"></div>
-        <span style="font-weight:700;font-size:13px;color:var(--t1)">ADHScockpit</span>
+        <span style="font-weight:700;font-size:13px;color:var(--t1)">FLOW COCKPIT</span>
       </div>
       <span style="font-size:11px;color:var(--t3)" data-lang="de" class="visible">Frag mich alles</span>
       <span style="font-size:11px;color:var(--t3)" data-lang="en">Ask me anything</span>
@@ -2399,9 +2469,9 @@
     <div id="fc-bot-messages"></div>
     <div id="fc-bot-suggestions">
       <button class="fc-chip" onclick="sendSuggestion(this)">
-        <span data-lang="de" class="visible">Was ist ADHScockpit?</span>
-        <span data-lang="en">What is ADHScockpit?</span>
-        <span data-lang="es">¿Qué es ADHScockpit?</span>
+        <span data-lang="de" class="visible">Was ist FLOW COCKPIT?</span>
+        <span data-lang="en">What is FLOW COCKPIT?</span>
+        <span data-lang="es">¿Qué es FLOW COCKPIT?</span>
       </button>
       <button class="fc-chip" onclick="sendSuggestion(this)">
         <span data-lang="de" class="visible">Wie hilft es bei ADHS?</span>
@@ -2505,6 +2575,88 @@
 </style>
 
 <script>
+  // ═══ DAILY SIGNAL ═══
+  // Deterministically pick today's accent + frame line by calendar day.
+  // Stable within a day, fresh across days — the product's "always something
+  // new, activating" idea, demonstrated on the landing itself.
+  // 14 daily designs — accent colour + self-hosted typeface + a self-ironic, uplifting
+  // tagline. One per calendar day, ~2 weeks before a repeat. Stable skeleton, fresh skin.
+  const SIGNAL_DESIGNS = [
+    { base:'#D4A24A', accent:'#E0B45E', font:'DM Sans', name:{de:'Gold',en:'Gold',es:'Oro'},
+      tagline:{de:'Verdient — auch wenn du heute nur aufgestanden bist. Das ist ein Anfang.',en:"Earned — even if all you did today was get up. That's a start.",es:'Merecido — aunque hoy solo te hayas levantado. Eso ya es un comienzo.'} },
+    { base:'#6E93C4', accent:'#83A6D4', font:'Space Grotesk', name:{de:'Schiefer',en:'Slate',es:'Pizarra'},
+      tagline:{de:'Saubere Tafel. Wir wissen beide, wie lange das hält — fang mit einer Zeile an.',en:'Clean slate. We both know how long that lasts — start with one line.',es:'Pizarra limpia. Ambos sabemos cuánto dura — empieza con una línea.'} },
+    { base:'#E0816B', accent:'#E8997F', font:'Fraunces', serif:true, name:{de:'Koralle',en:'Coral',es:'Coral'},
+      tagline:{de:'Laut und ein bisschen zu viel. Wie deine besten Ideen. Eine davon reicht heute.',en:'Loud and a little too much. Like your best ideas. One of them is enough today.',es:'Intenso y un poco demasiado. Como tus mejores ideas. Hoy basta con una.'} },
+    { base:'#8FB17A', accent:'#A3C48E', font:'Spline Sans', name:{de:'Salbei',en:'Sage',es:'Salvia'},
+      tagline:{de:'Klingt nach Achtsamkeit. Einmal durchatmen — und dann der nächste Block.',en:'Sounds like mindfulness. Take one breath — then the next block.',es:'Suena a mindfulness. Respira una vez — y luego el siguiente bloque.'} },
+    { base:'#A37BB5', accent:'#B68FC7', font:'Sora', name:{de:'Pflaume',en:'Plum',es:'Ciruela'},
+      tagline:{de:'Reif, weich, manchmal daneben. Du musst nicht funktionieren wie alle. Nur wie du.',en:"Ripe, soft, occasionally a mess. You don't have to work like everyone. Just like you.",es:'Maduro, blando, a veces torpe. No tienes que funcionar como todos. Solo como tú.'} },
+    { base:'#D9A441', accent:'#E8B954', font:'Hanken Grotesk', name:{de:'Bernstein',en:'Amber',es:'Ámbar'},
+      tagline:{de:'Konserviert Dinge seit Jahrmillionen. Deine To-dos seit Dienstag. Heute taut eine auf.',en:'Preserves things for millions of years. Your to-dos since Tuesday. One thaws today.',es:'Conserva cosas durante millones de años. Tus tareas desde el martes. Hoy se descongela una.'} },
+    { base:'#6FC3D6', accent:'#86D2E2', font:'Outfit', name:{de:'Eis',en:'Ice',es:'Hielo'},
+      tagline:{de:'Kühler Kopf, klare Sicht. Mindestens für die nächsten 25 Minuten — die reichen.',en:'Cool head, clear view. At least for the next 25 minutes — and that is enough.',es:'Cabeza fría, vista clara. Al menos los próximos 25 minutos — y bastan.'} },
+    { base:'#C77B4A', accent:'#D98F5A', font:'Bricolage Grotesque', name:{de:'Kupfer',en:'Copper',es:'Cobre'},
+      tagline:{de:'Leitet Strom besser, als du deinen Hyperfokus leitest. Heute lenken wir ihn — auf eine Sache.',en:'Conducts electricity better than you steer your hyperfocus. Today we aim it — at one thing.',es:'Conduce electricidad mejor que tú diriges tu hiperfoco. Hoy lo apuntamos — a una sola cosa.'} },
+    { base:'#A8C83C', accent:'#B8D44A', font:'Manrope', name:{de:'Lind',en:'Lime',es:'Lima'},
+      tagline:{de:'Voller Energie. Falls deine gerade fehlt: borg dir kurz was von der Farbe.',en:'Full of energy. If yours is missing right now: borrow some from the colour.',es:'Lleno de energía. Si ahora te falta: toma prestada un poco del color.'} },
+    { base:'#B89BD9', accent:'#C8AFE4', font:'Newsreader', serif:true, name:{de:'Flieder',en:'Lilac',es:'Lila'},
+      tagline:{de:'Sanft und verträumt. Träum kurz — dann ein echter Schritt. Beides zählt.',en:'Soft and dreamy. Dream for a second — then one real step. Both count.',es:'Suave y soñador. Sueña un momento — luego un paso real. Ambos cuentan.'} },
+    { base:'#CBB489', accent:'#D8C49E', font:'Onest', name:{de:'Sand',en:'Sand',es:'Arena'},
+      tagline:{de:'Sieht nach Pause aus. Pausen sind erlaubt — und danach kommt der kleine Block.',en:'Looks like a break. Breaks are allowed — and then comes the small block.',es:'Parece una pausa. Las pausas valen — y después llega el bloque pequeño.'} },
+    { base:'#C75B8A', accent:'#D472A0', font:'Epilogue', name:{de:'Beere',en:'Berry',es:'Baya'},
+      tagline:{de:'Süß mit Kante. Sei heute beides — und mach trotzdem die eine Sache, die zählt.',en:'Sweet with an edge. Be both today — and still do the one thing that matters.',es:'Dulce con carácter. Sé ambos hoy — y aún así haz la única cosa que importa.'} },
+    { base:'#6F9A5E', accent:'#82AD70', font:'Schibsted Grotesk', name:{de:'Moos',en:'Moss',es:'Musgo'},
+      tagline:{de:'Wächst langsam, überall, unaufhaltsam. Wie dein Fortschritt, den du gerade nicht siehst.',en:"Grows slowly, everywhere, unstoppably. Like the progress you can't see right now.",es:'Crece lento, por todas partes, imparable. Como el progreso que ahora no ves.'} },
+    { base:'#4AADA8', accent:'#5BC3BD', font:'Plus Jakarta Sans', name:{de:'Türkis',en:'Teal',es:'Turquesa'},
+      tagline:{de:'Ruhig wie der Pool, den du nächste Woche sauber machst. Heute: reinschauen reicht.',en:"Calm as the pool you'll clean next week. Today: just looking in is enough.",es:'Tranquilo como la piscina que limpiarás la próxima semana. Hoy: con asomarte basta.'} },
+  ];
+
+  const SIGNAL_DAY_LABEL = { de: 'Heute in', en: 'Today in', es: 'Hoy en' };
+
+  // Days since a fixed epoch — stable per calendar day in the visitor's timezone.
+  function signalDayIndex() {
+    const now = new Date();
+    const dayNumber = Math.floor(
+      Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000
+    );
+    return dayNumber;
+  }
+
+  const SIGNAL_TODAY = SIGNAL_DESIGNS[((signalDayIndex() % SIGNAL_DESIGNS.length) + SIGNAL_DESIGNS.length) % SIGNAL_DESIGNS.length];
+
+  function hexToRgba(hex, alpha) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substring(0, 2), 16);
+    const g = parseInt(h.substring(2, 4), 16);
+    const b = parseInt(h.substring(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function applyDailySignal() {
+    const root = document.documentElement.style;
+    root.setProperty('--signal', SIGNAL_TODAY.base);
+    root.setProperty('--signal-strong', SIGNAL_TODAY.accent);
+    root.setProperty('--accent', SIGNAL_TODAY.accent);
+    root.setProperty('--signal-dim', hexToRgba(SIGNAL_TODAY.base, 0.09));
+    root.setProperty('--signal-glow', hexToRgba(SIGNAL_TODAY.base, 0.22));
+    root.setProperty('--font', SIGNAL_TODAY.serif
+      ? "'" + SIGNAL_TODAY.font + "', Georgia, 'Times New Roman', serif"
+      : "'" + SIGNAL_TODAY.font + "', -apple-system, system-ui, sans-serif");
+    renderDailySignalText(typeof currentLang !== 'undefined' ? currentLang : 'de');
+  }
+
+  function renderDailySignalText(lang) {
+    const wrap = document.getElementById('daily-signal');
+    const dayEl = document.getElementById('daily-signal-day');
+    const frameEl = document.getElementById('daily-signal-frame');
+    if (!wrap || !dayEl || !frameEl) return;
+    const l = SIGNAL_TODAY.name[lang] ? lang : 'en';
+    dayEl.textContent = (SIGNAL_DAY_LABEL[l] || SIGNAL_DAY_LABEL.en) + ' ' + (SIGNAL_TODAY.name[l] || SIGNAL_TODAY.name.en);
+    frameEl.textContent = SIGNAL_TODAY.tagline[l] || SIGNAL_TODAY.tagline.en;
+    wrap.hidden = false;
+  }
+
   // ═══ NEWSLETTER ═══
   function handleNewsletterSignup(e) {
     e.preventDefault();
@@ -2549,6 +2701,7 @@
 
     updateBotPlaceholder();
     updatePricingText();
+    renderDailySignalText(lang);
   }
 
   // Detect browser language
@@ -2557,6 +2710,10 @@
   if (browserLang !== 'de') {
     setLang(browserLang);
   }
+
+  // Apply today's accent rotation + frame line (covers the DE default path too,
+  // and sets the CSS variables that setLang does not touch).
+  applyDailySignal();
 
   // ═══ SCROLL REVEAL ═══
   const revealObserver = new IntersectionObserver((entries) => {
@@ -2659,9 +2816,9 @@
 
   function showWelcome() {
     const welcomes = {
-      de: 'Hey! Ich bin der ADHScockpit Bot. Frag mich alles rund um die App, ADHS-Produktivität oder Preise. Ich bin kein Arzt — aber ich kenne das Cockpit in- und auswendig.',
-      en: 'Hey! I\'m the ADHScockpit Bot. Ask me anything about the app, ADHD productivity, or pricing. I\'m not a doctor — but I know the cockpit inside and out.',
-      es: '¡Hola! Soy el bot de ADHScockpit. Pregúntame sobre la app, productividad con TDAH o precios. No soy médico — pero conozco el cockpit a fondo.'
+      de: 'Hey! Ich bin der FLOW COCKPIT Bot. Frag mich alles rund um die App, ADHS-Produktivität oder Preise. Ich bin kein Arzt — aber ich kenne das Cockpit in- und auswendig.',
+      en: 'Hey! I\'m the FLOW COCKPIT Bot. Ask me anything about the app, ADHD productivity, or pricing. I\'m not a doctor — but I know the cockpit inside and out.',
+      es: '¡Hola! Soy el bot de FLOW COCKPIT. Pregúntame sobre la app, productividad con TDAH o precios. No soy médico — pero conozco el cockpit a fondo.'
     };
     appendMessage('bot', welcomes[currentLang] || welcomes.en);
   }

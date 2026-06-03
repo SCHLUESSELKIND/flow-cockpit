@@ -13,7 +13,7 @@ export default function CoachNudge({ todayBlocks, hasCheckedIn, onCheckinClick }
   } else if (todayBlocks.length === 0) {
     nudge = { emoji: '📋', text: t('dashboard.noBlocksPlanned'), action: 'blocks' };
   } else if (todayBlocks.filter(b => b.status === 'done').length === todayBlocks.length) {
-    nudge = { emoji: '🏎️', text: t('dashboard.allBlocksDone'), action: null };
+    nudge = { emoji: '🎯', text: t('dashboard.allBlocksDone'), action: null };
   } else {
     const pending = todayBlocks.filter(b => b.status === 'pending').length;
     nudge = { emoji: '🧠', text: t('dashboard.blocksRemaining', { count: pending }), action: 'coach' };

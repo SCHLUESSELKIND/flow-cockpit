@@ -1,9 +1,13 @@
+@import './fonts.css';
+
 :root {
   --void: #0A0C11;
   --deep: #0F1118;
   --surface: #141720;
   --border: #1C2030;
   --signal: #D4A24A;
+  --accent: #E0B45E;          /* Daily Signal — set at runtime per day */
+  --ambient-angle: 150deg;    /* ambient gradient drift, set per day */
   --teal: #4AADA8;
   --red: #CF5F5F;
   --green: #6BBF7B;
@@ -138,6 +142,30 @@ input, textarea, select {
 @keyframes impulseGateIn {
   from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
+}
+
+/* ─── Daily Signal: ambient activation layer (premium, reduced-motion safe) ─── */
+.fc-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(100% 70% at 82% -12%,
+      color-mix(in srgb, var(--signal) 9%, transparent) 0%, transparent 55%),
+    linear-gradient(var(--ambient-angle),
+      color-mix(in srgb, var(--signal) 5%, transparent) 0%, transparent 42%);
+  transition: background 0.6s ease-out;
+}
+
+/* Breathing glow for the ONE primary action — pulls toward action, no confetti. */
+@keyframes fcBreathe {
+  0%, 100% { box-shadow: 0 4px 20px color-mix(in srgb, var(--signal) 26%, transparent); }
+  50%      { box-shadow: 0 6px 34px color-mix(in srgb, var(--signal) 50%, transparent); }
+}
+.fc-breathe-cta { animation: fcBreathe 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .fc-breathe-cta { animation: none; }
 }
 
 /* Warm shift for WIND-DOWN */

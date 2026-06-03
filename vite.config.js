@@ -36,8 +36,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: [],
       manifest: {
-        name: 'ADHScockpit',
-        short_name: 'ADHSc',
+        name: 'FLOW COCKPIT',
+        short_name: 'FlowCockpit',
         description: 'Dein Rennwagen-Gehirn. Dein Cockpit. Typ-adaptives ADHS-Management mit KI-Coach.',
         lang: 'de',
         theme_color: '#4A4A6A',

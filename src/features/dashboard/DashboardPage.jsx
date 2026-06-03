@@ -93,7 +93,7 @@ export default function DashboardPage() {
       }}>
         <div>
           <div style={{ fontSize: 10, fontWeight: 800, color: config.color, letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: 'var(--mono)' }}>
-            ADHScockpit
+            FLOW COCKPIT
           </div>
           <h1 style={{ fontSize: 20, fontWeight: 800, color: 'var(--t1)', letterSpacing: '-0.02em' }}>
             {t('nav.dashboard')}

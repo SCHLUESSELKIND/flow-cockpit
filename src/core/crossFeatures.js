@@ -1,5 +1,5 @@
 /**
- * Cross-Feature Bridge — connects ADHScockpit features.
+ * Cross-Feature Bridge — connects FLOW COCKPIT features.
  *
  * Instead of features directly importing each other's internals,
  * this module provides context-gathering functions that any feature can call.

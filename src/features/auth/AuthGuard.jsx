@@ -10,7 +10,7 @@ export default function AuthGuard({ children }) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', background: 'var(--void)', color: 'var(--t2)', fontFamily: 'var(--font)' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: 32, marginBottom: 12 }}>🏎️</div>
+          <img src={`${import.meta.env.BASE_URL}icons/icon-512.svg`} alt="FLOWCOCKPIT" width={44} height={44} style={{ marginBottom: 12 }} />
           <div style={{ fontSize: 13 }}>{t('common.loading')}</div>
         </div>
       </div>

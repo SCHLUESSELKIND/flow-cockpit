@@ -55,7 +55,7 @@ function pickVariant(profileType) {
   return weighted[Math.floor(Math.random() * weighted.length)];
 }
 
-const MILESTONE_VARIANT = { color: 'var(--green)', icon: '🏁', iconType: 'emoji', particles: 16 };
+const MILESTONE_VARIANT = { color: 'var(--green)', icon: '🎯', iconType: 'emoji', particles: 16 };
 
 function generateParticles(count = 10) {
   const particles = [];

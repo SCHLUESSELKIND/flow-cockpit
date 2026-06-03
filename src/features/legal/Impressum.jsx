@@ -9,7 +9,7 @@ export default function Impressum() {
       <h1 style={{ fontSize: 20, fontWeight: 800, color: 'var(--t1)', marginTop: 16, marginBottom: 16 }}>Impressum</h1>
 
       <div style={{ fontSize: 13, color: 'var(--t2)', lineHeight: 1.8 }}>
-        <p><strong style={{ color: 'var(--t1)' }}>ADHScockpit</strong> ist ein Produkt der ZehnX-Plattform.</p>
+        <p><strong style={{ color: 'var(--t1)' }}>FLOW COCKPIT</strong> ist ein Produkt der ZehnX-Plattform.</p>
 
         <p style={{ marginTop: 16 }}>
           <strong style={{ color: 'var(--t1)' }}>Betreiber:</strong><br />
@@ -41,7 +41,7 @@ export default function Impressum() {
 
       <div style={{ marginTop: 32, padding: '12px 14px', background: 'var(--surface)', borderRadius: 8, border: '1px solid var(--border)' }}>
         <div style={{ fontSize: 11, color: 'var(--t3)', lineHeight: 1.5 }}>
-          ADHScockpit ist kein Medizinprodukt und kein Ersatz für professionelle medizinische Beratung, Diagnose oder Behandlung. Bei Verdacht auf ADHS oder andere psychische Erkrankungen wenden Sie sich bitte an einen Facharzt für Psychiatrie oder Neurologie. In akuten Krisensituationen: Telefonseelsorge 0800 111 0 111 oder ärztlicher Bereitschaftsdienst 116 117.
+          FLOW COCKPIT ist kein Medizinprodukt und kein Ersatz für professionelle medizinische Beratung, Diagnose oder Behandlung. Bei Verdacht auf ADHS oder andere psychische Erkrankungen wenden Sie sich bitte an einen Facharzt für Psychiatrie oder Neurologie. In akuten Krisensituationen: Telefonseelsorge 0800 111 0 111 oder ärztlicher Bereitschaftsdienst 116 117.
         </div>
       </div>
     </div>

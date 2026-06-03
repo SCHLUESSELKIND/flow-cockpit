@@ -11,7 +11,7 @@ export default function Datenschutz() {
       <div style={{ fontSize: 13, color: 'var(--t2)', lineHeight: 1.8 }}>
         <h2 style={{ fontSize: 14, fontWeight: 700, color: 'var(--t1)', marginTop: 20 }}>1. Grundprinzip: Local-First</h2>
         <p>
-          ADHScockpit speichert Gesundheitsdaten ausschließlich lokal auf Ihrem Gerät in verschlüsselter Form (AES-GCM 256-bit). Es werden keine Gesundheitsdaten an unsere Server übermittelt.
+          FLOW COCKPIT speichert Gesundheitsdaten ausschließlich lokal auf Ihrem Gerät in verschlüsselter Form (AES-GCM 256-bit). Es werden keine Gesundheitsdaten an unsere Server übermittelt.
         </p>
 
         <h2 style={{ fontSize: 14, fontWeight: 700, color: 'var(--t1)', marginTop: 20 }}>2. Serverseitige Daten</h2>

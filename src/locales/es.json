@@ -8,7 +8,8 @@
     "more": "Más",
     "heute": "Hoy",
     "projects": "Proyectos",
-    "shift": "Shift"
+    "shift": "Shift",
+    "now": "Ahora"
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -42,7 +43,7 @@
     "emailRequired": "Por favor, introduce tu correo.",
     "invalidCredentials": "Correo o contraseña incorrectos.",
     "createCockpit": "Crear cockpit",
-    "signupDesc": "Tu cerebro de carreras merece un cockpit.",
+    "signupDesc": "Tu cerebro merece un cockpit.",
     "signupDataLocal": "Todos los datos permanecen en tu dispositivo.",
     "passwordHint": "Mín. 8 caracteres. Esta contraseña encripta tus datos locales.",
     "creating": "Creando...",
@@ -56,7 +57,7 @@
   },
   "onboarding": {
     "welcome": "Bienvenido a tu Cockpit",
-    "welcomeSub": "Tu cerebro de carreras merece un sistema que le quede bien.",
+    "welcomeSub": "Tu cerebro merece un sistema que le quede bien.",
     "startAssessment": "Iniciar evaluación",
     "uploadDiagnosis": "Ya tengo un diagnóstico",
     "uploadDiagnosisPdf": "Tengo un diagnóstico (PDF)",
@@ -153,7 +154,7 @@
     "daysStreak": "Días de racha",
     "welcomeBack": "¡Bienvenido/a de vuelta! 🌱",
     "freshStart": "Cada día es un nuevo comienzo",
-    "streakFrozen": "Racha congelada ❄️",
+    "streakFrozen": "Racha protegida ✓ — ningún día perdido",
     "rearview": "Tu retrovisor — Esta semana",
     "deepWork": "Deep Work",
     "weekBlocks": "Completaste {count} bloques esta semana. Tu motor funciona. Suficientemente bien es perfecto.",
@@ -314,7 +315,8 @@
       "breakeven": "Punto de equilibrio",
       "penguin": "Principio Pinguino",
       "eisenhower": "Eisenhower",
-      "plagegeist": "Duende"
+      "plagegeist": "Duende",
+      "revenue": "Ingresos rápido"
     },
     "proOnly": "Coach IA ilimitado con Pro",
     "copilot": "COPILOTO",
@@ -642,8 +644,8 @@
     "deleteAllData": "Eliminar todos los datos locales",
     "deleteConfirm": "¿Realmente eliminar todos los datos locales? Esto no se puede deshacer.",
     "pauseSub": "Pausar suscripción",
-    "disclaimer": "<strong style='color: var(--t2)'>Aviso:</strong> ADHScockpit es una herramienta de productividad diaria — no un producto médico. No somos médicos, psicólogos ni terapeutas. Esta app fue creada desde la experiencia personal con el TDAH y no pretende tener ningún valor médico, diagnóstico o terapéutico. Para cuestiones de salud, consulta a un profesional cualificado. No se almacenan datos de salud en nuestros servidores — todos los datos permanecen encriptados en tu dispositivo.",
-    "disclaimerText": "ADHScockpit es una herramienta de productividad diaria — no un producto médico. No somos médicos, psicólogos ni terapeutas. Esta app fue creada desde la experiencia personal con el TDAH y no pretende tener ningún valor médico, diagnóstico o terapéutico. Para cuestiones de salud, consulta a un profesional cualificado. No se almacenan datos de salud en nuestros servidores — todos los datos permanecen encriptados en tu dispositivo.",
+    "disclaimer": "<strong style='color: var(--t2)'>Aviso:</strong> FLOW COCKPIT es una herramienta de productividad diaria — no un producto médico. No somos médicos, psicólogos ni terapeutas. Esta app fue creada desde la experiencia personal con el TDAH y no pretende tener ningún valor médico, diagnóstico o terapéutico. Para cuestiones de salud, consulta a un profesional cualificado. No se almacenan datos de salud en nuestros servidores — todos los datos permanecen encriptados en tu dispositivo.",
+    "disclaimerText": "FLOW COCKPIT es una herramienta de productividad diaria — no un producto médico. No somos médicos, psicólogos ni terapeutas. Esta app fue creada desde la experiencia personal con el TDAH y no pretende tener ningún valor médico, diagnóstico o terapéutico. Para cuestiones de salud, consulta a un profesional cualificado. No se almacenan datos de salud en nuestros servidores — todos los datos permanecen encriptados en tu dispositivo.",
     "cockpitSetup": "Configuración del Cockpit",
     "exportPreview": "TUS DATOS",
     "totalRecords": "registros en total"
@@ -820,15 +822,15 @@
     "installTitle": "Instalar App",
     "installSubtitle": "Para la mejor experiencia — lanza directamente desde tu pantalla de inicio",
     "alreadyInstalled": "Todo listo!",
-    "alreadyInstalledSub": "ADHScockpit ya está funcionando como app en tu dispositivo.",
+    "alreadyInstalledSub": "FLOW COCKPIT ya está funcionando como app en tu dispositivo.",
     "iosStep1": "Toca el botón Compartir",
     "iosStep2": "Selecciona \"Añadir a pantalla de inicio\"",
     "iosStep3": "Toca \"Añadir\"",
-    "androidStep1": "Toca el menú \u22ee",
+    "androidStep1": "Toca el menú ⋮",
     "androidStep2": "Selecciona \"Añadir a pantalla de inicio\"",
     "androidStep3": "Toca \"Instalar\"",
     "androidInstallBtn": "Instalar ahora",
-    "desktopMessage": "ADHScockpit funciona mejor en el móvil. Abre esta página en tu teléfono para la experiencia completa.",
+    "desktopMessage": "FLOW COCKPIT funciona mejor en el móvil. Abre esta página en tu teléfono para la experiencia completa.",
     "skip": "Más tarde",
     "continue": "Continuar",
     "step": "Paso"
@@ -872,7 +874,7 @@
     "streakBody": "Check-in rapido para mantener tu racha."
   },
   "feedback": {
-    "question": "¿Como te va con ADHScockpit?",
+    "question": "¿Como te va con FLOW COCKPIT?",
     "commentPlaceholder": "Cuentanos mas (opcional)",
     "submit": "Enviar",
     "rateGood": "Bueno",
@@ -917,5 +919,75 @@
     "windDownDesc": "Apaga el motor gradualmente",
     "powerUp": "Power Up",
     "powerUpDesc": "Sal de la parálisis"
+  },
+  "progress": {
+    "label": "PROGRESO",
+    "now": "Ahora",
+    "justStart": "Solo empieza",
+    "stateQuestion": "¿Cómo estás ahora?",
+    "states": {
+      "clear": "Claro",
+      "tired": "Cansado",
+      "avoidant": "Evitando"
+    },
+    "when": "Cuando",
+    "triggers": {
+      "first_coffee": "el primer café",
+      "getting_dressed": "al vestirte",
+      "after_dinner": "después de cenar"
+    },
+    "levels": {
+      "minimum": "Mínimo",
+      "standard": "Estándar",
+      "power": "Power"
+    },
+    "oneMove": "1 paso",
+    "tooBig": "¿Demasiado? Hazlo más pequeño",
+    "frictionQuestion": "¿Qué se interpuso?",
+    "frictionHint": "No es fracaso — solo fricción. Lo hago más pequeño.",
+    "frictions": {
+      "too_big": "Demasiado",
+      "unclear": "Poco claro",
+      "low_energy": "Sin energía",
+      "avoidance": "Evitación",
+      "forgotten": "Olvidado",
+      "wrong_time": "Mal momento"
+    },
+    "shrinkHint": "Fallaste 3x y casi siempre «demasiado». Hoy solo el mínimo — cuenta.",
+    "shrinkDone": "Hecho más pequeño. Solo el mínimo — luego puedes parar.",
+    "counts": "Cuenta. ✓",
+    "online": "{name} en marcha",
+    "startsThisWeek": "{n} inicios esta semana",
+    "lastComeback": "Último regreso: {date}",
+    "noComebackYet": "Sigues — sin interrupción.",
+    "setups": {
+      "morning_command": {
+        "name": "Morning Command"
+      },
+      "body_activation": {
+        "name": "Body Activation"
+      },
+      "evening_reset": {
+        "name": "Evening Reset"
+      }
+    },
+    "frames": [
+      "No todo. Solo el siguiente paso más pequeño.",
+      "Empezar gana a planear. Hoy cuenta el primer movimiento.",
+      "No necesitas motivación — empezamos de forma mecánica.",
+      "Un progreso visible basta por hoy.",
+      "¿Demasiado? Lo hacemos más pequeño. Ahora mismo.",
+      "Un regreso vale más que una racha. Qué bueno verte."
+    ]
+  },
+  "insights": {
+    "title": "INSIGHTS",
+    "subtitle": "Patrones observados en tus datos — asociaciones, no causas, y no un diagnóstico.",
+    "sleepBlocks": "Patrón: en días con ≥7h de sueño completaste unas {ratio}× más bloques",
+    "energyCompletion": "Patrón: en días de energía 4/5, {high}% completado vs. {low}% en días de baja energía",
+    "movementEnergy": "Patrón: en días con movimiento, tu energía reportada fue ~+{delta} mayor",
+    "consistency": "{rate}% de check-ins en 30 días — ¡gran constancia!",
+    "inconsistency": "{rate}% de check-ins — irregular. Pequeño hábito, gran efecto.",
+    "morningPerson": "{pct}% de tus bloques completados son por la mañana — ¿probar deep work entonces?"
   }
 }

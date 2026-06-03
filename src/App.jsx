@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { applyDailyTheme } from './design/daily';
 import BottomNav from './design/BottomNav';
 import FAB from './design/FAB';
 import NotificationScheduler from './core/NotificationScheduler';
@@ -16,14 +17,23 @@ export default function AppLayout() {
   const { t } = useT();
 
   const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW();
+  const rootRef = useRef(null);
 
   // Scroll to top on route change
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  // Daily Design — re-skin the surface once per calendar day (stable skeleton, fresh skin):
+  // accent + typeface + ambient. Set on <html> so body's font-family re-resolves app-wide.
+  useEffect(() => {
+    applyDailyTheme();
+  }, []);
+
   return (
-    <div style={{ maxWidth: 430, margin: '0 auto', minHeight: '100vh', background: 'var(--void)', position: 'relative' }}>
+    <div ref={rootRef} style={{ maxWidth: 430, margin: '0 auto', minHeight: '100vh', background: 'var(--void)', position: 'relative' }}>
+      {/* Daily Signal ambient layer */}
+      <div className="fc-ambient" aria-hidden="true" />
       {/* Skip to content */}
       <a href="#fc-main" className="fc-skip-link" style={{
         position: 'absolute', left: -9999, top: 0, zIndex: 10000,
@@ -55,7 +65,7 @@ export default function AppLayout() {
       )}
 
       <NotificationScheduler />
-      <main id="fc-main" key={location.pathname} className="fc-page-enter" style={{ paddingBottom: 72, paddingTop: 'max(16px, env(safe-area-inset-top))' }}>
+      <main id="fc-main" key={location.pathname} className="fc-page-enter" style={{ position: 'relative', zIndex: 1, paddingBottom: 72, paddingTop: 'max(16px, env(safe-area-inset-top))' }}>
         <Outlet />
       </main>
       <FAB />

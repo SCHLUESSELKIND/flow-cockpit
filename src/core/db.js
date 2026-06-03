@@ -51,6 +51,14 @@ db.version(6).stores({
   pgs_claude_interactions: '++id, project_id, type, created_at',
 });
 
+// v7: Progress System (Pro) — State→Next Step / Habit→Setup / Failure→Reset.
+// ps_setups: adaptive habit-systems (trigger/min/standard/power/friction/recovery/identity).
+// ps_sessions: every start, reset and friction-tag — basis for "Comeback statt Streak".
+db.version(7).stores({
+  ps_setups:   '++id, key, domain, active, sort_order, missed_streak, created_at',
+  ps_sessions: '++id, setup_id, date, level, state, friction, outcome, created_at',
+});
+
 // Encryption middleware — encrypts sensitive fields before write, decrypts after read
 let _cryptoKey = null;
 
@@ -72,6 +80,7 @@ const ENCRYPTED_TABLES = [
   'coach_messages', 'mood_log', 'daily_scores', 'streaks', 'evening_reviews',
   'readiness_items', 'blockers',
   'pgs_projects', 'pgs_microsteps', 'pgs_gate_history', 'pgs_weekly_reviews', 'pgs_claude_interactions',
+  'ps_setups', 'ps_sessions',
 ];
 
 // Fields that are indexed and must remain unencrypted for queries
@@ -92,6 +101,8 @@ const INDEX_FIELDS = {
   pgs_gate_history: ['id', 'project_id'],
   pgs_weekly_reviews: ['id', 'week'],
   pgs_claude_interactions: ['id', 'project_id', 'type'],
+  ps_setups: ['id', 'key', 'domain', 'active', 'sort_order', 'missed_streak'],
+  ps_sessions: ['id', 'setup_id', 'date', 'level', 'state', 'friction', 'outcome'],
 };
 
 export async function encryptRecord(tableName, record) {

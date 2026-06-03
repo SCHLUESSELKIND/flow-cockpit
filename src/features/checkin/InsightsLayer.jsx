@@ -53,7 +53,7 @@ export default function InsightsLayer() {
         results.push({
           id: 'sleep_blocks',
           emoji: '😴',
-          text: t('insights.sleepBlocks') || `Schlaf ≥7h → ${ratio.toFixed(1)}x mehr Blöcke erledigt`,
+          text: t('insights.sleepBlocks', { ratio: ratio.toFixed(1) }) || `Muster: an Tagen mit ≥7h Schlaf gingen ${ratio.toFixed(1)}× so viele erledigte Blöcke einher`,
           color: 'var(--blue)',
           impact: 'positive',
         });
@@ -70,7 +70,7 @@ export default function InsightsLayer() {
         results.push({
           id: 'energy_completion',
           emoji: '⚡',
-          text: t('insights.energyCompletion') || `Energie 4-5 → ${Math.round(rateHigh * 100)}% Completion vs. ${Math.round(rateLow * 100)}% bei niedriger Energie`,
+          text: t('insights.energyCompletion', { high: Math.round(rateHigh * 100), low: Math.round(rateLow * 100) }) || `Muster: an Energie-4/5-Tagen ${Math.round(rateHigh * 100)}% erledigt vs. ${Math.round(rateLow * 100)}% an Tiefenergie-Tagen`,
           color: 'var(--signal)',
           impact: 'positive',
         });
@@ -87,7 +87,7 @@ export default function InsightsLayer() {
         results.push({
           id: 'movement_energy',
           emoji: '🏃',
-          text: t('insights.movementEnergy') || `Bewegung → +${(avgEnergyMoved - avgEnergyNot).toFixed(1)} Energie im Durchschnitt`,
+          text: t('insights.movementEnergy', { delta: (avgEnergyMoved - avgEnergyNot).toFixed(1) }) || `Muster: an Bewegungstagen lag deine berichtete Energie ~+${(avgEnergyMoved - avgEnergyNot).toFixed(1)} höher`,
           color: 'var(--green)',
           impact: 'positive',
         });
@@ -102,7 +102,7 @@ export default function InsightsLayer() {
         results.push({
           id: 'consistency',
           emoji: '🔥',
-          text: t('insights.consistency') || `${checkinRate}% Check-in-Rate in 30 Tagen — starke Konstanz!`,
+          text: t('insights.consistency', { rate: checkinRate }) || `${checkinRate}% Check-in-Rate in 30 Tagen — starke Konstanz!`,
           color: 'var(--signal)',
           impact: 'positive',
         });
@@ -110,7 +110,7 @@ export default function InsightsLayer() {
         results.push({
           id: 'inconsistency',
           emoji: '📉',
-          text: t('insights.inconsistency') || `${checkinRate}% Check-in-Rate — unregelmässig. Kleine Gewohnheit, grosser Effekt.`,
+          text: t('insights.inconsistency', { rate: checkinRate }) || `${checkinRate}% Check-in-Rate — unregelmässig. Kleine Gewohnheit, grosser Effekt.`,
           color: 'var(--t3)',
           impact: 'neutral',
         });
@@ -133,7 +133,7 @@ export default function InsightsLayer() {
         results.push({
           id: 'morning_person',
           emoji: '🌅',
-          text: t('insights.morningPerson') || `${Math.round(morningBlocks.length / (morningBlocks.length + afternoonBlocks.length) * 100)}% deiner erledigten Blöcke sind vormittags — Deep Work morgens planen!`,
+          text: t('insights.morningPerson', { pct: Math.round(morningBlocks.length / (morningBlocks.length + afternoonBlocks.length) * 100) }) || `${Math.round(morningBlocks.length / (morningBlocks.length + afternoonBlocks.length) * 100)}% deiner erledigten Blöcke liegen vormittags — Deep Work morgens testen?`,
           color: 'var(--blue)',
           impact: 'actionable',
         });
@@ -147,8 +147,11 @@ export default function InsightsLayer() {
 
   return (
     <Card style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--t3)', letterSpacing: '0.1em', marginBottom: 8 }}>
+      <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--t3)', letterSpacing: '0.1em', marginBottom: 2 }}>
         {t('insights.title') || 'INSIGHTS'}
+      </div>
+      <div style={{ fontSize: 10, color: 'var(--t3)', marginBottom: 8, lineHeight: 1.3 }}>
+        {t('insights.subtitle') || 'Beobachtete Zusammenhänge aus deinen Daten — keine Ursachen, keine Diagnose.'}
       </div>
       {insights.map(ins => (
         <div key={ins.id} style={{

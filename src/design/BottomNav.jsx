@@ -1,11 +1,14 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useT } from '../core/i18n';
 
+// Nav tuned for the Progress System: "Now" replaces "Shift" as a primary tab —
+// Shift (Zustandswechsel) is still routable at /shift and reachable from the dashboard;
+// its reset purpose now lives inside Now's "Zu groß? / friction" flow. Easy to revert.
 const tabDefs = [
+  { id: 'now', path: '/now', icon: '◆', key: 'nav.now' },
   { id: 'heute', path: '/heute', icon: '📋', key: 'nav.heute' },
-  { id: 'projects', path: '/projects', icon: '🚀', key: 'nav.projects' },
   { id: 'coach', path: '/coach', icon: '🧠', key: 'nav.coach' },
-  { id: 'shift', path: '/shift', icon: '⚡', key: 'nav.shift' },
+  { id: 'projects', path: '/projects', icon: '🚀', key: 'nav.projects' },
   { id: 'home', path: '/', icon: '🏠', key: 'nav.dashboard' },
 ];
 

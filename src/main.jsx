@@ -9,6 +9,7 @@ import ErrorBoundary from './design/ErrorBoundary';
 import NotFound from './design/NotFound';
 import AuthGuard from './features/auth/AuthGuard';
 import ProfileGuard from './features/auth/ProfileGuard';
+import PaywallGate from './features/auth/PaywallGate';
 
 /* Lazy-loaded page components */
 const AppLayout = lazy(() => import('./App'));
@@ -23,6 +24,7 @@ const CoachPanel = lazy(() => import('./features/coach/CoachPanel'));
 const ShiftPage = lazy(() => import('./features/shift/ShiftPage'));
 const SettingsPage = lazy(() => import('./features/settings/SettingsPage'));
 const PgsProjectsPage = lazy(() => import('./features/projects-pgs/PgsProjectsPage'));
+const NowPage = lazy(() => import('./features/progress/NowPage'));
 const Impressum = lazy(() => import('./features/legal/Impressum'));
 const Datenschutz = lazy(() => import('./features/legal/Datenschutz'));
 const AGB = lazy(() => import('./features/legal/AGB'));
@@ -81,6 +83,7 @@ createRoot(document.getElementById('root')).render(
           <Route element={<AuthGuard><ProfileGuard><AppLayout /></ProfileGuard></AuthGuard>}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/heute" element={<TodayFlow />} />
+            <Route path="/now" element={<PaywallGate feature="Now — Progress System"><NowPage /></PaywallGate>} />
             <Route path="/coach" element={<CoachPanel />} />
             <Route path="/shift" element={<ShiftPage />} />
             <Route path="/more" element={<SettingsPage />} />

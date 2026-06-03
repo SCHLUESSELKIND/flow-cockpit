@@ -1,5 +1,5 @@
 /**
- * ADHScockpit Projects Module — Type Definitions
+ * FLOW COCKPIT Projects Module — Type Definitions
  * Based on FLOW-COCKPIT-PROJECTS-MODULE-SPEC.md
  */
 

@@ -21,7 +21,7 @@ const CACHE_KEY = 'cockpit_brain_briefing';
 const COOLDOWN_DAYS = 5; // Min days between briefings
 
 const BRIEFING_PROMPTS = {
-  de: (ctx) => `Du bist das Cockpit-Brain von ADHScockpit. Erstelle ein kurzes Wochen-Briefing (max 4-5 Saetze).
+  de: (ctx) => `Du bist das Cockpit-Brain von FLOW COCKPIT. Erstelle ein kurzes Wochen-Briefing (max 4-5 Saetze).
 
 DATEN DER LETZTEN 7 TAGE:
 - Blocks erledigt: ${ctx.blocksDone}/${ctx.blocksTotal}
@@ -37,7 +37,7 @@ Wenn die Woche gut war: anerkennen. Wenn nicht: normalisieren + 1 konkreter Vors
 
 Antworte NUR mit dem Briefing-Text (kein JSON, kein Markup).`,
 
-  en: (ctx) => `You are the Cockpit Brain of ADHScockpit. Create a short weekly briefing (max 4-5 sentences).
+  en: (ctx) => `You are the Cockpit Brain of FLOW COCKPIT. Create a short weekly briefing (max 4-5 sentences).
 
 LAST 7 DAYS DATA:
 - Blocks done: ${ctx.blocksDone}/${ctx.blocksTotal}
@@ -53,7 +53,7 @@ If the week was good: acknowledge. If not: normalize + 1 concrete suggestion.
 
 Reply ONLY with the briefing text (no JSON, no markup).`,
 
-  es: (ctx) => `Eres el Cockpit Brain de ADHScockpit. Crea un breve informe semanal (max 4-5 frases).
+  es: (ctx) => `Eres el Cockpit Brain de FLOW COCKPIT. Crea un breve informe semanal (max 4-5 frases).
 
 DATOS DE LOS ULTIMOS 7 DIAS:
 - Bloques hechos: ${ctx.blocksDone}/${ctx.blocksTotal}

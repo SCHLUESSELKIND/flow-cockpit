@@ -11,7 +11,7 @@ export default function SubscriptionManager({ subscription, isPro }) {
     <Card accent={isPro ? 'var(--green)' : 'var(--signal)'}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--t1)' }}>
-          {isPro ? `🏎️ ${t('settings.proPlan')}` : `🆓 ${t('settings.freePlan')}`}
+          {isPro ? `⭐ ${t('settings.proPlan')}` : `🆓 ${t('settings.freePlan')}`}
         </div>
         <span style={{
           padding: '2px 8px', borderRadius: 5, fontSize: 10, fontWeight: 700,

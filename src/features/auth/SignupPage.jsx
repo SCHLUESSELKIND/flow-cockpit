@@ -66,8 +66,7 @@ export default function SignupPage() {
     <div style={{ minHeight: '100vh', background: 'var(--void)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
       <div style={{ width: '100%', maxWidth: 380 }}>
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <div style={{ fontSize: 40, marginBottom: 8 }}>🏎️</div>
-          <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--t3)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>ADHScockpit</div>
+          <img src={`${import.meta.env.BASE_URL}icons/icon-512.svg`} alt="FLOWCOCKPIT" width={88} height={88} style={{ marginBottom: 4 }} />
           <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--t1)', letterSpacing: '-0.03em', marginTop: 4 }}>{t('auth.createCockpit')}</h1>
           <p style={{ fontSize: 13, color: 'var(--t2)', marginTop: 4, lineHeight: 1.5 }}>
             {t('auth.signupDesc')}<br />{t('auth.signupDataLocal')}

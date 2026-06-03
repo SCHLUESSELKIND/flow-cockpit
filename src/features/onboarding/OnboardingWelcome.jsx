@@ -30,8 +30,7 @@ export default function OnboardingWelcome() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--void)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center' }}>
-      <div style={{ fontSize: 64, marginBottom: 16 }}>🏎️</div>
-      <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--t3)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 8 }}>ADHScockpit</div>
+      <img src={`${import.meta.env.BASE_URL}icons/icon-512.svg`} alt="FLOWCOCKPIT" width={112} height={112} style={{ marginBottom: 12 }} />
       <h1 style={{ fontSize: 24, fontWeight: 800, color: 'var(--t1)', letterSpacing: '-0.03em', marginBottom: 8 }}>
         {t('onboarding.welcome')}
       </h1>

@@ -132,7 +132,7 @@ export default function TypeResult() {
               background: config.color + '18',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 12,
-            }}>🏎️</span>
+            }}>🧠</span>
             {t('onboarding.cockpitMeaning')}
           </div>
           <div style={{ fontSize: 13, color: 'var(--t2)', lineHeight: 1.6, marginBottom: 14 }}>

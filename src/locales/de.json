@@ -8,7 +8,8 @@
     "more": "Mehr",
     "heute": "Heute",
     "projects": "Projekte",
-    "shift": "Shift"
+    "shift": "Shift",
+    "now": "Now"
   },
   "auth": {
     "login": "Anmelden",
@@ -42,7 +43,7 @@
     "emailRequired": "Bitte E-Mail eingeben.",
     "invalidCredentials": "E-Mail oder Passwort falsch.",
     "createCockpit": "Cockpit erstellen",
-    "signupDesc": "Dein Rennwagen-Gehirn verdient ein Cockpit.",
+    "signupDesc": "Dein Gehirn verdient ein Cockpit.",
     "signupDataLocal": "Alle Daten bleiben auf deinem Gerät.",
     "passwordHint": "Min. 8 Zeichen. Dieses Passwort verschlüsselt deine lokalen Daten.",
     "creating": "Wird erstellt...",
@@ -56,7 +57,7 @@
   },
   "onboarding": {
     "welcome": "Willkommen in deinem Cockpit",
-    "welcomeSub": "Dein Rennwagen-Gehirn verdient ein System, das zu ihm passt.",
+    "welcomeSub": "Dein Gehirn verdient ein System, das zu ihm passt.",
     "startAssessment": "Assessment starten",
     "uploadDiagnosis": "Ich habe bereits eine Diagnose",
     "uploadDiagnosisPdf": "Ich habe eine Diagnose (PDF)",
@@ -153,7 +154,7 @@
     "daysStreak": "Tage Streak",
     "welcomeBack": "Willkommen zurück! 🌱",
     "freshStart": "Jeder Tag ist ein neuer Start",
-    "streakFrozen": "Streak eingefroren ❄️",
+    "streakFrozen": "Streak geschützt ✓ — kein Tag verloren",
     "nextBlocks": "NÄCHSTE BLOCKS",
     "rearview": "Dein Rückspiegel — Diese Woche",
     "deepWork": "Deep Work",
@@ -643,8 +644,8 @@
     "deleteAllData": "Alle lokalen Daten löschen",
     "deleteConfirm": "Wirklich alle lokalen Daten löschen? Dies kann nicht rückgängig gemacht werden.",
     "pauseSub": "Abo pausieren",
-    "disclaimer": "<strong style='color: var(--t2)'>Hinweis:</strong> ADHScockpit ist ein Produktivitäts-Tool für den Alltag — kein medizinisches Produkt. Wir sind keine Ärzte, Psychologen oder Therapeuten. Diese App wurde aus eigener Erfahrung mit ADHS gebaut und erhebt keinerlei medizinischen, diagnostischen oder therapeutischen Anspruch. Bei gesundheitlichen Fragen wende dich an eine qualifizierte Fachperson. Es werden keine Gesundheitsdaten auf unseren Servern gespeichert — alle Daten bleiben verschlüsselt auf deinem Gerät.",
-    "disclaimerText": "ADHScockpit ist ein Produktivitäts-Tool für den Alltag — kein medizinisches Produkt. Wir sind keine Ärzte, Psychologen oder Therapeuten. Diese App wurde aus eigener Erfahrung mit ADHS gebaut und erhebt keinerlei medizinischen, diagnostischen oder therapeutischen Anspruch. Bei gesundheitlichen Fragen wende dich an eine qualifizierte Fachperson. Es werden keine Gesundheitsdaten auf unseren Servern gespeichert — alle Daten bleiben verschlüsselt auf deinem Gerät.",
+    "disclaimer": "<strong style='color: var(--t2)'>Hinweis:</strong> FLOW COCKPIT ist ein Produktivitäts-Tool für den Alltag — kein medizinisches Produkt. Wir sind keine Ärzte, Psychologen oder Therapeuten. Diese App wurde aus eigener Erfahrung mit ADHS gebaut und erhebt keinerlei medizinischen, diagnostischen oder therapeutischen Anspruch. Bei gesundheitlichen Fragen wende dich an eine qualifizierte Fachperson. Es werden keine Gesundheitsdaten auf unseren Servern gespeichert — alle Daten bleiben verschlüsselt auf deinem Gerät.",
+    "disclaimerText": "FLOW COCKPIT ist ein Produktivitäts-Tool für den Alltag — kein medizinisches Produkt. Wir sind keine Ärzte, Psychologen oder Therapeuten. Diese App wurde aus eigener Erfahrung mit ADHS gebaut und erhebt keinerlei medizinischen, diagnostischen oder therapeutischen Anspruch. Bei gesundheitlichen Fragen wende dich an eine qualifizierte Fachperson. Es werden keine Gesundheitsdaten auf unseren Servern gespeichert — alle Daten bleiben verschlüsselt auf deinem Gerät.",
     "cockpitSetup": "Cockpit-Setup",
     "exportPreview": "DEINE DATEN",
     "totalRecords": "Einträge gesamt"
@@ -821,15 +822,15 @@
     "installTitle": "App installieren",
     "installSubtitle": "Für das beste Erlebnis — direkt vom Homescreen starten",
     "alreadyInstalled": "Perfekt eingerichtet!",
-    "alreadyInstalledSub": "ADHScockpit läuft bereits als App auf deinem Gerät.",
+    "alreadyInstalledSub": "FLOW COCKPIT läuft bereits als App auf deinem Gerät.",
     "iosStep1": "Tippe auf das Teilen-Symbol",
-    "iosStep2": "Wähle \u201EZum Home-Bildschirm\u201C",
-    "iosStep3": "Tippe auf \u201EHinzufügen\u201C",
+    "iosStep2": "Wähle „Zum Home-Bildschirm“",
+    "iosStep3": "Tippe auf „Hinzufügen“",
     "androidStep1": "Tippe auf das Menü ⋮",
-    "androidStep2": "Wähle \u201EZum Startbildschirm hinzufügen\u201C",
-    "androidStep3": "Tippe auf \u201EInstallieren\u201C",
+    "androidStep2": "Wähle „Zum Startbildschirm hinzufügen“",
+    "androidStep3": "Tippe auf „Installieren“",
     "androidInstallBtn": "Jetzt installieren",
-    "desktopMessage": "ADHScockpit funktioniert am besten auf dem Handy. Öffne diese Seite auf deinem Smartphone für das volle Erlebnis.",
+    "desktopMessage": "FLOW COCKPIT funktioniert am besten auf dem Handy. Öffne diese Seite auf deinem Smartphone für das volle Erlebnis.",
     "skip": "Später",
     "continue": "Weiter",
     "step": "Schritt"
@@ -873,7 +874,7 @@
     "streakBody": "Kurzes Check-in, um deinen Streak zu halten."
   },
   "feedback": {
-    "question": "Wie laeuft ADHScockpit fuer dich?",
+    "question": "Wie laeuft FLOW COCKPIT fuer dich?",
     "commentPlaceholder": "Erzaehl uns mehr (optional)",
     "submit": "Absenden",
     "rateGood": "Gut",
@@ -918,5 +919,75 @@
     "windDownDesc": "Motor runterfahren",
     "powerUp": "Power Up",
     "powerUpDesc": "Raus aus der Paralyse"
+  },
+  "progress": {
+    "label": "PROGRESS",
+    "now": "Now",
+    "justStart": "Einfach starten",
+    "stateQuestion": "Wie bist du gerade?",
+    "states": {
+      "clear": "Klar",
+      "tired": "Müde",
+      "avoidant": "Vermeidend"
+    },
+    "when": "Wenn",
+    "triggers": {
+      "first_coffee": "erster Kaffee",
+      "getting_dressed": "anziehen",
+      "after_dinner": "nach dem Essen"
+    },
+    "levels": {
+      "minimum": "Minimum",
+      "standard": "Standard",
+      "power": "Power"
+    },
+    "oneMove": "1 Move",
+    "tooBig": "Zu groß? Kleiner machen",
+    "frictionQuestion": "Was war im Weg?",
+    "frictionHint": "Kein Versagen — nur Reibung. Ich mach's kleiner.",
+    "frictions": {
+      "too_big": "Zu groß",
+      "unclear": "Unklar",
+      "low_energy": "Keine Energie",
+      "avoidance": "Vermeidung",
+      "forgotten": "Vergessen",
+      "wrong_time": "Falscher Zeitpunkt"
+    },
+    "shrinkHint": "3× verpasst und meist »zu groß«. Nimm heute nur das Minimum — das zählt.",
+    "shrinkDone": "Kleiner gemacht. Nur das Minimum — danach darfst du stoppen.",
+    "counts": "Zählt. ✓",
+    "online": "{name} online",
+    "startsThisWeek": "{n} Starts diese Woche",
+    "lastComeback": "Letztes Comeback: {date}",
+    "noComebackYet": "Noch dran — kein Ausfall.",
+    "setups": {
+      "morning_command": {
+        "name": "Morning Command"
+      },
+      "body_activation": {
+        "name": "Body Activation"
+      },
+      "evening_reset": {
+        "name": "Evening Reset"
+      }
+    },
+    "frames": [
+      "Nicht alles. Nur der nächste kleinste Schritt.",
+      "Starten schlägt planen. Heute zählt der erste Move.",
+      "Du musst nicht motiviert sein — wir fangen mechanisch an.",
+      "Ein sichtbarer Fortschritt reicht für heute.",
+      "Zu groß? Dann machen wir es kleiner. Sofort.",
+      "Comeback ist wichtiger als Serie. Schön, dass du da bist."
+    ]
+  },
+  "insights": {
+    "title": "INSIGHTS",
+    "subtitle": "Beobachtete Zusammenhänge aus deinen Daten — keine Ursachen, keine Diagnose.",
+    "sleepBlocks": "Muster: an Tagen mit ≥7h Schlaf gingen {ratio}× so viele erledigte Blöcke einher",
+    "energyCompletion": "Muster: an Energie-4/5-Tagen {high}% erledigt vs. {low}% an Tiefenergie-Tagen",
+    "movementEnergy": "Muster: an Bewegungstagen lag deine berichtete Energie ~+{delta} höher",
+    "consistency": "{rate}% Check-in-Rate in 30 Tagen — starke Konstanz!",
+    "inconsistency": "{rate}% Check-in-Rate — unregelmäßig. Kleine Gewohnheit, großer Effekt.",
+    "morningPerson": "{pct}% deiner erledigten Blöcke liegen vormittags — Deep Work morgens testen?"
   }
 }

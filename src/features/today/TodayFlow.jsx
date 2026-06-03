@@ -15,7 +15,7 @@ import Card from '../../design/Card';
 
 // Claude generates time blocks from brain dump input
 const PLAN_PROMPTS = {
-  de: (projectNames) => `Du bist der ADHScockpit-Tagesplaner für einen ADHS-Erwachsenen.
+  de: (projectNames) => `Du bist der FLOW COCKPIT-Tagesplaner für einen ADHS-Erwachsenen.
 Der User hat gerade einen Brain Dump gemacht. Erstelle daraus einen realistischen Tagesplan.
 
 REGELN:
@@ -30,7 +30,7 @@ Verfügbare Projekte: ${projectNames}
 Antworte NUR als JSON:
 {"blocks":[{"title":"...","estimated_min":25,"energy":"deep|shallow|admin","project_name":"...oder null","priority":"high|medium|low"}],"summary":"1-Satz Plan-Zusammenfassung"}`,
 
-  en: (projectNames) => `You are the ADHScockpit day planner for an adult with ADHD.
+  en: (projectNames) => `You are the FLOW COCKPIT day planner for an adult with ADHD.
 The user just did a brain dump. Create a realistic day plan from it.
 
 RULES:
@@ -45,7 +45,7 @@ Available projects: ${projectNames}
 Reply ONLY as JSON:
 {"blocks":[{"title":"...","estimated_min":25,"energy":"deep|shallow|admin","project_name":"...or null","priority":"high|medium|low"}],"summary":"1-sentence plan summary"}`,
 
-  es: (projectNames) => `Eres el planificador diario de ADHScockpit para un adulto con TDAH.
+  es: (projectNames) => `Eres el planificador diario de FLOW COCKPIT para un adulto con TDAH.
 El usuario acaba de hacer un brain dump. Crea un plan diario realista.
 
 REGLAS:

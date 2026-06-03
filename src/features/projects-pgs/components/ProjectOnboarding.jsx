@@ -223,7 +223,7 @@ export default function ProjectOnboarding({ open, onClose, onCreated, existingPr
           </h2>
           <input
             value={name} onChange={e => setName(e.target.value)}
-            placeholder={t('pgs.onboarding.namePlaceholder') || 'z.B. tomfrerich.de, ADHScockpit, Podcast...'}
+            placeholder={t('pgs.onboarding.namePlaceholder') || 'z.B. tomfrerich.de, FLOW COCKPIT, Podcast...'}
             autoFocus maxLength={80}
             style={{
               width: '100%', padding: '16px', borderRadius: 12,

@@ -44,7 +44,7 @@ export default function DataExport({ onClose }) {
     let blob, filename;
     if (format === 'json') {
       blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      filename = `adhscockpit-export-${new Date().toISOString().split('T')[0]}.json`;
+      filename = `flowcockpit-export-${new Date().toISOString().split('T')[0]}.json`;
     } else {
       let csv = '';
       for (const [table, rows] of Object.entries(data)) {
@@ -65,7 +65,7 @@ export default function DataExport({ onClose }) {
         }
       }
       blob = new Blob([csv], { type: 'text/csv' });
-      filename = `adhscockpit-export-${new Date().toISOString().split('T')[0]}.csv`;
+      filename = `flowcockpit-export-${new Date().toISOString().split('T')[0]}.csv`;
     }
 
     const url = URL.createObjectURL(blob);
