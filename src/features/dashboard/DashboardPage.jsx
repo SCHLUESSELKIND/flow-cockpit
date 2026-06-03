@@ -22,6 +22,7 @@ import StaleBlockNudge from './StaleBlockNudge';
 import InsightsLayer from '../checkin/InsightsLayer';
 import CockpitBrain from './CockpitBrain';
 import { getPgsDashboardSummary, isWeeklyReviewDue } from '../../core/crossFeatures';
+import { recordDailyProgress } from '../../core/progressTracking';
 
 export default function DashboardPage() {
   const { t } = useT();
@@ -30,6 +31,7 @@ export default function DashboardPage() {
   const isTrialing = useStore(s => s.isTrialing)();
   const trialDaysLeft = useStore(s => s.trialDaysLeft)();
   const { isPro } = useSubscription();
+  const cryptoReady = useStore(s => s.cryptoReady);
   const config = getTypeConfig(profile?.type);
   const [view, setView] = useState('now'); // now, today, week
   const [showCheckin, setShowCheckin] = useState(false);
@@ -45,7 +47,13 @@ export default function DashboardPage() {
 
   const { items: blocks } = useDB('blocks');
   const { items: checkIns } = useDB('check_ins');
-  const { items: streaks } = useDB('streaks');
+  const { items: streaks, refresh: refreshStreaks } = useDB('streaks');
+
+  // Persist today's streak + daily score (populates streaks/daily_scores the UI reads).
+  useEffect(() => {
+    if (!cryptoReady) return;
+    recordDailyProgress(profile?.type).then(() => refreshStreaks());
+  }, [cryptoReady, blocks, checkIns, profile?.type, refreshStreaks]);
 
   const today = todayKey();
   const todayBlocks = useMemo(() => blocks.filter(b => b.date === today), [blocks, today]);

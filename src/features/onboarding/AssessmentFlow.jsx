@@ -1,10 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useT } from '../../core/i18n';
 import { useProfile } from '../../core/hooks';
 import Button from '../../design/Button';
-
-const ASSESSMENT_STORAGE_KEY = 'fc_assessment_progress';
 
 export default function AssessmentFlow() {
   const navigate = useNavigate();
@@ -51,21 +49,11 @@ export default function AssessmentFlow() {
     { value: 3, label: t('onboarding.often') },
     { value: 4, label: t('onboarding.veryOften') },
   ];
-  // Resume from localStorage if available
-  const saved = (() => {
-    try { return JSON.parse(localStorage.getItem(ASSESSMENT_STORAGE_KEY)); } catch { return null; }
-  })();
-  const [answers, setAnswers] = useState(saved?.answers || {});
-  const [currentModule, setCurrentModule] = useState(saved?.currentModule || 0);
-  const [currentQuestion, setCurrentQuestion] = useState(saved?.currentQuestion || 0);
-  const [showResume, setShowResume] = useState(!!saved && Object.keys(saved.answers || {}).length > 0);
-
-  // Auto-save progress to localStorage
-  useEffect(() => {
-    if (Object.keys(answers).length > 0) {
-      localStorage.setItem(ASSESSMENT_STORAGE_KEY, JSON.stringify({ answers, currentModule, currentQuestion }));
-    }
-  }, [answers, currentModule, currentQuestion]);
+  // In-memory only — sensitive ADHD symptom answers are never written to plaintext
+  // localStorage (local-first promise). Final result is saved encrypted via saveProfile.
+  const [answers, setAnswers] = useState({});
+  const [currentModule, setCurrentModule] = useState(0);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
 
   const allQuestions = MODULES.flatMap((m, mi) =>
     m.questions.map((q, qi) => ({ module: mi, moduleInfo: m, question: q, key: `${mi}-${qi}` }))
@@ -154,34 +142,10 @@ export default function AssessmentFlow() {
       config: {},
     });
 
-    localStorage.removeItem(ASSESSMENT_STORAGE_KEY);
     navigate('/type-result');
   };
 
   const isComplete = Object.keys(answers).length >= total;
-
-  // Resume prompt
-  if (showResume) {
-    return (
-      <div style={{ minHeight: '100vh', background: 'var(--void)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-        <div style={{ textAlign: 'center', maxWidth: 320 }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>📋</div>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--t1)', marginBottom: 8 }}>{t('assessment.resumeTitle')}</h2>
-          <div style={{ fontSize: 13, color: 'var(--t2)', marginBottom: 20, lineHeight: 1.5 }}>
-            {t('assessment.resumeDesc', { count: Object.keys(answers).length, total: allQuestions.length })}
-          </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <Button variant="ghost" onClick={() => { setAnswers({}); setCurrentModule(0); setCurrentQuestion(0); localStorage.removeItem(ASSESSMENT_STORAGE_KEY); setShowResume(false); }} style={{ flex: 1 }}>
-              {t('assessment.startOver')}
-            </Button>
-            <Button onClick={() => setShowResume(false)} style={{ flex: 1 }}>
-              {t('assessment.continueWhere')}
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--void)', padding: '16px', maxWidth: 430, margin: '0 auto' }}>

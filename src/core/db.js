@@ -59,6 +59,12 @@ db.version(7).stores({
   ps_sessions: '++id, setup_id, date, level, state, friction, outcome, created_at',
 });
 
+// v8: encrypted key-value cache (e.g. AI weekly briefing) — keeps sensitive cached
+// AI output out of plaintext localStorage, honouring the local-first promise.
+db.version(8).stores({
+  kv_cache: '++id, key, updated_at',
+});
+
 // Encryption middleware — encrypts sensitive fields before write, decrypts after read
 let _cryptoKey = null;
 
@@ -80,7 +86,7 @@ const ENCRYPTED_TABLES = [
   'coach_messages', 'mood_log', 'daily_scores', 'streaks', 'evening_reviews',
   'readiness_items', 'blockers',
   'pgs_projects', 'pgs_microsteps', 'pgs_gate_history', 'pgs_weekly_reviews', 'pgs_claude_interactions',
-  'ps_setups', 'ps_sessions',
+  'ps_setups', 'ps_sessions', 'kv_cache',
 ];
 
 // Fields that are indexed and must remain unencrypted for queries
@@ -103,6 +109,7 @@ const INDEX_FIELDS = {
   pgs_claude_interactions: ['id', 'project_id', 'type'],
   ps_setups: ['id', 'key', 'domain', 'active', 'sort_order', 'missed_streak'],
   ps_sessions: ['id', 'setup_id', 'date', 'level', 'state', 'friction', 'outcome'],
+  kv_cache: ['id', 'key', 'updated_at'],
 };
 
 export async function encryptRecord(tableName, record) {

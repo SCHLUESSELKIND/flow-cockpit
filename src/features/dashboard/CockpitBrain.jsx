@@ -1,10 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useDB } from '../../core/hooks';
+import { dbGetAll, dbPut } from '../../core/db';
 import { useStore } from '../../core/store';
 import { useT } from '../../core/i18n';
 import { sendMessage } from '../../core/claude';
 import { getTypeConfig } from '../../utils/typeConfig';
-import { todayKey } from '../../utils/formatters';
 import Card from '../../design/Card';
 import Button from '../../design/Button';
 
@@ -14,10 +14,9 @@ import Button from '../../design/Button';
  * Pulls from: check-ins, blocks, mood, projects, streaks.
  *
  * Shows as a dismissable card on Dashboard when available.
- * Cached in localStorage to avoid repeated calls.
+ * Cached encrypted in IndexedDB (kv_cache) to avoid repeated calls.
  */
 
-const CACHE_KEY = 'cockpit_brain_briefing';
 const COOLDOWN_DAYS = 5; // Min days between briefings
 
 const BRIEFING_PROMPTS = {
@@ -82,19 +81,28 @@ export default function CockpitBrain() {
   const [briefing, setBriefing] = useState(null);
   const [loading, setLoading] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [canGenerate, setCanGenerate] = useState(false);
+  const [cacheId, setCacheId] = useState(null);
 
-  // Check cache on mount
+  // Load cached briefing from encrypted IndexedDB on mount
   useEffect(() => {
-    try {
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) {
-        const data = JSON.parse(cached);
-        const age = (Date.now() - data.timestamp) / (1000 * 60 * 60 * 24);
-        if (age < COOLDOWN_DAYS) {
-          setBriefing(data.text);
+    let cancelled = false;
+    (async () => {
+      try {
+        const rows = await dbGetAll('kv_cache');
+        const row = rows.find(r => r.key === 'weekly_briefing');
+        if (cancelled) return;
+        if (row) {
+          setCacheId(row.id);
+          const ageDays = (Date.now() - (row.updated_at || 0)) / (1000 * 60 * 60 * 24);
+          if (ageDays < COOLDOWN_DAYS) { setBriefing(row.text); setCanGenerate(false); }
+          else setCanGenerate(true);
+        } else {
+          setCanGenerate(true);
         }
-      }
-    } catch { /* ignore */ }
+      } catch { if (!cancelled) setCanGenerate(true); }
+    })();
+    return () => { cancelled = true; };
   }, []);
 
   // Context for Claude
@@ -127,15 +135,6 @@ export default function CockpitBrain() {
     return { blocksDone, blocksTotal, completionRate, checkinCount, avgEnergy, dominantMood, activeProjects, streak };
   }, [blocks, checkIns, moodLogs, streaks]);
 
-  const canGenerate = useMemo(() => {
-    try {
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (!cached) return true;
-      const data = JSON.parse(cached);
-      return (Date.now() - data.timestamp) / (1000 * 60 * 60 * 24) >= COOLDOWN_DAYS;
-    } catch { return true; }
-  }, []);
-
   const generateBriefing = async () => {
     setLoading(true);
     try {
@@ -150,7 +149,9 @@ export default function CockpitBrain() {
       });
 
       setBriefing(text);
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ text, timestamp: Date.now() }));
+      setCanGenerate(false);
+      const saved = await dbPut('kv_cache', { ...(cacheId ? { id: cacheId } : {}), key: 'weekly_briefing', text, updated_at: Date.now() });
+      if (!cacheId && saved) setCacheId(saved);
     } catch (e) {
       console.warn('[CockpitBrain] Failed:', e);
     }
